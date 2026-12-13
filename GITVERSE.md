@@ -1,12 +1,30 @@
 # GitVerse
 
-**Especificación v0.9 · Líneas temporales libres**
+**Especificación v1.0 · Alcance del MVP · 13 de diciembre de 2026**
 
 Aventura de puzles en pixel art para una persona, en español y en navegador de escritorio. Duración objetivo de 8 a 12 minutos. El jugador aprende las reglas de Git al explorar las consecuencias de sus decisiones. Puede empezar y terminar con cartas, usar la terminal desde el primer momento o combinar ambas a su ritmo.
 
-### Cómo se jugará en línea
+### Alcance de la entrega
 
-La versión para el concurso se abrirá desde un enlace web público. La aventura es individual y no requiere registro, instalar Git ni conectar una cuenta de GitHub. Los ecos son grabaciones del propio jugador. El navegador procesa las acciones de Git. Se propone usar AWS para alojar el juego y validar el progreso.
+**Una misión completa.** Bit necesita dos ecos para volver a casa. Al terminar, el jugador debería poder explicar qué heredó al crear una rama, qué cambió al integrarla y por qué dos historias pueden requerir una decisión humana. El juego propone un recorrido que enseña estos conceptos y reconoce otras soluciones válidas.
+
+| Incluido en el MVP | Cómo comprobarlo |
+| --- | --- |
+| Entrada en español, para una persona, desde un enlace público | En una ventana privada se entiende el objetivo y se puede comenzar desde «Silencio» o practicar una fusión. Sin cuenta ni instalación. |
+| Umbral, Rebobina y Altacielo | Se completan la secuencia de cinco símbolos y el camino de quince losetas en cualquier orden. Cada recorrido vuelve a la línea activa como edición local. |
+| Cartas, terminal, ayuda contextual y mapa | Se puede crear una rama con nombre propio, inspeccionar el efecto de una carta, pasarla a la terminal y seguir con cartas sin duplicar la acción. |
+| Integración y recuperación | El jugador puede cancelar un conflicto, reintentarlo y corregir una mezcla desfasada después del commit. La puerta también admite una historia lineal. |
+| Continuar y reiniciar | Al recargar se recuperan los anclajes, la rama activa, las ediciones, lo preparado y una posible fusión pendiente. La práctica final se guarda aparte. Reiniciar pide confirmación. |
+| Desenlace y aprendizaje | Solo se cruza con ambas rutas sincronizadas y confirmadas en `main`, sin cambios pendientes. El resumen explica el historial real y permite volver a jugar. |
+| Demo en AWS | El enlace abre la misión y, al terminar, se solicita la validación del recorrido. Una interrupción del servicio deja disponible el desenlace local y permite reintentar. |
+
+**Límite para una entrega individual.** Se interactúa con portales, símbolos y losetas por selección. La exploración libre con físicas, la migración a Phaser y TypeScript, el sonido, más mundos, cuentas, multijugador, clasificación, tutor de IA y sincronización entre dispositivos quedan fuera de esta entrega. La terminal incluye las operaciones de la tabla de la sección 2. Se posponen `reset`, `restore`, `revert`, `stash`, `rebase`, borrado y renombrado de ramas, remotos y conexión a repositorios reales.
+
+**Qué cuenta como aprendizaje.** Acabar la misión y haber resuelto un conflicto son logros distintos. Si el jugador siguió un camino lineal, el cierre puede invitarle a practicar una fusión. Un conflicto artificial enseñaría una regla equivocada.
+
+### Estado actual
+
+La versión local permite completar la misión. El guardado persistente, la validación remota, el acceso público y la comprobación con jugadores siguen pendientes. Las decisiones de alcance describen la meta de entrega.
 
 **Prueba local.** Abre [El último compás](docs/arte/interfaz.html) en el navegador y pulsa «Jugar desde Silencio» al pie. La [partida libre](docs/arte/interfaz.html?libre) empieza en `main` con los dos arcos disponibles. Permite crear ramas, jugar los dos puzles con clics y llegar a la puerta en una misma sesión. «Probar solo el final» abre otra partida con las grabaciones en ramas divergentes, ideal para ensayar la resolución de conflictos. Cambiar de modo o recargar reinicia el progreso. La [galería de escenarios](docs/arte/escenarios.html) sigue disponible por separado. El despliegue público y el guardado persistente siguen pendientes.
 
@@ -17,11 +35,11 @@ La versión para el concurso se abrirá desde un enlace web público. La aventur
 | Estado | Decisiones |
 | --- | --- |
 | Definido para el prototipo | Bit, Umbral, vista fija en tres cuartos, épocas retro y futura, puzles de ecos, una misión con desenlace, cartas y terminal intercambiables, ayuda contextual y reglas de Git coherentes. |
-| Propuesta para probar jugando | Compás de cuatro tiempos, duración, teclas, cantidad de cartas visibles y momento de ofrecer una pista. |
+| Por calibrar jugando | Duración, cantidad de cartas visibles y momento de ofrecer una pista. Los 8 a 12 minutos son un objetivo de diseño. |
 | Referencia visual disponible | [Bit y sus ecos](docs/arte/bit-v1.md), con lámina de personaje, paleta, gestos y hoja de sprites de reposo frontal. |
-| Escenarios en prueba | [Dirección artística de los tres mundos](docs/arte/escenarios-v1.md) y [maqueta interactiva de los puzles](docs/arte/escenarios.html). Los nombres y la dificultad de las rutas son provisionales. |
+| Escenarios | [Dirección artística de los tres mundos](docs/arte/escenarios-v1.md) y [maqueta interactiva de los puzles](docs/arte/escenarios.html). Las fichas de arte también contienen ideas para versiones posteriores. |
 | Interfaz en prueba | [Cartas, terminal, mapa y compás](docs/arte/interfaz.html) con ramas propias, puzles enlazados, fusiones y desenlace según el historial. |
-| Pendiente de producción | Movimiento de Bit, transiciones entre mapas, sonido, guardado, pruebas con principiantes y personas con experiencia, acceso a AWS y despliegue. |
+| Pendiente de entrega | Guardado, pruebas con principiantes y personas con experiencia, acceso a AWS, despliegue, repositorio público y video. |
 
 ## 1. El encargo
 
@@ -35,7 +53,7 @@ Bit es una pequeña estrella con bufanda naranja. En Umbral, un observatorio fue
 
 **Identidad de Bit.** La estrella marfil conserva su bufanda bermellón en todas las líneas temporales. Las dos puntas de la bufanda repiten la bifurcación de la puerta. Los ecos conservan su silueta y toman el color y la figura de su placa. La [guía de personaje](docs/arte/bit-v1.md) incluye la [prueba animada de reposo](docs/arte/bit-reposo-v1.gif) y la especificación de los fotogramas.
 
-**Primero se juega.** Al aparecer Bit, una placa se ilumina bajo sus pies y una mitad del símbolo de la puerta responde. Al caminar hacia la otra placa, la primera se apaga. Una silueta de luz repite el último paso y se desvanece. El primer enigma es cómo conseguir que esa silueta se quede. La primera carta aparece al investigar el rastro. El jugador puede experimentar antes de leer una explicación.
+**Primero se juega.** En el MVP el encargo inicial explica por qué Bit necesita a los dos ecos. El jugador puede atravesar cualquiera de los arcos o abrir una línea desde «Silencio». Al grabar por primera vez descubre qué placa responde y por qué todavía necesita la otra voz.
 
 Los objetivos en pantalla hablan de Bit y su mundo, por ejemplo «Deja un eco en la placa ámbar». Los nombres de Git se ven en las cartas y la terminal. Las instrucciones técnicas de este documento sirven para diseñar y comprobar la misión. La partida evita exigir al jugador que reproduzca una lista de comandos.
 
@@ -44,7 +62,7 @@ Los objetivos en pantalla hablan de Bit y su mundo, por ejemplo «Deja un eco en
 1. Una grabación válida del arcade activa el cuadrado ámbar. Otra de la ciudad activa el rombo cian.
 2. En un ciclo de cuatro tiempos, cada eco llega a su placa una vez y ambos coinciden en el mismo tiempo. Vale cualquiera de los cuatro. El propio juego reproduce el ciclo, sin exigir reflejos ni oído musical.
 3. La versión confirmada de `main` contiene ambas grabaciones y la partitura sincronizada. No quedan ediciones pendientes ni una fusión abierta.
-4. Bit entra al círculo central y se abre la puerta. El mapa final reconstruye los pasos del jugador.
+4. El jugador elige «Cruzar el portal». Bit vuelve a casa y el resumen explica los pasos que condujeron al desenlace.
 
 **El juego evalúa el resultado y permite ensayar.** En una rama de trabajo se puede hacer la prueba completa. El regreso a casa se activa desde `main` porque Umbral usa esa versión para su puerta real. Es una regla narrativa. Los nombres de las ramas de trabajo, el orden de visita y el número exacto de comandos no determinan la victoria.
 
@@ -89,9 +107,9 @@ El jugador decide qué quiere aislar. Puede abrir una rama por época, una por i
 - **Umbral.** Cámara fija desde arriba en tres cuartos. Las dos placas y la puerta siempre están a la vista. Desde el círculo central se consulta el mapa temporal y se ensaya la partitura.
 - **Rebobina · Pasado.** Entre recreativas y casetes, Bit repite una secuencia de cinco símbolos sobre cuatro placas. Puede consultar la cinta y conservar sus aciertos al equivocarse. El arcade marca el primer tiempo para ensayar la pista ámbar.
 - **Altacielo · Futuro.** Bit cruza una pasarela sobre las nubes. Tiene que pisar las quince losetas una vez cada una, desde el centro inferior hasta el cristal del centro superior. Puede deshacer pasos. La ciudad marca el tercer tiempo para ensayar la pista cian.
-- **Proyección.** El arco reproduce la ruta en miniatura y proyecta el eco sobre la placa de su forma. El tiempo de llegada lo controla la partitura. El eco vuelve al arco tras un tiempo. Se reutiliza el mismo sprite con silueta y rastro diferenciados.
-- **Entrada propuesta.** WASD o flechas para moverse, E para interactuar, R para reintentar el trazo local, M para el mapa, C para las cartas y T para la terminal. Escape cierra el panel activo. Al abrir un panel se suspende el movimiento. Mientras se escribe, las letras solo introducen texto. Tab recorre los controles y las flechas permiten revisar sugerencias.
-- **Legibilidad.** Lienzo de prueba de 480 × 270, baldosas de 16 × 16 y texto escalable. La partitura muestra cuatro casillas, formas y un cursor de reproducción. El sonido es opcional.
+- **Proyección.** La partitura controla en qué tiempo se ilumina cada eco en su placa. La silueta y la forma de cada placa permiten reconocer ambas voces.
+- **Entrada.** Clic o selección con Tab y Enter para los controles. M para el mapa, C para las cartas, T para la terminal y P para el compás. Al escribir en un campo de texto las letras solo introducen texto. Escape permite regresar a las cartas desde la terminal.
+- **Legibilidad.** La partitura muestra cuatro casillas, formas y un cursor de reproducción. Todas las pistas necesarias son visuales y textuales.
 
 ### Cartas y terminal en el mismo panel
 
@@ -134,7 +152,7 @@ La advertencia del ejemplo aparece si el estado actual la justifica. Una fusión
 | Cancelar fusión | `git merge --abort` | Explica qué ensayo se descartará al recuperar el estado anterior. |
 | Ver historia | `git log` | Recorre los anclajes de la línea activa. El mapa completo muestra también las demás ramas. |
 
-**Ayuda progresiva.** La primera vez se presenta el efecto de la carta en una frase. Después, las descripciones largas quedan bajo «ⓘ». El jugador puede ocultar sugerencias y recuperarlas. Quien domina Git puede escribir directamente desde el inicio. La terminal ofrece sugerencias de comandos, ramas y archivos. Un error conserva el texto y propone una corrección sin ejecutarla. Por ejemplo, ante `git swich main` aparece «¿Querías escribir git switch main?». Las cartas siguen disponibles toda la partida y usarlas permite alcanzar el mismo final.
+**Ayuda progresiva.** Cada carta resume el efecto y «ⓘ» permite consultar el detalle. Quien domina Git puede escribir desde el inicio. La terminal ofrece sugerencias de comandos, ramas y archivos. Un error conserva el texto y, cuando reconoce el fallo, propone una corrección sin ejecutarla. Las cartas siguen disponibles toda la partida y usarlas permite alcanzar el mismo final.
 
 **Límite de la simulación.** Las acciones de Git se pueden completar por cualquiera de las dos vías. Moverse, grabar el recorrido y combinar notas siguen siendo acciones del mundo. La terminal interpreta el subconjunto de la tabla en el juego. Los comandos ajenos a la misión se identifican como fuera de alcance, aunque existan en Git. Se puede consultar la ayuda durante una fusión sin interrumpirla.
 
@@ -142,7 +160,7 @@ La advertencia del ejemplo aparece si el estado actual la justifica. Una fusión
 
 ### I. La huella que se desvanece · 3 minutos
 
-**Recorrido sugerido.** Bit prueba las placas y descubre dos huellas que nacen del mismo punto. Al investigar el rastro, se ilumina la carta «Abrir línea». Los nombres y pasos de los tres actos ilustran una de las soluciones posibles.
+**Recorrido sugerido.** Bit descubre dos caminos que nacen del mismo punto. El jugador investiga la carta «Abrir línea». Los nombres y pasos de los tres actos ilustran una de las soluciones posibles.
 
 La primera vez, el mapa guía al jugador para colocar dos accesos en el anclaje «Silencio» antes de comenzar la grabación. Esto permite ensayar ambas voces por separado. Si la segunda rama naciera de la primera ya terminada, heredaría sus cambios y desaparecería el conflicto previsto. El juego nunca inventa una divergencia al fusionar.
 
@@ -193,9 +211,9 @@ La incorporación de `ambar.ruta` es automática. `cian.ruta` sigue presente. La
 | Ensayo desfasado | ■ | · | ◆ | · | `A\|-\|C\|-` |
 | Una solución | · | · | ■ ◆ | · | `-\|-\|AC\|-` |
 
-**El jugador edita una tercera versión.** Puede escuchar o ver cada lado, arrastrar las dos notas, superponerlas y ensayar. Si elige solo un lado, una placa queda apagada. Si conserva los dos tiempos originales, ambas se iluminan por turnos. Al superponer las notas, los ecos coinciden y las dos mitades del símbolo se iluminan. El juego acepta cualquier casilla común y guarda las notas superpuestas en orden canónico `AC`.
+**El jugador edita una tercera versión.** Puede comparar los dos lados y seleccionar una casilla por nota. Si conserva los dos tiempos originales, las placas se iluminan por turnos. Al superponer las notas, los ecos coinciden y las dos mitades del símbolo se iluminan. El juego acepta cualquier casilla común y representa las notas superpuestas en orden canónico `AC`.
 
-La vista técnica opcional enseña el texto que corresponde al tablero. La base se consulta aparte. Así se ven los dos lados con el formato predeterminado de Git.
+«Ver las versiones» permite comparar los pulsos. Este es el conflicto equivalente en Git real.
 
   ```text
   <<<<<<< HEAD
@@ -264,12 +282,30 @@ Tras integrar          main → M      feat/cian → M
 
 **Referencia técnica.** [Ramificación y fusión en Pro Git](https://git-scm.com/book/es/v2/Ramificaciones-en-Git-Procedimientos-B%C3%A1sicos-para-Ramificar-y-Fusionar), [git merge](https://git-scm.com/docs/git-merge) y [git add](https://git-scm.com/docs/git-add).
 
-## 5. Tecnología propuesta
+## 5. Arquitectura del MVP
 
-- **Cliente.** TypeScript, Phaser y Vite. HTML y CSS para el mapa, las cartas, la terminal y el editor de cuatro tiempos. Las cartas y el intérprete de texto producen las mismas acciones. El motor compartido valida cada acción, calcula su efecto y devuelve el mismo resultado, sin ejecutar comandos del sistema.
-- **AWS.** Publicar en Amplify Hosting. Lambda reproduce la secuencia de acciones con el mismo motor y valida el estado final. DynamoDB guarda el progreso con un identificador aleatorio. Validar rutas y resultado, sin comparar con una lista rígida de comandos.
-- **Continuidad.** Guardado local durante toda la partida, incluida una fusión pendiente. Si falla la validación remota, permitir terminar y reintentar la sincronización sin duplicar resultados.
-- **Ayuda.** Pistas escritas y opcionales. Primero señalar el síntoma («Las placas se encienden en tiempos distintos»), después orientar la acción. Verificar los servicios disponibles en la cuenta antes de desplegar. Bedrock queda para una ampliación.
+**Decisión técnica.** Mantener HTML, CSS, JavaScript y SVG. El juego ya resuelve los dos puzles con controles del navegador. Reutilizar [UmbralGit](docs/arte/umbral-git.js) permite que las cartas, la terminal y la futura validación en Node.js compartan las mismas reglas. Python se usa para probar el diseño con Git real y preparar la distribución estática.
+
+**Arquitectura de entrega prevista.** El prototipo local aún funciona sin servicios remotos.
+
+```mermaid
+flowchart LR
+    A["AWS Amplify Hosting"] -->|Juego y arte| B["Navegador"]
+    B <-->|Continuar partida| C["localStorage"]
+    B -->|POST /partidas al cruzar| D["API Gateway · HTTP API"]
+    D --> E["AWS Lambda · UmbralGit"]
+    E -->|Resumen validado| D
+    D -->|Resultado| B
+    E -.->|Opcional| F["DynamoDB"]
+```
+
+1. **Distribución.** Publicar únicamente el sitio estático en [AWS Amplify Hosting](https://docs.aws.amazon.com/amplify/hosting/userguide/manual-deploys.html). El ZIP debe abrir por `index.html` y contener todos los recursos que necesita la partida. El repositorio de entrega se publica por separado en GitHub.
+2. **Continuidad local.** Guardar en el navegador una secuencia versionada de acciones válidas por modo. Restaurar desde el estado inicial aplicando las acciones en orden. El último punto de recuperación de un puzle es la toma completada. Una partida corrupta o un navegador sin almacenamiento deben permitir jugar de nuevo con un aviso.
+3. **Verificación del aprendizaje.** Al cruzar, enviar a [API Gateway y Lambda](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html) la versión, modo, identificador aleatorio y acciones de la partida. Sustituir los nombres libres por etiquetas consistentes y los mensajes de commit por texto fijo. Excluir borradores, consultas y entradas inválidas. La función valida formato y tamaño, reconstruye las rutas, las operaciones de Git y la partitura, y exige `ready`. Nunca ejecuta una shell. Devuelve si la solución es válida, qué tipo de integración llegó a `main` y qué conceptos se practicaron. No basta que el cliente declare una victoria.
+4. **Fallo de red.** Conservar el resumen local, indicar «Validación pendiente» y reintentar con el mismo identificador. Una secuencia rechazada se distingue de un servicio inaccesible. Solo una respuesta válida recibe el estado «Verificada».
+5. **Ampliación si sobra tiempo.** DynamoDB guardaría únicamente el identificador y el resumen de un resultado verificado, con [escritura condicional](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html) para evitar duplicados. La recuperación de la partida queda en el navegador.
+
+**Dependencia externa.** Falta confirmar acceso y presupuesto para AWS. Antes de abrir la API al público, limitar solicitudes y tamaño de entrada, revisar permisos y configurar avisos de gasto. Si el backend se retrasa, mantener disponible la demo en Amplify con su resumen local y declarar la validación remota como pendiente. En la presentación solo se muestran servicios efectivamente utilizados.
 
 ## 6. Validación y alcance de la hackathon
 
@@ -284,16 +320,19 @@ La [prueba de interfaz](docs/arte/interfaz.html) usa una [simulación en JavaScr
 
 **Prueba reproducible del diseño.** Ejecutar `python3 tests/test_flujo_git.py -v` desde la raíz. El [guion de pruebas](tests/test_flujo_git.py) usa Git real en repositorios locales temporales y rutas de ejemplo. Comprueba doce casos de historial, preparación, fusión y recuperación, incluidos la tercera rama de integración y los caminos lineales. Queda por comprobar la jugabilidad y las colisiones físicas cuando Bit pueda caminar por los escenarios.
 
-### Orden de construcción
+### Orden de construcción y comprobación
 
-1. Probar con jugadores si distinguen una sola voz, dos voces desfasadas y dos voces sincronizadas sin depender del audio.
-2. Reutilizar la lógica compartida por cartas y terminal en el motor de producción. Para las mismas acciones, comprobar que coinciden rama activa, archivos, preparación, historial, conflicto y estado de la puerta. Abrir la ayuda o trasladar una carta a la terminal nunca debe alterar esos estados.
-3. Incorporar el movimiento de Bit a los dos recorridos. Conservar la posibilidad de practicar un conflicto, la prueba del resultado y la salida jugable si hay que reducir el alcance. Recortar primero diálogos, longitud de rutas y efectos.
-4. Integrar publicación y validación. Probar en una ventana privada con ambos órdenes de visita, reinicio y continuación tras recargar.
+| Hito | Evidencia para darlo por terminado |
+| --- | --- |
+| 1. Inicio y paquete web | Abrir el sitio empaquetado en un directorio vacío. Completar la misión desde «Silencio» y entrar directamente al conflicto de práctica. |
+| 2. Enlace de prueba | Acceder a la versión de Amplify en una ventana privada. Verificar ambos modos, imágenes y controles. Si falta acceso a AWS, avanzar con los hitos locales. |
+| 3. Guardado y reproducción | Recargar tras un `add` y durante un conflicto. Al continuar, `status`, mapa y versiones coinciden. Cancelar recupera la rama original. |
+| 4. Validación | El mismo motor acepta soluciones divergentes y lineales, rechaza una ruta imposible o una mezcla desfasada y permite reintentar tras una desconexión. |
+| 5. Entrega | Probar el enlace final con alguien ajeno al desarrollo. Verificar las rutas del README, grabar la demo y entregar los tres enlaces. |
 
 ### Prueba con una persona que está aprendiendo Git
 
-- ¿Descubre el problema de las placas explorando antes de abrir el panel?
+- ¿Entiende por qué Bit necesita dos ecos y qué debe hacer primero?
 - ¿Puede consultar una carta, editar su comando en la terminal y volver a las cartas sin perder el hilo?
 - Antes de entrar en la segunda rama, ¿puede anticipar por qué no estará el primer eco?
 - Durante la fusión, ¿identifica qué dos cambios se conservaron y qué decisión sigue pendiente?

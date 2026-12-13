@@ -26,7 +26,7 @@ La puerta se abre cuando las dos grabaciones suenan al mismo tiempo en la versi�
 
 El [simulador de Git](docs/arte/umbral-git.js) mantiene en memoria las dos rutas, la partitura, el área de preparación y el historial. Las cartas y la terminal usan el mismo motor. Los comandos del juego solo afectan la partida. Recargar la página o cambiar de modo reinicia el progreso.
 
-La versión actual usa HTML, CSS y JavaScript. Todavía faltan el despliegue público y el guardado persistente. La [arquitectura propuesta](GITVERSE.md#5-tecnología-propuesta) contempla AWS Amplify Hosting para publicar el juego, Lambda para validar las partidas y DynamoDB para guardar el progreso.
+El [alcance del MVP](GITVERSE.md#alcance-de-la-entrega) mantiene HTML, CSS, JavaScript y SVG. Quedan pendientes el guardado local y la [integración con AWS](GITVERSE.md#5-arquitectura-del-mvp). El plan es publicar el juego en Amplify Hosting y validar las soluciones con API Gateway y Lambda. El registro de resultados en DynamoDB es opcional.
 
 ## Verificar el prototipo
 

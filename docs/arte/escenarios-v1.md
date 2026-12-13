@@ -4,7 +4,7 @@
 
 **Una puerta que se recuerda por cómo suena.** Bit oye una parte de la melodía en una cinta del pasado. En el futuro, sus pisadas dibujan la otra. Las dos se oyen juntas en Umbral al sincronizar los ecos. Cada sonido tiene una señal visible equivalente.
 
-Los nombres Rebobina y Altacielo, la secuencia de cinco pasos y la regla de las quince losetas son propuestas para la primera prueba de juego.
+El [MVP](../../GITVERSE.md#alcance-de-la-entrega) conserva los dos escenarios y sus puzles por selección. Las indicaciones sobre sonido, desplazamiento libre y colisiones son referencias para una ampliación.
 
 ## 1. Umbral · Escuchar
 
@@ -80,7 +80,7 @@ Si hay atasco, la primera pista puede ser «Guarda el centro del puente para cam
 
 Abrir [escenarios.html](escenarios.html) en navegador, con las imágenes de la misma carpeta. Los dos arcos laterales del observatorio permiten entrar en cada puzle. La opción «Solo arte» oculta las zonas de interacción y permite comparar los tres encuadres. La maqueta conserva el avance al cambiar de vista durante la sesión.
 
-Es un estudio de composición con controles superpuestos. Los personajes y la pantalla de tubo están dibujados dentro del concepto. No hay todavía desplazamiento físico, sonido, guardado, simulación de Git ni apertura de la puerta. La aventura en Phaser tendrá sus propias capas y controles.
+Es un estudio de composición con controles superpuestos. Los personajes y la pantalla de tubo están dibujados dentro del concepto. El [prototipo integrado](interfaz.html?libre) usa estos puzles para grabar los ecos, simular Git y abrir la puerta.
 
 ## 6. Referencias y prompts
 
