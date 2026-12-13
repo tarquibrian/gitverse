@@ -27,32 +27,55 @@
  <button id="arcade" class="portal" hidden>□ Rebobina</button>
  <button id="city" class="portal" hidden>◇ Altacielo</button>
 </section>
-<section class="panel">
+<section class="panel" aria-label="Mesa de acciones">
+ <div id="guide">
+  <div class="portrait" aria-hidden="true"></div>
+  <div class="speech" role="status" aria-atomic="true">
+   <strong id="speaker">Bit</strong>
+   <span id="feedback"></span>
+  </div>
+  <button id="hint" aria-label="Pista para el siguiente paso">
+   <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 14v-2a5 5 0 1 1 6 0v2zM8 17h4M1 7h1m16 0h1M3 1l1 1m12 0 1-1"/></svg>Pista
+  </button>
+ </div>
  <nav aria-label="Controles">
-  <button data-tab="cards"><kbd>C</kbd> Cartas</button>
-  <button data-tab="term"><kbd>T</kbd> Terminal</button>
-  <button data-tab="map"><kbd>M</kbd> Mapa</button>
-  <button data-tab="beat" hidden><kbd>P</kbd> Compás</button>
-  <span id="signal"></span>
+  <button data-tab="cards" aria-keyshortcuts="C" aria-controls="cards"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 14H2V2h10v2M7 6h10v12H7zM12 9v6m-3-3h6"/></svg>Cartas <kbd>C</kbd></button>
+  <button data-tab="term" aria-keyshortcuts="T" aria-controls="term"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h16v14H2zM5 7l3 3-3 3m5 0h5"/></svg>Terminal <kbd>T</kbd></button>
+  <button data-tab="map" aria-keyshortcuts="M" aria-controls="map"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5l5-2 6 2 5-2v12l-5 2-6-2-5 2zM7 3v12m6-10v12"/></svg>Mapa <kbd>M</kbd></button>
+  <button data-tab="beat" aria-keyshortcuts="P" aria-controls="beat"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8v4m4-9v14m4-11v8m4-10v12m4-8v4"/></svg>Compás <kbd>P</kbd></button>
+  <button id="signal" title="Estado de la rama activa" aria-haspopup="dialog">
+    <span class="echoes" aria-hidden="true"><i id="echoA"></i><i id="echoC"></i></span>
+    <span id="signalText"></span>
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg>
+  </button>
  </nav>
  <div id="cards" class="page">
   <div id="deck"></div>
   <section id="detail">
-   <div class="row"><strong id="label"></strong><button class="info" id="explain" aria-label="Información sobre esta carta">ⓘ</button><span id="arg"></span></div>
+   <div class="row detail-title">
+    <strong id="label"></strong>
+    <button class="info" id="explain" aria-label="Información sobre esta carta" title="Qué hace esta carta">i</button>
+    <label id="field"><span id="fieldName"></span><span id="arg"></span></label>
+   </div>
    <div class="row" id="branchOptions" hidden>
     <label>Desde <select id="origin" aria-label="Línea de origen"></select></label>
     <label><input type="checkbox" id="enterBranch"> Viajar al crear</label>
    </div>
    <p id="effect"></p>
-   <div class="command" id="preview"></div>
-   <div class="row"><button id="transfer">Llevar a terminal</button><button class="primary" id="fire">Ejecutar ↵</button></div>
+   <div class="action-row">
+    <button id="transfer" aria-label="Llevar a terminal" title="Copiar el comando a la terminal sin ejecutarlo">
+     <code id="preview"></code>
+     <span class="to-term">Llevar a terminal <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+    </button>
+    <button class="primary" id="fire"><span id="fireText">Ejecutar</span><kbd aria-hidden="true">↵</kbd></button>
+   </div>
   </section>
  </div>
  <div class="page" id="term" hidden>
   <div id="shell" role="log" aria-label="Historial de la terminal"></div>
   <form class="row" autocomplete="off">
    <span id="prefix"></span><input id="line" list="suggest" spellcheck="false" autocapitalize="off" aria-label="Comando Git" placeholder="git status" maxlength="150"><datalist id="suggest"></datalist>
-   <button type="button" class="info" aria-label="Ayuda de terminal" id="syntax">ⓘ</button>
+   <button type="button" class="info" aria-label="Ayuda de terminal" title="Ayuda de terminal" id="syntax">i</button>
    <button class="primary">Ejecutar ↵</button>
   </form>
  </div>
@@ -61,12 +84,11 @@
   <div class="map-side"><input id="filter" type="search" placeholder="Buscar rama" aria-label="Buscar rama"><div id="branches"></div></div>
  </div>
  <div class="page" id="beat" hidden>
-  <section><small>PULSO.TXT</small><h2 id="mixTitle">Sincroniza los ecos</h2>
-  <p>Elige un tiempo para cada eco. Observa las placas mientras ensayas.</p>
+  <section><small id="mixContext">PULSO.TXT</small><h2 id="mixTitle">Sincroniza los ecos</h2>
+  <p id="mixDesc"></p>
   <div class="row"><button id="compare">Ver las versiones</button><button class="primary" id="apply">Aplicar mezcla</button></div></section>
   <div id="score"></div>
  </div>
- <output id="feedback" aria-live="polite"></output>
 </section>
 <footer><span>GITVERSE &nbsp; ✦ &nbsp; EL ÚLTIMO COMPÁS</span><span id="saved" role="status"></span><a href="../../index.html">Volver al inicio</a><a id="mode" href="?libre">Jugar desde Silencio →</a></footer>
 </main>
@@ -83,5 +105,6 @@
 <script src="umbral-git.js"></script>
 <script src="partida.js"></script>
 <script src="verificacion.js"></script>
+<script src="guia.js"></script>
 <script src="interfaz.js"></script>
 </html>

@@ -14,6 +14,8 @@ ASSETS = (
     "interfaz.html",
     "interfaz.css",
     "interfaz.js",
+    "cartas.svg",
+    "guia.js",
     "umbral-git.js",
     "partida.js",
     "verificacion.js",

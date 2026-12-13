@@ -28,7 +28,7 @@ La [demo pública en AWS Amplify](https://gitverse.amplify.app/) permite complet
 
 **Prueba local.** Abre la [pantalla de inicio](index.html) en el navegador. «Jugar desde Silencio» inicia una [partida libre](docs/arte/interfaz.html?libre) en `main` con los dos arcos disponibles. «Practicar un conflicto» abre el [último compás](docs/arte/interfaz.html) con las grabaciones en ramas divergentes. El inicio ofrece continuar cada modo por separado. La [galería de escenarios](docs/arte/escenarios.html) sigue disponible por separado.
 
-![Cartas, vista previa del comando y rama activa en Umbral](docs/arte/interfaz-v1.png)
+El panel de Umbral evolucionó desde el [primer diseño](docs/arte/interfaz-v1.png) hasta las [cartas ilustradas](docs/arte/cartas.svg) y las pistas de Bit.
 
 ### Estado del diseño
 
@@ -114,9 +114,9 @@ El jugador decide qué quiere aislar. Puede abrir una rama por época, una por i
 
 ### Cartas y terminal en el mismo panel
 
-En la prueba local, C abre las cartas, T la terminal y M el mapa. La pestaña Compás (P) está disponible al reunir los dos recorridos, incluso si la historia es lineal. El signo de interrogación muestra ayuda general. El icono de información explica la carta elegida o el comando escrito. El botón superior con la rama activa abre el mapa. Tras sincronizar los ecos en `main`, el botón «Cruzar el portal» abre el desenlace de la prueba.
+En Umbral, C abre las cartas, T la terminal y M el mapa. La pestaña Compás (P) está disponible al reunir los dos recorridos, incluso si la historia es lineal. El signo de interrogación muestra ayuda general. El icono de información explica la carta elegida o el comando escrito. El botón superior con la rama activa abre el mapa. Tras sincronizar los ecos en `main`, el botón «Cruzar el portal» abre el desenlace de la misión.
 
-El panel se abre sobre la parte inferior de la escena. Deja a la vista la puerta, las placas y la rama activa. Se puede saltar entre los controles sin interrumpir el puzle, perder una resolución a medias ni repetir una acción. No hay que elegir nivel de experiencia al empezar.
+Bit indica el siguiente paso en la parte inferior de la escena y distingue los avisos de conflicto de los errores de comando. «Pista» explica el motivo y ofrece abrir la carta, el mapa o el compás sin ejecutar comandos. El indicador de los dos ecos muestra qué grabaciones hay en la rama activa y permite consultar `git status`. Cambiar de pestaña conserva el nombre de rama o el mensaje de anclaje que se está escribiendo en la carta.
 
 1. **Explorar.** Seleccionar una carta muestra qué ocurrirá y el comando exacto con sus parámetros. La selección por sí sola no cambia el mundo. Se eligen ramas o archivos disponibles. Al abrir una línea se puede editar el nombre sugerido. Al confirmar se puede editar el mensaje.
 2. **Entender.** El botón «ⓘ» abre una explicación con un ejemplo y el efecto en la partida actual. Funciona con ratón y teclado. Al escribir un comando reconocido se puede abrir la misma ficha desde la terminal.
@@ -142,7 +142,7 @@ La advertencia del ejemplo aparece si el estado actual la justifica. Una fusión
 
 | Carta o consulta | Sintaxis de la terminal del juego | Información disponible |
 | --- | --- | --- |
-| Inspeccionar | `git status` | Distingue cambios locales, preparados y conflictos pendientes. |
+| Estado | `git status` | Distingue cambios locales, preparados y conflictos pendientes. |
 | Consultar líneas | `git branch` | Lista las ramas y marca la activa con un asterisco. |
 | Abrir línea | `git branch <nombre> [origen]` | Crea una rama desde la elegida o la actual si se omite el origen. Bit permanece en su línea. |
 | Viajar al crear | `git switch -c <nombre> [origen]` | Crea una rama y la activa en el mismo paso. |
@@ -150,8 +150,8 @@ La advertencia del ejemplo aparece si el estado actual la justifica. Una fusión
 | Preparar | `git add <archivo> [archivo…]` o `git add .` | Prepara la selección o todas las ediciones locales. |
 | Anclar | `git commit -m "mensaje"` | Explica qué se guardará y qué quedará pendiente. |
 | Reunir ecos | `git merge <rama>` | Distingue la línea que aporta cambios de la que los recibe. |
-| Cancelar fusión | `git merge --abort` | Explica qué ensayo se descartará al recuperar el estado anterior. |
-| Ver historia | `git log` | Recorre los anclajes de la línea activa. El mapa completo muestra también las demás ramas. |
+| Cancelar | `git merge --abort` | Explica qué ensayo se descartará al recuperar el estado anterior. |
+| Historia | `git log` | Recorre los anclajes de la línea activa. El mapa completo muestra también las demás ramas. |
 
 **Ayuda progresiva.** Cada carta resume el efecto y «ⓘ» permite consultar el detalle. Quien domina Git puede escribir desde el inicio. La terminal ofrece sugerencias de comandos, ramas y archivos. Un error conserva el texto y, cuando reconoce el fallo, propone una corrección sin ejecutarla. Las cartas siguen disponibles toda la partida y usarlas permite alcanzar el mismo final.
 

@@ -15,12 +15,18 @@ Abre la demo en un navegador de escritorio. Puedes jugar sin instalar dependenci
 - **Jugar desde Silencio.** Elige los nombres de tus ramas y visita Rebobina y Altacielo en el orden que quieras.
 - **Practicar un conflicto.** Empiezas con dos ramas divergentes. Elige «Reunir ecos» o escribe `git merge main` en la terminal. Ajusta las notas, prepara el resultado y crea un anclaje. Después lleva la mezcla a `main`.
 
+En el panel inferior, **Pista** abre la explicación de Bit y te permite ir a la acción sugerida. Pulsa el indicador de los ecos ámbar y cian para ver qué hay en tu rama y consultar `git status`.
+
+Cada carta muestra el comando y su efecto. **Ejecutar** lo aplica a la partida. **Llevar a terminal** lo copia para que puedas editarlo antes de enviarlo. Si estás escribiendo un nombre de rama o un mensaje de anclaje, puedes consultar el mapa y volver a la carta sin perder el texto.
+
 | Tecla | Acción |
 | --- | --- |
 | C | Elegir una carta y ver el comando que ejecutará |
 | T | Escribir comandos o editar el que enviaste desde una carta |
 | M | Buscar ramas y consultar dónde se separan sus historias |
 | P | Ajustar el compás cuando estén disponibles los dos recorridos |
+| Enter | Confirmar el nombre de la rama o el mensaje de anclaje, o enviar el comando en la terminal |
+| Esc | Cerrar un diálogo o regresar a las cartas desde la terminal |
 
 La puerta se abre cuando las dos grabaciones suenan al mismo tiempo en la versión confirmada de `main` y no quedan cambios pendientes. Una solución sin conflictos también es válida.
 
@@ -45,7 +51,7 @@ node --test tests/*.test.cjs
 python3 tests/test_flujo_git.py -v
 ```
 
-El primero prueba el simulador, la recuperación de partidas, la validación y el código empaquetado de Lambda. El segundo reproduce flujos equivalentes con Git real en repositorios temporales aislados. Para probar las ramas libres en el navegador, sigue el [recorrido manual](GITVERSE.md#6-validación-y-alcance-de-la-hackathon).
+El primero prueba el simulador, las pistas de Bit, la recuperación de partidas, la validación y el código empaquetado de Lambda. El segundo reproduce flujos equivalentes con Git real en repositorios temporales aislados. Para probar las ramas libres en el navegador, sigue el [recorrido manual](GITVERSE.md#6-validación-y-alcance-de-la-hackathon).
 
 ## Preparar la demo
 
