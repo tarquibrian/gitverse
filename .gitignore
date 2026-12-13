@@ -1,0 +1,23 @@
+# Material local del concurso
+/reglas.aws.cero.pdf
+
+# Configuración y credenciales locales
+.env
+.env.*
+!.env.example
+.aws/
+*.pem
+*.key
+
+# Dependencias, compilación y pruebas
+node_modules/
+dist/
+coverage/
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+
+# Archivos del sistema
+.DS_Store
+._*

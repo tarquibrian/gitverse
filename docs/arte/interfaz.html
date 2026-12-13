@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitVerse · El último compás</title>
+<link rel="stylesheet" href="interfaz.css">
+<main>
+<section id="room" aria-label="Observatorio Umbral">
+ <div id="world">
+  <svg viewBox="0 0 1672 941" aria-hidden="true">
+   <g id="amberGlow"><path class="trace" d="M445 578L742 657"/><path d="M792 170L836 212"/></g>
+   <g id="cyanGlow"><path class="trace" d="M1225 578L922 657"/><path d="M881 170L836 212"/></g>
+   <path id="stem" d="M836 212V266"/>
+  </svg>
+  <div class="sprite" id="bit"></div><div class="sprite" id="amber"></div><div class="sprite" id="cyan"></div>
+ </div>
+ <div class="hud">
+  <div class="objective"><small>✦ &nbsp;UMBRAL</small><strong id="goal"></strong></div>
+  <div class="row">
+    <button id="branch" title="Mapa temporal"></button>
+    <button id="help" aria-label="Cómo jugar" title="Cómo jugar">?</button>
+    <button id="reset" aria-label="Reiniciar escena" title="Reiniciar escena">↻</button>
+  </div>
+ </div>
+ <button id="exit" class="primary" hidden>Cruzar el portal</button>
+ <button id="arcade" class="portal" hidden>□ Rebobina</button>
+ <button id="city" class="portal" hidden>◇ Altacielo</button>
+</section>
+<section class="panel">
+ <nav aria-label="Controles">
+  <button data-tab="cards"><kbd>C</kbd> Cartas</button>
+  <button data-tab="term"><kbd>T</kbd> Terminal</button>
+  <button data-tab="map"><kbd>M</kbd> Mapa</button>
+  <button data-tab="beat" hidden><kbd>P</kbd> Compás</button>
+  <span id="signal"></span>
+ </nav>
+ <div id="cards" class="page">
+  <div id="deck"></div>
+  <section id="detail">
+   <div class="row"><strong id="label"></strong><button class="info" id="explain" aria-label="Información sobre esta carta">ⓘ</button><span id="arg"></span></div>
+   <div class="row" id="branchOptions" hidden>
+    <label>Desde <select id="origin" aria-label="Línea de origen"></select></label>
+    <label><input type="checkbox" id="enterBranch"> Viajar al crear</label>
+   </div>
+   <p id="effect"></p>
+   <div class="command" id="preview"></div>
+   <div class="row"><button id="transfer">Llevar a terminal</button><button class="primary" id="fire">Ejecutar ↵</button></div>
+  </section>
+ </div>
+ <div class="page" id="term" hidden>
+  <div id="shell" role="log" aria-label="Historial de la terminal"></div>
+  <form class="row" autocomplete="off">
+   <span id="prefix"></span><input id="line" list="suggest" spellcheck="false" autocapitalize="off" aria-label="Comando Git" placeholder="git status" maxlength="150"><datalist id="suggest"></datalist>
+   <button type="button" class="info" aria-label="Ayuda de terminal" id="syntax">ⓘ</button>
+   <button class="primary">Ejecutar ↵</button>
+  </form>
+ </div>
+ <div class="page" id="map" hidden>
+  <div id="graph"></div>
+  <div class="map-side"><input id="filter" type="search" placeholder="Buscar rama" aria-label="Buscar rama"><div id="branches"></div></div>
+ </div>
+ <div class="page" id="beat" hidden>
+  <section><small>PULSO.TXT</small><h2 id="mixTitle">Sincroniza los ecos</h2>
+  <p>Elige un tiempo para cada eco. Observa las placas mientras ensayas.</p>
+  <div class="row"><button id="compare">Ver las versiones</button><button class="primary" id="apply">Aplicar mezcla</button></div></section>
+  <div id="score"></div>
+ </div>
+ <output id="feedback" aria-live="polite"></output>
+</section>
+<footer><span>GITVERSE &nbsp; ✦ &nbsp; EL ÚLTIMO COMPÁS</span><a href="escenarios.html">Volver a los escenarios</a><a id="mode" href="?libre">Jugar desde Silencio →</a></footer>
+</main>
+<dialog id="puzzle" aria-label="Grabar un eco"><iframe title="Puzle de la época"></iframe></dialog>
+<dialog id="dialog" aria-labelledby="heading"><small>GITVERSE &nbsp; / &nbsp; UMBRAL</small><h2 id="heading"></h2><p id="body"></p><div class="row"><button id="close">Cerrar</button><button class="primary" id="accept" hidden></button></div></dialog>
+<script src="umbral-git.js"></script>
+<script src="interfaz.js"></script>
+</html>
