@@ -110,6 +110,8 @@ h2{font-size:20px;margin:4px 0}
  #feedback{font-size:13px}
 }
 footer{flex-wrap:wrap}
+#saved{letter-spacing:0;color:var(--teal)}
+#saved.warning{color:var(--gold);flex-basis:100%;font-size:13px;order:-1;text-align:center}
 #mode{color:var(--gold)}
 .portal{position:absolute;top:41%;transform:translate(-50%,-50%);background:#15112df0;color:var(--gold);border-color:currentColor;box-shadow:0 3px 0 #100c27}
 #arcade{left:23.5%}

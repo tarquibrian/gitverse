@@ -1,7 +1,8 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const libre=new URLSearchParams(location.search).has('libre');
-const git = new UmbralGit({libre});
+const partida = new Partida(libre);
+const git = partida.git;
 if(libre){
   $('mode').textContent='Probar solo el final →';
   $('mode').href='interfaz.html';
@@ -9,7 +10,11 @@ if(libre){
 }
 
 const tabs=[...document.querySelectorAll('[data-tab]')];
-let view='cards',selected=libre?'branch':'merge',mix=[1,3],tick=0,historyPos=0,draft='',onAccept;
+function compasActual(){
+ const otra=git.busy&&!git.applied?git.nodes[git.refs.get(git.incoming)].beat:[];
+ return git.track.map((v,i)=>v||otra[i]||[1,3][i]);
+}
+let view='cards',selected=libre?'branch':'merge',mix=partida.ensayo||compasActual(),tick=0,historyPos=0,draft='',onAccept;
 const historyList=[];
 const cards={
  merge:['Reunir ecos','merge','#ffce77','M5 4v6l7 6 7-6V4M12 16v5M3 3h4v4H3zM17 3h4v4h-4zM10 19h4v3h-4z','Trae los cambios de una rama a la actual. Si hay cambios incompatibles, tendrás que decidir cómo combinarlos.'],
@@ -29,16 +34,27 @@ function modal(title,body,accept='',fn){
 }
 $('accept').onclick=()=>{$('dialog').close();onAccept?.()};
 $('close').onclick=()=>$('dialog').close();
-$('reset').onclick=()=>modal('¿Reiniciar la partida?','Perderás los cambios de esta sesión.','Reiniciar',()=>location.reload());
+function estadoGuardado(){
+ $('saved').textContent=partida.aviso||(partida.anterior?'✓ Guardado en este navegador':'Guardado automático');
+ $('saved').classList.toggle('warning',!!partida.aviso);
+}
+function reiniciar(){
+ const detalle=libre?'Se borrará tu aventura. Conservarás la práctica de conflicto.':'Se borrará la práctica de conflicto. Conservarás tu aventura.';
+ modal('¿Reiniciar la partida?',detalle,'Reiniciar',()=>{
+   if(partida.reiniciar())location.reload();
+   else estadoGuardado();
+ });
+}
+$('reset').onclick=reiniciar;
 $('help').onclick=()=>{
  const intro=libre?'Elige tus propias líneas. Abre dos desde Silencio para experimentar con historias paralelas, o graba ambos ecos en una sola. Entra por los arcos y lleva el dueto a main.':'Empiezas en el acto final. El ámbar está en main y el cian en feat/cian. Lleva las dos voces a main.';
- modal('El último compás',intro+'\n\nC · Cartas. Abrir línea permite elegir origen y nombre.\nT · Terminal. Prueba git switch -c prueba.\nM · Busca y visita tus líneas.\nP · Sincroniza las dos voces.\n\nLa partida se reinicia al recargar. Los comandos son simulados.');
+ modal('El último compás',intro+'\n\nC · Cartas. Abrir línea permite elegir origen y nombre.\nT · Terminal. Prueba git switch -c prueba.\nM · Busca y visita tus líneas.\nP · Sincroniza las dos voces.\n\nCada modo se guarda en este navegador. Completa el puzle y lleva el eco a Umbral para conservarlo. Los comandos son simulados.');
 };
 let epoch;
 const puzzle=$('puzzle'), frame=puzzle.querySelector('iframe');
 function take(i,steps){
- git.capture(i,steps);
- mix=git.track.map((t,j)=>t||[1,3][j]);
+ partida.ejecutar(['eco',i,steps]);
+ mix=compasActual();
  selected=suggest();
  show('cards');
  message('Grabación local en '+git.name+'. Puedes prepararla para anclarla.');
@@ -197,17 +213,14 @@ function preview(){
 }
 function act(cmd) {
  let result,error=false;
- try {result=git.run(cmd)} catch(e){result=e.message;error=true}
+ try {result=partida.ejecutar(['git',cmd])} catch(e){result=e.message;error=true}
  if(!error){historyList.push(cmd); historyPos=historyList.length}
  const line=document.createElement('div');line.textContent='$ '+cmd;
  $('shell').append(line,document.createTextNode(result+'\n'));
  if(!error&&view==='term')$('line').value='';
  const conflict=!error&&git.busy&&!git.applied&&/^git\s+merge\s+/.test(cmd);
  if(!error){
-   if(conflict){
-     const remote=git.nodes[git.refs.get(git.incoming)].beat;
-     mix=git.track.map((v,i)=>v||remote[i]||[1,3][i]);
-   }else if(git.clean)mix=git.track.map((v,i)=>v||[1,3][i]);
+   if(conflict||git.clean)mix=partida.ensayo||compasActual();
    selected=suggest();
  }
  if(error&&view==='cards')return message(result,true);
@@ -255,7 +268,7 @@ function renderBeat(){
      button.style.setProperty('--tone',color);
      button.setAttribute('aria-label',name+' tiempo '+j);button.setAttribute('aria-pressed',String(mix[i]===j));
      button.textContent=mix[i]===j?(i?'◆':'■'):'·';
-     button.onclick=()=>{mix[i]=j;renderBeat();board.children[5+i*5+j].focus({preventScroll:true});light();message('Ensayo local. Aplica la mezcla cuando esté lista.')};
+     button.onclick=()=>{mix[i]=j;partida.ensayar(mix);estadoGuardado();renderBeat();board.children[5+i*5+j].focus({preventScroll:true});light();message('Ensayo local. Aplica la mezcla cuando esté lista.')};
      board.append(button)
    }
  }
@@ -266,7 +279,7 @@ $('compare').onclick=()=>{
  modal('Partitura · pulso.txt',git.name+'    '+format(git.beat)+alt+'\nEnsayo    '+format(mix)+'\n\nA es ámbar y C es cian. Busca el modo de iluminar ambas placas en el mismo tiempo.')
 };
 $('apply').onclick=()=>{
- try{git.apply(mix);selected=suggest();show('cards');message(git.together?'Los dos ecos llegan juntos. '+hint()[1]:'Se oyen en tiempos distintos. Puedes volver a editar el compás.')}
+ try{partida.ejecutar(['compas',[...mix]]);selected=suggest();show('cards');message(git.together?'Los dos ecos llegan juntos. '+hint()[1]:'Se oyen en tiempos distintos. Puedes volver a editar el compás.')}
  catch(e){message(e.message,true)}
 };
 function light(){
@@ -343,6 +356,7 @@ function renderBranches(){
 }
 $('filter').oninput=renderBranches;
 function show(id){
+ estadoGuardado();
  const canEdit=git.canMix;
  $('arcade').hidden=!libre||git.busy||!!git.work[RUTAS[0]];
  $('city').hidden=!libre||git.busy||!!git.work[RUTAS[1]];
@@ -370,7 +384,7 @@ $('exit').onclick=()=>{
    story.some(n=>n.parents.length===2)?'Los cambios de las dos historias eran compatibles. Git pudo combinarlos automáticamente.':
    'La historia de main es lineal. Cada anclaje partió del anterior, así que pudiste sincronizar los ecos sin resolver un conflicto.';
  const extra=libre&&!resolved?'\n\n¿Quieres practicar un conflicto? Cierra este mensaje y elige «Probar solo el final».':'';
- modal('Bit vuelve a casa','Los ecos llegaron juntos en el tiempo '+git.track[0]+'. La puerta de Umbral está abierta.\n\n'+recap+extra,'Jugar de nuevo',()=>location.reload());
+ modal('Bit vuelve a casa','Los ecos llegaron juntos en el tiempo '+git.track[0]+'. La puerta de Umbral está abierta.\n\n'+recap+extra,'Jugar de nuevo',reiniciar);
 };
 tabs.forEach(b=>b.onclick=()=>show(b.dataset.tab));
 $('branch').onclick=()=>show('map');
@@ -382,4 +396,15 @@ document.addEventListener('keydown',e=>{
  if(index>=0){e.preventDefault();show(tabs[index].dataset.tab)}
 });
 $('shell').textContent='Umbral · Terminal de práctica\nEscribe git status o lleva una carta a la terminal.\n';
-show('cards');
+if(partida.datos.acciones.length)selected=suggest();
+show(partida.ensayo||(git.busy&&!git.applied&&git.canMix)?'beat':'cards');
+function comprobarGuardado(){
+ try{
+   if(!partida.vigente()){
+     partida.aviso='La partida cambió en otra pestaña. Recarga para ver los cambios.';
+     estadoGuardado();
+   }
+ }catch{ /* Los errores de almacenamiento se indican al leer o guardar. */ }
+}
+window.addEventListener('storage',comprobarGuardado);
+window.addEventListener('pageshow',e=>{if(e.persisted)comprobarGuardado()});

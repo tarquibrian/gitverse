@@ -24,9 +24,9 @@ Aventura de puzles en pixel art para una persona, en español y en navegador de 
 
 ### Estado actual
 
-La [demo pública en AWS Amplify](https://gitverse.amplify.app/) permite completar la misión y practicar el conflicto sin iniciar sesión. El guardado persistente, la validación remota y las pruebas con jugadores siguen pendientes.
+La [demo pública en AWS Amplify](https://gitverse.amplify.app/) permite completar la misión y practicar el conflicto sin iniciar sesión. El proyecto incorpora guardado en el navegador. Quedan pendientes la validación remota y las pruebas con jugadores.
 
-**Prueba local.** Abre la [pantalla de inicio](index.html) en el navegador. «Jugar desde Silencio» inicia una [partida libre](docs/arte/interfaz.html?libre) en `main` con los dos arcos disponibles. «Practicar un conflicto» abre el [último compás](docs/arte/interfaz.html) con las grabaciones en ramas divergentes. Cambiar de modo o recargar reinicia el progreso. La [galería de escenarios](docs/arte/escenarios.html) sigue disponible por separado.
+**Prueba local.** Abre la [pantalla de inicio](index.html) en el navegador. «Jugar desde Silencio» inicia una [partida libre](docs/arte/interfaz.html?libre) en `main` con los dos arcos disponibles. «Practicar un conflicto» abre el [último compás](docs/arte/interfaz.html) con las grabaciones en ramas divergentes. El inicio ofrece continuar cada modo por separado. La [galería de escenarios](docs/arte/escenarios.html) sigue disponible por separado.
 
 ![Cartas, vista previa del comando y rama activa en Umbral](docs/arte/interfaz-v1.png)
 
@@ -40,7 +40,7 @@ La [demo pública en AWS Amplify](https://gitverse.amplify.app/) permite complet
 | Escenarios | [Dirección artística de los tres mundos](docs/arte/escenarios-v1.md) y [maqueta interactiva de los puzles](docs/arte/escenarios.html). Las fichas de arte también contienen ideas para versiones posteriores. |
 | Interfaz en prueba | [Cartas, terminal, mapa y compás](docs/arte/interfaz.html) con ramas propias, puzles enlazados, fusiones y desenlace según el historial. |
 | Publicado | [Repositorio en GitHub](https://github.com/tarquibrian/gitverse) y [demo en Amplify](https://gitverse.amplify.app/). |
-| Pendiente de entrega | Guardado, validación remota, pruebas con principiantes y personas con experiencia y video. |
+| Pendiente de entrega | Validación remota, pruebas con principiantes y personas con experiencia y video. |
 
 ## 1. El encargo
 
@@ -292,7 +292,7 @@ Tras integrar          main → M      feat/cian → M
 ```mermaid
 flowchart LR
     A["AWS Amplify Hosting"] -->|Juego y arte| B["Navegador"]
-    B <-->|Continuar partida| C["localStorage · previsto"]
+    B <-->|Continuar partida| C["localStorage"]
     B -->|POST /partidas al cruzar| D["API Gateway · previsto"]
     D --> E["AWS Lambda · prevista"]
     E -->|Resumen validado| D
@@ -301,7 +301,7 @@ flowchart LR
 ```
 
 1. **Distribución activa.** La aplicación `gitverse` de AWS Amplify sirve el [paquete estático](README.md#preparar-la-demo). El ZIP incluye `index.html` en la raíz y todos los recursos de la partida. La publicación es manual e independiente de GitHub.
-2. **Continuidad local.** Guardar en el navegador una secuencia versionada de acciones válidas por modo. Restaurar desde el estado inicial aplicando las acciones en orden. El último punto de recuperación de un puzle es la toma completada. Una partida corrupta o un navegador sin almacenamiento deben permitir jugar de nuevo con un aviso.
+2. **Continuidad local.** [Partida](docs/arte/partida.js) guarda por modo una secuencia versionada de acciones válidas y el ensayo del compás por separado. Al abrir, reproduce las acciones desde el estado inicial. Se recupera la última toma llevada a Umbral. Si la partida está dañada o el navegador bloquea el almacenamiento, el juego avisa y permite seguir. Al detectar cambios desde otra pestaña, pide recargar para proteger el avance más reciente.
 3. **Verificación del aprendizaje.** Al cruzar, enviar a [API Gateway y Lambda](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html) la versión, modo, identificador aleatorio y acciones de la partida. Sustituir los nombres libres por etiquetas consistentes y los mensajes de commit por texto fijo. Excluir borradores, consultas y entradas inválidas. La función valida formato y tamaño, reconstruye las rutas, las operaciones de Git y la partitura, y exige `ready`. Nunca ejecuta una shell. Devuelve si la solución es válida, qué tipo de integración llegó a `main` y qué conceptos se practicaron. No basta que el cliente declare una victoria.
 4. **Fallo de red.** Conservar el resumen local, indicar «Validación pendiente» y reintentar con el mismo identificador. Una secuencia rechazada se distingue de un servicio inaccesible. Solo una respuesta válida recibe el estado «Verificada».
 5. **Ampliación si sobra tiempo.** DynamoDB guardaría únicamente el identificador y el resumen de un resultado verificado, con [escritura condicional](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html) para evitar duplicados. La recuperación de la partida queda en el navegador.

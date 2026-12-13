@@ -24,24 +24,26 @@ Abre la demo en un navegador de escritorio. Puedes jugar sin instalar dependenci
 
 La puerta se abre cuando las dos grabaciones suenan al mismo tiempo en la versión confirmada de `main` y no quedan cambios pendientes. Una solución sin conflictos también es válida.
 
+**Continuar una partida**. La aventura y la práctica se guardan por separado en este navegador. Para conservar un eco, termina el puzle y llévalo a Umbral. Puedes cerrar la pestaña incluso durante un conflicto y retomar la mezcla desde el inicio. El botón ↻ pide confirmación y reinicia solo el modo abierto. Si el navegador bloquea el guardado, aparece un aviso y puedes seguir jugando durante la sesión.
+
 Para jugar en local, descarga o clona el proyecto y abre [index.html](index.html). Si recibiste el ZIP, descomprímelo primero y conserva la carpeta `docs` junto al archivo de inicio.
 
 ## Cómo funciona
 
-El [simulador de Git](docs/arte/umbral-git.js) mantiene en memoria las dos rutas, la partitura, el área de preparación y el historial. Las cartas y la terminal usan el mismo motor. Los comandos del juego solo afectan la partida. Recargar la página o cambiar de modo reinicia el progreso.
+El [simulador de Git](docs/arte/umbral-git.js) mantiene en memoria las dos rutas, la partitura, el área de preparación y el historial. Las cartas y la terminal usan el mismo motor. Los comandos del juego solo afectan la partida. Para [recuperar el progreso](docs/arte/partida.js), el juego reproduce las acciones guardadas en `localStorage`, incluidos nombres de ramas y mensajes de anclaje. Borrar los datos del sitio elimina las partidas.
 
-**AWS en uso.** AWS Amplify aloja el sitio estático con HTML, CSS, JavaScript, SVG y recursos de pixel art. El navegador ejecuta la simulación y comprueba la victoria. El guardado persistente y la validación con API Gateway y Lambda siguen pendientes en la [arquitectura del MVP](GITVERSE.md#5-arquitectura-del-mvp). DynamoDB es opcional.
+**AWS en uso.** AWS Amplify aloja el sitio estático con HTML, CSS, JavaScript, SVG y recursos de pixel art. El navegador ejecuta la simulación y comprueba la victoria. La validación con API Gateway y Lambda sigue pendiente en la [arquitectura del MVP](GITVERSE.md#5-arquitectura-del-mvp). DynamoDB es opcional.
 
 ## Verificar el prototipo
 
 Desde la raíz del proyecto, con Node.js, Python 3 y Git instalados, ejecuta ambos conjuntos de pruebas.
 
 ```sh
-node --test tests/umbral.test.cjs
+node --test tests/*.test.cjs
 python3 tests/test_flujo_git.py -v
 ```
 
-El primero prueba el simulador. El segundo reproduce flujos equivalentes con Git real en repositorios temporales aislados. Para probar las ramas libres en el navegador, sigue el [recorrido manual](GITVERSE.md#6-validación-y-alcance-de-la-hackathon).
+El primero prueba el simulador y la recuperación de partidas. El segundo reproduce flujos equivalentes con Git real en repositorios temporales aislados. Para probar las ramas libres en el navegador, sigue el [recorrido manual](GITVERSE.md#6-validación-y-alcance-de-la-hackathon).
 
 ## Preparar la demo
 

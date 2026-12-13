@@ -13,6 +13,7 @@ ASSETS = (
     "interfaz.css",
     "interfaz.js",
     "umbral-git.js",
+    "partida.js",
     "escenarios.html",
     "umbral-v1.png",
     "umbral-fondo-v1.png",

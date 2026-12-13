@@ -56,12 +56,24 @@ a:focus-visible{outline:3px solid #7cf4da;outline-offset:5px}
   <nav aria-label="Elegir partida">
     <a href="docs/arte/interfaz.html?libre">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h2v1h2v2h3v2h3v1h2v2h-2v1h-3v2H7v2H5v1H3Z"/></svg>
-      Jugar desde Silencio
+      <span id="aventura">Jugar desde Silencio</span>
     </a>
     <a href="docs/arte/interfaz.html">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1h5v5H5v1h2v2H4V8H3V6H1Zm9 0h5v5h-2v2h-1v1H9v2h2v5H5v-5h2V8h3V7h1V6h-1Z"/></svg>
-      Practicar un conflicto
+      <span id="practica">Practicar un conflicto</span>
     </a>
   </nav>
 </main>
+<script src="docs/arte/umbral-git.js"></script>
+<script src="docs/arte/partida.js"></script>
+<script>
+function actualizarInicio(){
+  try {
+    document.getElementById('aventura').textContent=localStorage.getItem(clavePartida(true))?'Continuar aventura':'Jugar desde Silencio';
+    document.getElementById('practica').textContent=localStorage.getItem(clavePartida(false))?'Continuar práctica':'Practicar un conflicto';
+  } catch { /* Si el almacenamiento está bloqueado, ambos modos siguen disponibles. */ }
+}
+window.addEventListener('pageshow',actualizarInicio);
+window.addEventListener('storage',actualizarInicio);
+</script>
 </html>

@@ -1,0 +1,116 @@
+'use strict';
+
+const MotorGit = typeof module === 'undefined' ? UmbralGit : require('./umbral-git.js');
+const esConsulta = cmd => ['git status','git branch','git branch --list','git log'].includes(cmd);
+const esCompas = notas => Array.isArray(notas) && notas.length === 2 &&
+  notas.every(n => Number.isInteger(n) && n >= 1 && n <= 4);
+
+// Tanto la recuperación local como el verificador empiezan en el mismo estado inicial.
+function ejecutarAccion(git, accion) {
+  if (!Array.isArray(accion)) throw Error('Acción inválida');
+  const [tipo, valor, pasos] = accion;
+  if (tipo === 'git' && accion.length === 2 && typeof valor === 'string' &&
+      valor === valor.trim() && !esConsulta(valor)) return git.run(valor);
+  if (tipo === 'eco' && accion.length === 3 && git.libre) return git.capture(valor, pasos);
+  if (tipo === 'compas' && accion.length === 2 && esCompas(valor)) return git.apply(valor);
+  throw Error('Acción inválida');
+}
+
+function reproducir(partida) {
+  const {version, modo, id, acciones} = partida;
+  if (version !== 1 || !['libre','practica'].includes(modo) ||
+      typeof id !== 'string' || !/^[0-9a-f]{32}$/.test(id) || !Array.isArray(acciones)) {
+    throw Error('Partida inválida');
+  }
+  const git = new MotorGit({libre: modo === 'libre'});
+  for (const accion of acciones) ejecutarAccion(git, accion);
+  return git;
+}
+
+function clavePartida(libre) {
+  return libre ? 'gitverse:libre' : 'gitverse:practica';
+}
+
+class Partida {
+  constructor(libre, almacenamiento = () => localStorage) {
+    const modo = libre ? 'libre' : 'practica';
+    this.clave = clavePartida(libre);
+    this.datos = {version: 1, modo, id: Array.from(crypto.getRandomValues(new Uint8Array(16)),
+      n => n.toString(16).padStart(2,'0')).join(''), acciones: []};
+    this.git = new MotorGit({libre});
+    this.ensayo = null;
+    this.aviso = '';
+    try {
+      this.local = almacenamiento();
+      this.anterior = this.local.getItem(this.clave);
+    } catch {
+      this.aviso = 'Sin guardado. El navegador bloqueó el almacenamiento.';
+      return;
+    }
+    if (this.anterior === null) return;
+    try {
+      const {datos, ensayo} = JSON.parse(this.anterior);
+      if (datos.modo !== modo) throw Error();
+      const git = reproducir(datos);
+      if (ensayo !== null && (!git.canMix || !esCompas(ensayo))) throw Error();
+      this.git = git;
+      this.datos = datos;
+      this.ensayo = ensayo;
+    } catch {
+      this.aviso = 'No se pudo recuperar la partida. Tu próximo cambio iniciará otra.';
+    }
+  }
+
+  ejecutar(accion) {
+    if (accion[0] === 'git' && esConsulta(accion[1])) return this.git.run(accion[1]);
+    const resultado = ejecutarAccion(this.git, accion);
+    this.datos.acciones.push(accion);
+    if (accion[0] !== 'git' || this.git.clean || (this.git.busy && !this.git.applied && /^git\s+merge\s/.test(accion[1]))) {
+      this.ensayo = null;
+    }
+    this.guardar();
+    return resultado;
+  }
+
+  ensayar(notas) {
+    this.ensayo = [...notas];
+    this.guardar();
+  }
+
+  // Una pestaña vieja no debe sobrescribir ni reiniciar el progreso de otra.
+  vigente() {
+    return this.local.getItem(this.clave) === this.anterior;
+  }
+
+  guardar() {
+    try {
+      if (!this.vigente()) {
+        this.aviso = 'Otra pestaña cambió la partida. Recarga para continuar desde allí.';
+        return;
+      }
+      const texto = JSON.stringify({datos: this.datos, ensayo: this.ensayo});
+      this.local.setItem(this.clave, texto);
+      this.anterior = texto;
+      this.aviso = '';
+    } catch {
+      this.aviso = 'No se pudo guardar el progreso. Puedes seguir jugando en esta pestaña.';
+    }
+  }
+
+  reiniciar() {
+    if (!this.local) return true;
+    try {
+      if (!this.vigente()) {
+        this.aviso = 'La partida cambió en otra pestaña. Recarga antes de reiniciar.';
+        return false;
+      }
+      this.local.removeItem(this.clave);
+      return true;
+    } catch {
+      this.aviso = 'No se pudo borrar el guardado. Revisa los permisos del navegador.';
+      return false;
+    }
+  }
+}
+
+if (typeof module !== 'undefined') module.exports = {Partida, reproducir};
