@@ -24,7 +24,7 @@ Aventura de puzles en pixel art para una persona, en español y en navegador de 
 
 ### Estado actual
 
-La versión local permite completar la misión. El guardado persistente, la validación remota, el acceso público y la comprobación con jugadores siguen pendientes. Las decisiones de alcance describen la meta de entrega.
+La [demo pública en AWS Amplify](https://gitverse.amplify.app/) permite completar la misión y practicar el conflicto sin iniciar sesión. El guardado persistente, la validación remota y las pruebas con jugadores siguen pendientes.
 
 **Prueba local.** Abre la [pantalla de inicio](index.html) en el navegador. «Jugar desde Silencio» inicia una [partida libre](docs/arte/interfaz.html?libre) en `main` con los dos arcos disponibles. «Practicar un conflicto» abre el [último compás](docs/arte/interfaz.html) con las grabaciones en ramas divergentes. Cambiar de modo o recargar reinicia el progreso. La [galería de escenarios](docs/arte/escenarios.html) sigue disponible por separado.
 
@@ -39,7 +39,8 @@ La versión local permite completar la misión. El guardado persistente, la vali
 | Referencia visual disponible | [Bit y sus ecos](docs/arte/bit-v1.md), con lámina de personaje, paleta, gestos y hoja de sprites de reposo frontal. |
 | Escenarios | [Dirección artística de los tres mundos](docs/arte/escenarios-v1.md) y [maqueta interactiva de los puzles](docs/arte/escenarios.html). Las fichas de arte también contienen ideas para versiones posteriores. |
 | Interfaz en prueba | [Cartas, terminal, mapa y compás](docs/arte/interfaz.html) con ramas propias, puzles enlazados, fusiones y desenlace según el historial. |
-| Pendiente de entrega | Guardado, pruebas con principiantes y personas con experiencia, acceso a AWS, despliegue, repositorio público y video. |
+| Publicado | [Repositorio en GitHub](https://github.com/tarquibrian/gitverse) y [demo en Amplify](https://gitverse.amplify.app/). |
+| Pendiente de entrega | Guardado, validación remota, pruebas con principiantes y personas con experiencia y video. |
 
 ## 1. El encargo
 
@@ -286,26 +287,26 @@ Tras integrar          main → M      feat/cian → M
 
 **Decisión técnica.** Mantener HTML, CSS, JavaScript y SVG. El juego ya resuelve los dos puzles con controles del navegador. Reutilizar [UmbralGit](docs/arte/umbral-git.js) permite que las cartas, la terminal y la futura validación en Node.js compartan las mismas reglas. Python se usa para probar el diseño con Git real y preparar la distribución estática.
 
-**Arquitectura de entrega prevista.** El prototipo local aún funciona sin servicios remotos.
+**Arquitectura de entrega.** Hoy están activos el alojamiento en Amplify y el motor del navegador. El diagrama distingue los componentes previstos para guardar y validar la partida.
 
 ```mermaid
 flowchart LR
     A["AWS Amplify Hosting"] -->|Juego y arte| B["Navegador"]
-    B <-->|Continuar partida| C["localStorage"]
-    B -->|POST /partidas al cruzar| D["API Gateway · HTTP API"]
-    D --> E["AWS Lambda · UmbralGit"]
+    B <-->|Continuar partida| C["localStorage · previsto"]
+    B -->|POST /partidas al cruzar| D["API Gateway · previsto"]
+    D --> E["AWS Lambda · prevista"]
     E -->|Resumen validado| D
     D -->|Resultado| B
     E -.->|Opcional| F["DynamoDB"]
 ```
 
-1. **Distribución.** Publicar únicamente el sitio estático en [AWS Amplify Hosting](https://docs.aws.amazon.com/amplify/hosting/userguide/manual-deploys.html). El ZIP debe abrir por `index.html` y contener todos los recursos que necesita la partida. El repositorio de entrega se publica por separado en GitHub.
+1. **Distribución activa.** La aplicación `gitverse` de AWS Amplify sirve el [paquete estático](README.md#preparar-la-demo). El ZIP incluye `index.html` en la raíz y todos los recursos de la partida. La publicación es manual e independiente de GitHub.
 2. **Continuidad local.** Guardar en el navegador una secuencia versionada de acciones válidas por modo. Restaurar desde el estado inicial aplicando las acciones en orden. El último punto de recuperación de un puzle es la toma completada. Una partida corrupta o un navegador sin almacenamiento deben permitir jugar de nuevo con un aviso.
 3. **Verificación del aprendizaje.** Al cruzar, enviar a [API Gateway y Lambda](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html) la versión, modo, identificador aleatorio y acciones de la partida. Sustituir los nombres libres por etiquetas consistentes y los mensajes de commit por texto fijo. Excluir borradores, consultas y entradas inválidas. La función valida formato y tamaño, reconstruye las rutas, las operaciones de Git y la partitura, y exige `ready`. Nunca ejecuta una shell. Devuelve si la solución es válida, qué tipo de integración llegó a `main` y qué conceptos se practicaron. No basta que el cliente declare una victoria.
 4. **Fallo de red.** Conservar el resumen local, indicar «Validación pendiente» y reintentar con el mismo identificador. Una secuencia rechazada se distingue de un servicio inaccesible. Solo una respuesta válida recibe el estado «Verificada».
 5. **Ampliación si sobra tiempo.** DynamoDB guardaría únicamente el identificador y el resumen de un resultado verificado, con [escritura condicional](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html) para evitar duplicados. La recuperación de la partida queda en el navegador.
 
-**Dependencia externa.** Falta confirmar acceso y presupuesto para AWS. Antes de abrir la API al público, limitar solicitudes y tamaño de entrada, revisar permisos y configurar avisos de gasto. Si el backend se retrasa, mantener disponible la demo en Amplify con su resumen local y declarar la validación remota como pendiente. En la presentación solo se muestran servicios efectivamente utilizados.
+**Antes de activar la API.** Confirmar el presupuesto, limitar solicitudes y tamaño de entrada, revisar permisos y configurar avisos de gasto. Mientras tanto, la demo muestra el resumen calculado en el navegador. En la presentación solo se muestran servicios efectivamente utilizados.
 
 ## 6. Validación y alcance de la hackathon
 
@@ -325,7 +326,7 @@ La [prueba de interfaz](docs/arte/interfaz.html) usa una [simulación en JavaScr
 | Hito | Evidencia para darlo por terminado |
 | --- | --- |
 | 1. Inicio y paquete web | Descomprimir el [paquete de la demo](README.md#preparar-la-demo) en un directorio vacío. Completar la misión desde «Silencio» y entrar directamente al conflicto de práctica. |
-| 2. Enlace de prueba | Acceder a la versión de Amplify en una ventana privada. Verificar ambos modos, imágenes y controles. Si falta acceso a AWS, avanzar con los hitos locales. |
+| 2. Enlace de prueba | El 13 de diciembre se completaron las dos modalidades en Amplify desde un navegador separado de la consola de AWS. Se verificaron el recorrido lineal y el conflicto resuelto en el tercer tiempo. |
 | 3. Guardado y reproducción | Recargar tras un `add` y durante un conflicto. Al continuar, `status`, mapa y versiones coinciden. Cancelar recupera la rama original. |
 | 4. Validación | El mismo motor acepta soluciones divergentes y lineales, rechaza una ruta imposible o una mezcla desfasada y permite reintentar tras una desconexión. |
 | 5. Entrega | Probar el enlace final con alguien ajeno al desarrollo. Verificar las rutas del README, grabar la demo y entregar los tres enlaces. |

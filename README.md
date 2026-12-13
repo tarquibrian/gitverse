@@ -1,14 +1,16 @@
 # GitVerse
 
+**[Jugar en el navegador](https://gitverse.amplify.app/)** · [Misión completa](https://gitverse.amplify.app/docs/arte/interfaz.html?libre) · [Practicar un conflicto](https://gitverse.amplify.app/docs/arte/interfaz.html)
+
 Una aventura en pixel art para aprender Git jugando. Bit necesita pisar dos placas a la vez para volver a casa. El jugador graba un eco en el pasado y otro en el futuro, explora qué cambia en cada rama y reúne ambos recorridos en `main`.
 
-**Estado · Prototipo jugable local** para la hackathon AWS desde Cero de Código Facilito. Incluye dos puzles, cartas de acciones, terminal simulada, mapa del historial y una partitura para resolver conflictos.
+Prototipo público para la hackathon AWS desde Cero de Código Facilito. Incluye dos puzles, cartas de acciones, terminal simulada, mapa del historial y una partitura para resolver conflictos.
 
 ![Inicio de GitVerse con Bit y sus dos ecos entre los portales de Umbral](docs/arte/inicio-v1.png)
 
 ## Jugar
 
-Descarga o clona el proyecto y abre [index.html](index.html) en un navegador de escritorio. Si recibiste el ZIP, descomprímelo primero y conserva la carpeta `docs` junto al archivo de inicio. Puedes jugar sin instalar dependencias ni conectar una cuenta.
+Abre la demo en un navegador de escritorio. Puedes jugar sin instalar dependencias ni conectar una cuenta. Elige un modo en la pantalla de inicio.
 
 - **Jugar desde Silencio.** Elige los nombres de tus ramas y visita Rebobina y Altacielo en el orden que quieras.
 - **Practicar un conflicto.** Empiezas con dos ramas divergentes. Elige «Reunir ecos» o escribe `git merge main` en la terminal. Ajusta las notas, prepara el resultado y crea un anclaje. Después lleva la mezcla a `main`.
@@ -22,11 +24,13 @@ Descarga o clona el proyecto y abre [index.html](index.html) en un navegador de 
 
 La puerta se abre cuando las dos grabaciones suenan al mismo tiempo en la versión confirmada de `main` y no quedan cambios pendientes. Una solución sin conflictos también es válida.
 
+Para jugar en local, descarga o clona el proyecto y abre [index.html](index.html). Si recibiste el ZIP, descomprímelo primero y conserva la carpeta `docs` junto al archivo de inicio.
+
 ## Cómo funciona
 
 El [simulador de Git](docs/arte/umbral-git.js) mantiene en memoria las dos rutas, la partitura, el área de preparación y el historial. Las cartas y la terminal usan el mismo motor. Los comandos del juego solo afectan la partida. Recargar la página o cambiar de modo reinicia el progreso.
 
-El [alcance del MVP](GITVERSE.md#alcance-de-la-entrega) mantiene HTML, CSS, JavaScript y SVG. Quedan pendientes el guardado local y la [integración con AWS](GITVERSE.md#5-arquitectura-del-mvp). El plan es publicar el juego en Amplify Hosting y validar las soluciones con API Gateway y Lambda. El registro de resultados en DynamoDB es opcional.
+**AWS en uso.** AWS Amplify aloja el sitio estático con HTML, CSS, JavaScript, SVG y recursos de pixel art. El navegador ejecuta la simulación y comprueba la victoria. El guardado persistente y la validación con API Gateway y Lambda siguen pendientes en la [arquitectura del MVP](GITVERSE.md#5-arquitectura-del-mvp). DynamoDB es opcional.
 
 ## Verificar el prototipo
 
@@ -48,7 +52,9 @@ python3 scripts/empaquetar.py
 python3 -m zipfile -l dist/gitverse.zip
 ```
 
-El script genera `dist/gitverse.zip` con `index.html` en la raíz y los recursos necesarios para jugar. Se puede probar descomprimiéndolo en una carpeta vacía. Es el archivo previsto para el [despliegue manual en AWS Amplify Hosting](https://docs.aws.amazon.com/amplify/hosting/userguide/manual-deploys.html). El comando solo prepara la distribución local.
+El script genera `dist/gitverse.zip` con `index.html` en la raíz y los recursos necesarios para jugar. Se puede probar descomprimiéndolo en una carpeta vacía.
+
+La primera publicación en AWS Amplify se realizó el 13 de diciembre de 2026 con el ZIP de [`c07f349`](https://github.com/tarquibrian/gitverse/commit/c07f349f65532731d24e58a8a8a4eec555d72c7b). La aplicación `gitverse` usa [carga manual de ZIP](https://docs.aws.amazon.com/amplify/latest/userguide/manual-deploys.html) con la compilación desactivada. Para publicar cambios del juego, genera un ZIP actualizado, despliega en la misma aplicación y prueba ambos modos en el enlace público. Hacer push a GitHub solo actualiza el repositorio.
 
 ## Diseño y créditos
 
