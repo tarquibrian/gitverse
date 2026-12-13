@@ -48,10 +48,10 @@ Desde la raíz del proyecto, con Node.js, Python 3 y Git instalados, ejecuta amb
 
 ```sh
 node --test tests/*.test.cjs
-python3 tests/test_flujo_git.py -v
+python3 -m unittest discover -s tests -v
 ```
 
-El primero prueba el simulador, las pistas de Bit, la recuperación de partidas, la validación y el código empaquetado de Lambda. El segundo reproduce flujos equivalentes con Git real en repositorios temporales aislados. Para probar las ramas libres en el navegador, sigue el [recorrido manual](GITVERSE.md#6-validación-y-alcance-de-la-hackathon).
+El primero prueba el simulador, las pistas de Bit, la recuperación de partidas, la validación y el código empaquetado de Lambda. El segundo comprueba el empaquetado del panel y reproduce flujos equivalentes con Git real en repositorios temporales aislados. Para probar las ramas libres en el navegador, sigue el [recorrido manual](GITVERSE.md#6-validación-y-alcance-de-la-hackathon).
 
 ## Preparar la demo
 
@@ -62,7 +62,7 @@ python3 scripts/empaquetar.py
 python3 -m zipfile -l dist/gitverse.zip
 ```
 
-El script genera `dist/gitverse.zip` con `index.html` en la raíz y los recursos necesarios para jugar. Se puede probar descomprimiéndolo en una carpeta vacía.
+El script genera `dist/gitverse.zip` con `index.html` en la raíz y los recursos necesarios para jugar. Añade una versión a las direcciones de los scripts, los estilos y las ilustraciones de las cartas para que el navegador reconozca los cambios al actualizar el panel. Se puede probar descomprimiéndolo en una carpeta vacía.
 
 El 13 de diciembre de 2026 se publicó la [primera demo](https://github.com/tarquibrian/gitverse/commit/c07f349f65532731d24e58a8a8a4eec555d72c7b). Ese mismo día, el despliegue `0my6wo929c` incorporó el [guardado](https://github.com/tarquibrian/gitverse/commit/545565a) y la [validación](https://github.com/tarquibrian/gitverse/commit/e177f58). La aplicación `gitverse` usa un [ZIP precompilado](https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/deploy.html). Hacer push a GitHub solo actualiza el repositorio.
 

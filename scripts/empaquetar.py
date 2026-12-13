@@ -2,6 +2,7 @@
 
 import argparse
 import re
+from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -28,21 +29,45 @@ ASSETS = (
 )
 
 
+def panel_assets(api):
+    """Versiona las referencias del panel sin cambiar las rutas de las partidas."""
+    directory = Path("docs/arte")
+    versioned = {}
+    generated = {}
+    # Procesar primero la ilustración permite que cambiarla invalide también el CSS.
+    for name in ("cartas.svg", "interfaz.css", *(f for f in ASSETS if f.endswith(".js"))):
+        data = (ROOT / directory / name).read_bytes()
+        if name == "interfaz.css":
+            data = data.replace(b"url(cartas.svg)", f"url({versioned['cartas.svg']})".encode())
+        generated[directory / name] = data
+        versioned[name] = f"{name}?v={sha256(data).hexdigest()[:12]}"
+
+    for page in (Path("index.html"), directory / "interfaz.html"):
+        text = (ROOT / page).read_text(encoding="utf-8")
+        if page.name == "interfaz.html" and api:
+            marker = 'name="gitverse-api" content=""'
+            if text.count(marker) != 1:
+                raise ValueError("Falta el campo de configuración de la API")
+            text = text.replace(marker, f'name="gitverse-api" content="{api}"')
+        prefix = "docs/arte/" if page.name == "index.html" else ""
+        for name, url in versioned.items():
+            text = text.replace(f'"{prefix}{name}"', f'"{prefix}{url}"')
+        generated[page] = text.encode("utf-8")
+    return generated
+
+
 def build(api=""):
     if api and not re.fullmatch(r"https://[a-z0-9]+\.execute-api\.[a-z0-9-]+\.amazonaws\.com/v1/partidas", api):
         raise ValueError("Se esperaba la URL de /v1/partidas de API Gateway")
     files = [Path("index.html"), *(Path("docs/arte") / name for name in ASSETS)]
+    generated = panel_assets(api)
     OUTPUT.parent.mkdir(exist_ok=True)
     with TemporaryDirectory(dir=OUTPUT.parent) as temp:
         archive = Path(temp) / OUTPUT.name
         with ZipFile(archive, "w", compression=ZIP_DEFLATED) as bundle:
             for relative in files:
-                if api and relative.name == "interfaz.html":
-                    page = (ROOT / relative).read_text(encoding="utf-8")
-                    marker = 'name="gitverse-api" content=""'
-                    if page.count(marker) != 1:
-                        raise ValueError("Falta el campo de configuración de la API")
-                    bundle.writestr(str(relative), page.replace(marker, f'name="gitverse-api" content="{api}"'))
+                if relative in generated:
+                    bundle.writestr(str(relative), generated[relative])
                 else:
                     bundle.write(ROOT / relative, relative)
         with ZipFile(archive) as bundle:
