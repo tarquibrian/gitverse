@@ -24,7 +24,7 @@ Aventura de puzles en pixel art para una persona, en español y en navegador de 
 
 ### Estado actual
 
-La [demo pública en AWS Amplify](https://gitverse.amplify.app/) permite completar la misión y practicar el conflicto sin iniciar sesión. El guardado y la reproducción en Lambda están probados localmente. Quedan pendientes la actualización pública y las pruebas con jugadores.
+La [demo pública en AWS Amplify](https://gitverse.amplify.app/) permite completar la misión y practicar el conflicto sin iniciar sesión. Ambos modos guardan su progreso por separado y verifican la solución en AWS al cruzar el portal. Quedan pendientes las pruebas con jugadores y el video de entrega.
 
 **Prueba local.** Abre la [pantalla de inicio](index.html) en el navegador. «Jugar desde Silencio» inicia una [partida libre](docs/arte/interfaz.html?libre) en `main` con los dos arcos disponibles. «Practicar un conflicto» abre el [último compás](docs/arte/interfaz.html) con las grabaciones en ramas divergentes. El inicio ofrece continuar cada modo por separado. La [galería de escenarios](docs/arte/escenarios.html) sigue disponible por separado.
 
@@ -40,7 +40,7 @@ La [demo pública en AWS Amplify](https://gitverse.amplify.app/) permite complet
 | Escenarios | [Dirección artística de los tres mundos](docs/arte/escenarios-v1.md) y [maqueta interactiva de los puzles](docs/arte/escenarios.html). Las fichas de arte también contienen ideas para versiones posteriores. |
 | Interfaz en prueba | [Cartas, terminal, mapa y compás](docs/arte/interfaz.html) con ramas propias, puzles enlazados, fusiones y desenlace según el historial. |
 | Publicado | [Repositorio en GitHub](https://github.com/tarquibrian/gitverse) y [demo en Amplify](https://gitverse.amplify.app/). |
-| Pendiente de entrega | Publicar el guardado y la validación, pruebas con principiantes y personas con experiencia y video. |
+| Pendiente de entrega | Probar con principiantes y personas con experiencia, grabar el video y enviar los enlaces. |
 
 ## 1. El encargo
 
@@ -287,17 +287,16 @@ Tras integrar          main → M      feat/cian → M
 
 **Decisión técnica.** Mantener HTML, CSS, JavaScript y SVG. El juego ya resuelve los dos puzles con controles del navegador. Reutilizar [UmbralGit](docs/arte/umbral-git.js) permite que las cartas, la terminal y la futura validación en Node.js compartan las mismas reglas. Python se usa para probar el diseño con Git real y preparar la distribución estática.
 
-**Arquitectura de entrega.** Hoy están activos el alojamiento en Amplify y el motor del navegador. El diagrama distingue los componentes previstos para guardar y validar la partida.
+**Arquitectura de entrega.** El navegador ejecuta el juego y guarda el progreso. La pila de CloudFormation `gitverse-validacion` mantiene API Gateway y Lambda en `us-east-2`. El diagrama muestra el flujo activo.
 
 ```mermaid
 flowchart LR
     A["AWS Amplify Hosting"] -->|Juego y arte| B["Navegador"]
     B <-->|Continuar partida| C["localStorage"]
-    B -->|POST /partidas al cruzar| D["API Gateway · previsto"]
-    D --> E["AWS Lambda · prevista"]
+    B -->|POST /v1/partidas al cruzar| D["API Gateway"]
+    D --> E["AWS Lambda"]
     E -->|Resumen validado| D
     D -->|Resultado| B
-    E -.->|Opcional| F["DynamoDB"]
 ```
 
 1. **Distribución activa.** La aplicación `gitverse` de AWS Amplify sirve el [paquete estático](README.md#preparar-la-demo). El ZIP incluye `index.html` en la raíz y todos los recursos de la partida. La publicación es manual e independiente de GitHub.
@@ -306,7 +305,7 @@ flowchart LR
 4. **Fallo de red.** El juego conserva el resumen local, indica «Validación pendiente» y permite reintentar con el mismo identificador. Una secuencia rechazada se distingue de un servicio inaccesible. Solo una respuesta válida para esa partida recibe el estado «Verificada».
 5. **Ampliación si sobra tiempo.** DynamoDB guardaría únicamente el identificador y el resumen de un resultado verificado, con [escritura condicional](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html) para evitar duplicados. La recuperación de la partida queda en el navegador.
 
-**Operación.** La [plantilla](api/infraestructura.cjs) configura una tasa objetivo de dos solicitudes por segundo y ráfagas de cinco. Lambda acepta hasta 64 KiB y 512 acciones por verificación. Estos límites se aplican a la validación remota. La partida local puede continuar. Antes de activar la API, verificar el presupuesto, los permisos y los avisos de gasto. En la presentación solo se muestran servicios efectivamente utilizados.
+**Operación.** La [plantilla](api/infraestructura.cjs) configura una tasa objetivo de dos solicitudes por segundo y ráfagas de cinco. Lambda acepta hasta 64 KiB y 512 acciones por verificación. Estos límites se aplican a la validación remota. La partida local puede continuar. Revisar el consumo de créditos y los avisos de gasto mientras la API esté activa.
 
 ## 6. Validación y alcance de la hackathon
 
@@ -328,7 +327,7 @@ La [prueba de interfaz](docs/arte/interfaz.html) usa una [simulación en JavaScr
 | 1. Inicio y paquete web | Descomprimir el [paquete de la demo](README.md#preparar-la-demo) en un directorio vacío. Completar la misión desde «Silencio» y entrar directamente al conflicto de práctica. |
 | 2. Enlace de prueba | El 13 de diciembre se completaron las dos modalidades en Amplify desde un navegador separado de la consola de AWS. Se verificaron el recorrido lineal y el conflicto resuelto en el tercer tiempo. |
 | 3. Guardado y reproducción | Se verificó en el navegador la recuperación de una toma, el ensayo de un conflicto, el índice preparado y la victoria. Reiniciar la práctica conservó la aventura. |
-| 4. Validación | El código empaquetado de Lambda se probó en local con ambos desenlaces. Una respuesta 503 simulada conservó el resumen y permitió reintentar con el mismo cuerpo. Las pruebas automáticas rechazan rutas imposibles y mezclas desfasadas. |
+| 4. Validación | En el despliegue `0my6wo929c` se completaron ambos modos y aparecieron «Verificada · Historia lineal» y «Verificada · Conflicto resuelto». La API devolvió 200 para ambas soluciones, 422 para una partida vacía y 400 para una ruta imposible. En local, una respuesta 503 simulada conservó el resumen y permitió reintentar con la misma partida. |
 | 5. Entrega | Probar el enlace final con alguien ajeno al desarrollo. Verificar las rutas del README, grabar la demo y entregar los tres enlaces. |
 
 ### Prueba con una persona que está aprendiendo Git

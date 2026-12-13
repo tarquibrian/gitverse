@@ -32,9 +32,9 @@ Para jugar en local, descarga o clona el proyecto y abre [index.html](index.html
 
 El [simulador de Git](docs/arte/umbral-git.js) mantiene en memoria las dos rutas, la partitura, el área de preparación y el historial. Las cartas y la terminal usan el mismo motor. Los comandos del juego solo afectan la partida. Para [recuperar el progreso](docs/arte/partida.js), el juego reproduce las acciones guardadas en `localStorage`, incluidos nombres de ramas y mensajes de anclaje. Borrar los datos del sitio elimina las partidas.
 
-**Estado del despliegue.** AWS Amplify aloja la demo inicial. El guardado y el [verificador de partidas](api/validar.cjs) están probados en local. Queda actualizar el ZIP de Amplify y desplegar API Gateway y Lambda. No se utiliza una base de datos.
+**AWS en producción.** Amplify Gen 3 publica el juego. El navegador guarda cada partida y envía la solución a API Gateway al cruzar el portal. El [verificador de Lambda](api/validar.cjs) reproduce la partida con el mismo simulador. CloudFormation administra la API y la función en Ohio (`us-east-2`). La partida permanece en el dispositivo y el verificador funciona sin base de datos.
 
-**Al cruzar el portal** se muestra el resumen de la partida. En una publicación con API, el navegador envía el modo, la versión, un identificador aleatorio por partida y la secuencia de acciones. Sustituye los nombres de ramas propias por etiquetas y todos los mensajes de commit por «Eco». Excluye consultas, errores y borradores. La función reconstruye el historial y verifica la apertura de la puerta en `main`. Si falla la conexión, puedes reintentar desde el resumen.
+**Datos enviados.** El navegador envía el modo, la versión, un identificador aleatorio por partida y la secuencia de acciones. Sustituye los nombres de ramas propias por etiquetas y todos los mensajes de commit por «Eco». Excluye consultas, errores y borradores. La función reconstruye el historial y verifica la apertura de la puerta en `main`. Si falla la conexión, puedes reintentar desde el resumen.
 
 ## Verificar el prototipo
 
@@ -58,14 +58,30 @@ python3 -m zipfile -l dist/gitverse.zip
 
 El script genera `dist/gitverse.zip` con `index.html` en la raíz y los recursos necesarios para jugar. Se puede probar descomprimiéndolo en una carpeta vacía.
 
-La primera publicación en AWS Amplify se realizó el 13 de diciembre de 2026 con el ZIP de [`c07f349`](https://github.com/tarquibrian/gitverse/commit/c07f349f65532731d24e58a8a8a4eec555d72c7b). La aplicación `gitverse` usa [carga manual de ZIP](https://docs.aws.amazon.com/amplify/latest/userguide/manual-deploys.html) con la compilación desactivada. Para publicar cambios del juego, genera un ZIP actualizado, despliega en la misma aplicación y prueba ambos modos en el enlace público. Hacer push a GitHub solo actualiza el repositorio.
+El 13 de diciembre de 2026 se publicó la [primera demo](https://github.com/tarquibrian/gitverse/commit/c07f349f65532731d24e58a8a8a4eec555d72c7b). Ese mismo día, el despliegue `0my6wo929c` incorporó el [guardado](https://github.com/tarquibrian/gitverse/commit/545565a) y la [validación](https://github.com/tarquibrian/gitverse/commit/e177f58). La aplicación `gitverse` usa un [ZIP precompilado](https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/deploy.html). Hacer push a GitHub solo actualiza el repositorio.
 
 ### Publicar con validación en AWS
 
 1. Revisa el plan, el saldo de créditos y los [avisos de uso](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/tracking-free-tier-usage.html). La API pública consume recursos. Los [límites de solicitudes](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-throttling.html) son aproximados y no fijan un presupuesto.
 2. Ejecuta `node api/infraestructura.cjs`. En CloudFormation, en Ohio (`us-east-2`), crea o actualiza la pila `gitverse-validacion` con `dist/gitverse-api.json`. Revisa los siete recursos y el rol de ejecución de Lambda sin políticas asociadas. Solo la ruta `POST /v1/partidas` de esta API obtiene permiso para invocar la función. Se usa Node.js 24, 128 MB y 3 segundos de tiempo máximo.
-3. Cuando termine la operación, copia el valor de `URL` de las salidas de la pila. Ejecuta `python3 scripts/empaquetar.py --api URL_DE_LA_PILA` sustituyendo el marcador por ese valor. La integración web acepta el origen `https://gitverse.amplify.app`. Sin `--api` el ZIP funciona de forma autónoma.
+3. Con la pila activa, obtén su salida `URL` y genera el ZIP con `--api`. Sin esa opción el ZIP funciona de forma autónoma. El origen web configurado para la verificación es `https://gitverse.amplify.app`.
 4. Publica `dist/gitverse.zip` en Amplify. Completa la práctica y comprueba «Verificada · Conflicto resuelto». Repite desde Silencio en una sola rama y comprueba «Verificada · Historia lineal».
+
+Con AWS CLI v2, una sesión autorizada y el perfil local `gitverse`, estos comandos preparan la actualización de la aplicación existente. Si cambia el motor, actualiza primero la pila para que Lambda y el navegador apliquen las mismas reglas.
+
+```sh
+export AWS_PROFILE=gitverse AWS_REGION=us-east-2
+API_URL=$(aws cloudformation describe-stacks --stack-name gitverse-validacion \
+  --query 'Stacks[0].Outputs[?OutputKey==`URL`].OutputValue | [0]' --output text)
+python3 scripts/empaquetar.py --api "${API_URL:?Falta la URL de la pila}"
+python3 -m zipfile -l dist/gitverse.zip
+```
+
+Tras revisar el contenido del ZIP y el destino, este comando actualiza la demo pública.
+
+```sh
+aws amplifygen3 deploy --app gitverse --env production --prebuilt dist/gitverse.zip
+```
 
 Para retirar el verificador, publica el ZIP autónomo y elimina la pila de validación. Las partidas permanecen en el navegador.
 
