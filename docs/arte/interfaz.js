@@ -28,6 +28,7 @@ const cards={
  beat:['Compás','pulso.txt','#ffd290','M3 10v4m5-9v14m5-17v20m5-16v12m4-9v6','Escucha las dos voces con los ojos. Haz coincidir los pulsos para que la puerta responda.']
 };
 function modal(title,body,accept='',fn){
+ $('verification').hidden=true;
  $('heading').textContent=title;$('body').textContent=body;
  $('accept').hidden=!accept;$('accept').textContent=accept;onAccept=fn;
  $('dialog').showModal()
@@ -377,6 +378,31 @@ function show(id){
  if(id==='beat'){renderBeat();message('El cuadrado y el rombo muestran en qué tiempo llega cada eco.')}
  light()
 }
+const apiPartidas=document.querySelector('meta[name="gitverse-api"]').content;
+const mensajesValidacion={
+ lineal:'✓ Verificada · Historia lineal',
+ avance:'✓ Verificada · Avance rápido en main',
+ automatica:'✓ Verificada · Fusión automática',
+ conflicto:'✓ Verificada · Conflicto resuelto',
+ pendiente:'Validación pendiente. Tu desenlace sigue disponible. Puedes volver a intentarlo.',
+ rechazada:'La API rechazó el recorrido. Tu partida sigue disponible en este navegador.',
+ limite:'Esta partida supera los límites de validación. Conservas el desenlace local.'
+};
+let intento=0;
+async function verificarFinal(){
+ const actual=++intento;
+ const panel=$('verification');
+ panel.hidden=false;
+ panel.dataset.estado='enviando';
+ $('retry').hidden=true;
+ $('result').textContent='Comprobando el recorrido…';
+ const estado=await solicitarValidacion(apiPartidas,partida.datos);
+ if(actual!==intento||panel.hidden||!$('dialog').open)return;
+ panel.dataset.estado=estado;
+ $('result').textContent=mensajesValidacion[estado];
+ $('retry').hidden=estado!=='pendiente';
+}
+$('retry').onclick=verificarFinal;
 $('exit').onclick=()=>{
  const story=git.history().map(n=>git.nodes[n]);
  const resolved=story.some(n=>n.resolved);
@@ -385,6 +411,8 @@ $('exit').onclick=()=>{
    'La historia de main es lineal. Cada anclaje partió del anterior, así que pudiste sincronizar los ecos sin resolver un conflicto.';
  const extra=libre&&!resolved?'\n\n¿Quieres practicar un conflicto? Cierra este mensaje y elige «Probar solo el final».':'';
  modal('Bit vuelve a casa','Los ecos llegaron juntos en el tiempo '+git.track[0]+'. La puerta de Umbral está abierta.\n\n'+recap+extra,'Jugar de nuevo',reiniciar);
+ if(apiPartidas&&location.protocol!=='file:'&&
+    (location.origin==='https://gitverse.amplify.app'||apiPartidas==='/v1/partidas'))verificarFinal();
 };
 tabs.forEach(b=>b.onclick=()=>show(b.dataset.tab));
 $('branch').onclick=()=>show('map');

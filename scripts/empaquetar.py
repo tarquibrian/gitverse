@@ -1,5 +1,7 @@
 """Genera dist/gitverse.zip para publicar el juego estático en Amplify Hosting."""
 
+import argparse
+import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -14,6 +16,7 @@ ASSETS = (
     "interfaz.js",
     "umbral-git.js",
     "partida.js",
+    "verificacion.js",
     "escenarios.html",
     "umbral-v1.png",
     "umbral-fondo-v1.png",
@@ -23,14 +26,23 @@ ASSETS = (
 )
 
 
-def build():
+def build(api=""):
+    if api and not re.fullmatch(r"https://[a-z0-9]+\.execute-api\.[a-z0-9-]+\.amazonaws\.com/v1/partidas", api):
+        raise ValueError("Se esperaba la URL de /v1/partidas de API Gateway")
     files = [Path("index.html"), *(Path("docs/arte") / name for name in ASSETS)]
     OUTPUT.parent.mkdir(exist_ok=True)
     with TemporaryDirectory(dir=OUTPUT.parent) as temp:
         archive = Path(temp) / OUTPUT.name
         with ZipFile(archive, "w", compression=ZIP_DEFLATED) as bundle:
             for relative in files:
-                bundle.write(ROOT / relative, relative)
+                if api and relative.name == "interfaz.html":
+                    page = (ROOT / relative).read_text(encoding="utf-8")
+                    marker = 'name="gitverse-api" content=""'
+                    if page.count(marker) != 1:
+                        raise ValueError("Falta el campo de configuración de la API")
+                    bundle.writestr(str(relative), page.replace(marker, f'name="gitverse-api" content="{api}"'))
+                else:
+                    bundle.write(ROOT / relative, relative)
         with ZipFile(archive) as bundle:
             invalid = bundle.testzip()
             if invalid:
@@ -40,4 +52,6 @@ def build():
 
 
 if __name__ == "__main__":
-    build()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--api", default="", help="Dirección del verificador que devuelve CloudFormation")
+    build(parser.parse_args().api)

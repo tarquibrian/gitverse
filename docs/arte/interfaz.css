@@ -69,6 +69,9 @@ a{color:inherit;text-underline-offset:3px}
 dialog{color:white;border-radius:10px;width:min(92%,500px);padding:25px}
 dialog::backdrop{background:#0e072ab8}
 dialog p{white-space:pre-line;overflow-wrap:anywhere;margin:10px 0 19px}
+#verification{margin-bottom:18px;border-block:1px solid var(--edge);padding:12px 0;color:var(--teal);font-size:14px}
+#verification[data-estado="pendiente"],#verification[data-estado="rechazada"],#verification[data-estado="limite"]{color:var(--gold)}
+#retry{display:block;margin-top:10px}
 h2{font-size:20px;margin:4px 0}
 [hidden]{display:none!important}
 @media(hover:hover){button:hover{border-color:#fff3bb;background-color:#453b68}.primary:hover{background:#ffdd94}.card:hover{color:#fff}}

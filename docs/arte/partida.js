@@ -16,14 +16,18 @@ function ejecutarAccion(git, accion) {
   throw Error('Acción inválida');
 }
 
-function reproducir(partida) {
+function reproducir(partida, observar) {
   const {version, modo, id, acciones} = partida;
   if (version !== 1 || !['libre','practica'].includes(modo) ||
       typeof id !== 'string' || !/^[0-9a-f]{32}$/.test(id) || !Array.isArray(acciones)) {
     throw Error('Partida inválida');
   }
   const git = new MotorGit({libre: modo === 'libre'});
-  for (const accion of acciones) ejecutarAccion(git, accion);
+  for (const accion of acciones) {
+    const previo = {head:git.head, total:git.nodes.length};
+    ejecutarAccion(git, accion);
+    observar?.(accion, git, previo);
+  }
   return git;
 }
 

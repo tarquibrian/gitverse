@@ -24,7 +24,7 @@ Aventura de puzles en pixel art para una persona, en español y en navegador de 
 
 ### Estado actual
 
-La [demo pública en AWS Amplify](https://gitverse.amplify.app/) permite completar la misión y practicar el conflicto sin iniciar sesión. El proyecto incorpora guardado en el navegador. Quedan pendientes la validación remota y las pruebas con jugadores.
+La [demo pública en AWS Amplify](https://gitverse.amplify.app/) permite completar la misión y practicar el conflicto sin iniciar sesión. El guardado y la reproducción en Lambda están probados localmente. Quedan pendientes la actualización pública y las pruebas con jugadores.
 
 **Prueba local.** Abre la [pantalla de inicio](index.html) en el navegador. «Jugar desde Silencio» inicia una [partida libre](docs/arte/interfaz.html?libre) en `main` con los dos arcos disponibles. «Practicar un conflicto» abre el [último compás](docs/arte/interfaz.html) con las grabaciones en ramas divergentes. El inicio ofrece continuar cada modo por separado. La [galería de escenarios](docs/arte/escenarios.html) sigue disponible por separado.
 
@@ -40,7 +40,7 @@ La [demo pública en AWS Amplify](https://gitverse.amplify.app/) permite complet
 | Escenarios | [Dirección artística de los tres mundos](docs/arte/escenarios-v1.md) y [maqueta interactiva de los puzles](docs/arte/escenarios.html). Las fichas de arte también contienen ideas para versiones posteriores. |
 | Interfaz en prueba | [Cartas, terminal, mapa y compás](docs/arte/interfaz.html) con ramas propias, puzles enlazados, fusiones y desenlace según el historial. |
 | Publicado | [Repositorio en GitHub](https://github.com/tarquibrian/gitverse) y [demo en Amplify](https://gitverse.amplify.app/). |
-| Pendiente de entrega | Validación remota, pruebas con principiantes y personas con experiencia y video. |
+| Pendiente de entrega | Publicar el guardado y la validación, pruebas con principiantes y personas con experiencia y video. |
 
 ## 1. El encargo
 
@@ -302,11 +302,11 @@ flowchart LR
 
 1. **Distribución activa.** La aplicación `gitverse` de AWS Amplify sirve el [paquete estático](README.md#preparar-la-demo). El ZIP incluye `index.html` en la raíz y todos los recursos de la partida. La publicación es manual e independiente de GitHub.
 2. **Continuidad local.** [Partida](docs/arte/partida.js) guarda por modo una secuencia versionada de acciones válidas y el ensayo del compás por separado. Al abrir, reproduce las acciones desde el estado inicial. Se recupera la última toma llevada a Umbral. Si la partida está dañada o el navegador bloquea el almacenamiento, el juego avisa y permite seguir. Al detectar cambios desde otra pestaña, pide recargar para proteger el avance más reciente.
-3. **Verificación del aprendizaje.** Al cruzar, enviar a [API Gateway y Lambda](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html) la versión, modo, identificador aleatorio y acciones de la partida. Sustituir los nombres libres por etiquetas consistentes y los mensajes de commit por texto fijo. Excluir borradores, consultas y entradas inválidas. La función valida formato y tamaño, reconstruye las rutas, las operaciones de Git y la partitura, y exige `ready`. Nunca ejecuta una shell. Devuelve si la solución es válida, qué tipo de integración llegó a `main` y qué conceptos se practicaron. No basta que el cliente declare una victoria.
-4. **Fallo de red.** Conservar el resumen local, indicar «Validación pendiente» y reintentar con el mismo identificador. Una secuencia rechazada se distingue de un servicio inaccesible. Solo una respuesta válida recibe el estado «Verificada».
+3. **Verificación del aprendizaje.** En el [paquete con API](README.md#publicar-con-validación-en-aws), al cruzar se envían a [API Gateway y Lambda](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html) la versión, modo, identificador aleatorio y acciones de la partida. El [cliente](docs/arte/verificacion.js) sustituye nombres libres por etiquetas y mensajes de commit por texto fijo. Excluye borradores, consultas y entradas inválidas. La [función](api/validar.cjs) valida formato y tamaño, reconstruye las rutas, las operaciones de Git y la partitura, y exige `ready`. Nunca ejecuta una shell. Devuelve si la solución es válida, qué tipo de integración llegó a `main` y qué conceptos se practicaron. Esto comprueba la coherencia del recorrido, sin identificar al jugador ni medir su comprensión.
+4. **Fallo de red.** El juego conserva el resumen local, indica «Validación pendiente» y permite reintentar con el mismo identificador. Una secuencia rechazada se distingue de un servicio inaccesible. Solo una respuesta válida para esa partida recibe el estado «Verificada».
 5. **Ampliación si sobra tiempo.** DynamoDB guardaría únicamente el identificador y el resumen de un resultado verificado, con [escritura condicional](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html) para evitar duplicados. La recuperación de la partida queda en el navegador.
 
-**Antes de activar la API.** Confirmar el presupuesto, limitar solicitudes y tamaño de entrada, revisar permisos y configurar avisos de gasto. Mientras tanto, la demo muestra el resumen calculado en el navegador. En la presentación solo se muestran servicios efectivamente utilizados.
+**Operación.** La [plantilla](api/infraestructura.cjs) configura una tasa objetivo de dos solicitudes por segundo y ráfagas de cinco. Lambda acepta hasta 64 KiB y 512 acciones por verificación. Estos límites se aplican a la validación remota. La partida local puede continuar. Antes de activar la API, verificar el presupuesto, los permisos y los avisos de gasto. En la presentación solo se muestran servicios efectivamente utilizados.
 
 ## 6. Validación y alcance de la hackathon
 
@@ -327,8 +327,8 @@ La [prueba de interfaz](docs/arte/interfaz.html) usa una [simulación en JavaScr
 | --- | --- |
 | 1. Inicio y paquete web | Descomprimir el [paquete de la demo](README.md#preparar-la-demo) en un directorio vacío. Completar la misión desde «Silencio» y entrar directamente al conflicto de práctica. |
 | 2. Enlace de prueba | El 13 de diciembre se completaron las dos modalidades en Amplify desde un navegador separado de la consola de AWS. Se verificaron el recorrido lineal y el conflicto resuelto en el tercer tiempo. |
-| 3. Guardado y reproducción | Recargar tras un `add` y durante un conflicto. Al continuar, `status`, mapa y versiones coinciden. Cancelar recupera la rama original. |
-| 4. Validación | El mismo motor acepta soluciones divergentes y lineales, rechaza una ruta imposible o una mezcla desfasada y permite reintentar tras una desconexión. |
+| 3. Guardado y reproducción | Se verificó en el navegador la recuperación de una toma, el ensayo de un conflicto, el índice preparado y la victoria. Reiniciar la práctica conservó la aventura. |
+| 4. Validación | El código empaquetado de Lambda se probó en local con ambos desenlaces. Una respuesta 503 simulada conservó el resumen y permitió reintentar con el mismo cuerpo. Las pruebas automáticas rechazan rutas imposibles y mezclas desfasadas. |
 | 5. Entrega | Probar el enlace final con alguien ajeno al desarrollo. Verificar las rutas del README, grabar la demo y entregar los tres enlaces. |
 
 ### Prueba con una persona que está aprendiendo Git

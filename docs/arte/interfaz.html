@@ -2,6 +2,7 @@
 <html lang="es">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="gitverse-api" content="">
 <title>GitVerse · El último compás</title>
 <link rel="stylesheet" href="interfaz.css">
 <main>
@@ -70,8 +71,17 @@
 <footer><span>GITVERSE &nbsp; ✦ &nbsp; EL ÚLTIMO COMPÁS</span><span id="saved" role="status"></span><a href="../../index.html">Volver al inicio</a><a id="mode" href="?libre">Jugar desde Silencio →</a></footer>
 </main>
 <dialog id="puzzle" aria-label="Grabar un eco"><iframe title="Puzle de la época"></iframe></dialog>
-<dialog id="dialog" aria-labelledby="heading"><small>GITVERSE &nbsp; / &nbsp; UMBRAL</small><h2 id="heading"></h2><p id="body"></p><div class="row"><button id="close">Cerrar</button><button class="primary" id="accept" hidden></button></div></dialog>
+<dialog id="dialog" aria-labelledby="heading">
+ <small>GITVERSE &nbsp; / &nbsp; UMBRAL</small>
+ <h2 id="heading"></h2><p id="body"></p>
+ <div id="verification" hidden>
+  <span id="result" role="status"></span>
+  <button id="retry" hidden>Reintentar validación</button>
+ </div>
+ <div class="row"><button id="close">Cerrar</button><button class="primary" id="accept" hidden></button></div>
+</dialog>
 <script src="umbral-git.js"></script>
 <script src="partida.js"></script>
+<script src="verificacion.js"></script>
 <script src="interfaz.js"></script>
 </html>

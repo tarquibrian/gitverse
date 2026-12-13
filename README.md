@@ -32,7 +32,9 @@ Para jugar en local, descarga o clona el proyecto y abre [index.html](index.html
 
 El [simulador de Git](docs/arte/umbral-git.js) mantiene en memoria las dos rutas, la partitura, el área de preparación y el historial. Las cartas y la terminal usan el mismo motor. Los comandos del juego solo afectan la partida. Para [recuperar el progreso](docs/arte/partida.js), el juego reproduce las acciones guardadas en `localStorage`, incluidos nombres de ramas y mensajes de anclaje. Borrar los datos del sitio elimina las partidas.
 
-**AWS en uso.** AWS Amplify aloja el sitio estático con HTML, CSS, JavaScript, SVG y recursos de pixel art. El navegador ejecuta la simulación y comprueba la victoria. La validación con API Gateway y Lambda sigue pendiente en la [arquitectura del MVP](GITVERSE.md#5-arquitectura-del-mvp). DynamoDB es opcional.
+**Estado del despliegue.** AWS Amplify aloja la demo inicial. El guardado y el [verificador de partidas](api/validar.cjs) están probados en local. Queda actualizar el ZIP de Amplify y desplegar API Gateway y Lambda. No se utiliza una base de datos.
+
+**Al cruzar el portal** se muestra el resumen de la partida. En una publicación con API, el navegador envía el modo, la versión, un identificador aleatorio por partida y la secuencia de acciones. Sustituye los nombres de ramas propias por etiquetas y todos los mensajes de commit por «Eco». Excluye consultas, errores y borradores. La función reconstruye el historial y verifica la apertura de la puerta en `main`. Si falla la conexión, puedes reintentar desde el resumen.
 
 ## Verificar el prototipo
 
@@ -43,7 +45,7 @@ node --test tests/*.test.cjs
 python3 tests/test_flujo_git.py -v
 ```
 
-El primero prueba el simulador y la recuperación de partidas. El segundo reproduce flujos equivalentes con Git real en repositorios temporales aislados. Para probar las ramas libres en el navegador, sigue el [recorrido manual](GITVERSE.md#6-validación-y-alcance-de-la-hackathon).
+El primero prueba el simulador, la recuperación de partidas, la validación y el código empaquetado de Lambda. El segundo reproduce flujos equivalentes con Git real en repositorios temporales aislados. Para probar las ramas libres en el navegador, sigue el [recorrido manual](GITVERSE.md#6-validación-y-alcance-de-la-hackathon).
 
 ## Preparar la demo
 
@@ -57,6 +59,15 @@ python3 -m zipfile -l dist/gitverse.zip
 El script genera `dist/gitverse.zip` con `index.html` en la raíz y los recursos necesarios para jugar. Se puede probar descomprimiéndolo en una carpeta vacía.
 
 La primera publicación en AWS Amplify se realizó el 13 de diciembre de 2026 con el ZIP de [`c07f349`](https://github.com/tarquibrian/gitverse/commit/c07f349f65532731d24e58a8a8a4eec555d72c7b). La aplicación `gitverse` usa [carga manual de ZIP](https://docs.aws.amazon.com/amplify/latest/userguide/manual-deploys.html) con la compilación desactivada. Para publicar cambios del juego, genera un ZIP actualizado, despliega en la misma aplicación y prueba ambos modos en el enlace público. Hacer push a GitHub solo actualiza el repositorio.
+
+### Publicar con validación en AWS
+
+1. Revisa el plan, el saldo de créditos y los [avisos de uso](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/tracking-free-tier-usage.html). La API pública consume recursos. Los [límites de solicitudes](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-throttling.html) son aproximados y no fijan un presupuesto.
+2. Ejecuta `node api/infraestructura.cjs`. En CloudFormation, en Ohio (`us-east-2`), crea o actualiza la pila `gitverse-validacion` con `dist/gitverse-api.json`. Revisa los siete recursos y el rol de ejecución de Lambda sin políticas asociadas. Solo la ruta `POST /v1/partidas` de esta API obtiene permiso para invocar la función. Se usa Node.js 24, 128 MB y 3 segundos de tiempo máximo.
+3. Cuando termine la operación, copia el valor de `URL` de las salidas de la pila. Ejecuta `python3 scripts/empaquetar.py --api URL_DE_LA_PILA` sustituyendo el marcador por ese valor. La integración web acepta el origen `https://gitverse.amplify.app`. Sin `--api` el ZIP funciona de forma autónoma.
+4. Publica `dist/gitverse.zip` en Amplify. Completa la práctica y comprueba «Verificada · Conflicto resuelto». Repite desde Silencio en una sola rama y comprueba «Verificada · Historia lineal».
+
+Para retirar el verificador, publica el ZIP autónomo y elimina la pila de validación. Las partidas permanecen en el navegador.
 
 ## Diseño y créditos
 
