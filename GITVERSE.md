@@ -26,7 +26,7 @@ Aventura de puzles en pixel art para una persona, en español y en navegador de 
 
 La versión local permite completar la misión. El guardado persistente, la validación remota, el acceso público y la comprobación con jugadores siguen pendientes. Las decisiones de alcance describen la meta de entrega.
 
-**Prueba local.** Abre [El último compás](docs/arte/interfaz.html) en el navegador y pulsa «Jugar desde Silencio» al pie. La [partida libre](docs/arte/interfaz.html?libre) empieza en `main` con los dos arcos disponibles. Permite crear ramas, jugar los dos puzles con clics y llegar a la puerta en una misma sesión. «Probar solo el final» abre otra partida con las grabaciones en ramas divergentes, ideal para ensayar la resolución de conflictos. Cambiar de modo o recargar reinicia el progreso. La [galería de escenarios](docs/arte/escenarios.html) sigue disponible por separado. El despliegue público y el guardado persistente siguen pendientes.
+**Prueba local.** Abre la [pantalla de inicio](index.html) en el navegador. «Jugar desde Silencio» inicia una [partida libre](docs/arte/interfaz.html?libre) en `main` con los dos arcos disponibles. «Practicar un conflicto» abre el [último compás](docs/arte/interfaz.html) con las grabaciones en ramas divergentes. Cambiar de modo o recargar reinicia el progreso. La [galería de escenarios](docs/arte/escenarios.html) sigue disponible por separado.
 
 ![Cartas, vista previa del comando y rama activa en Umbral](docs/arte/interfaz-v1.png)
 
@@ -324,7 +324,7 @@ La [prueba de interfaz](docs/arte/interfaz.html) usa una [simulación en JavaScr
 
 | Hito | Evidencia para darlo por terminado |
 | --- | --- |
-| 1. Inicio y paquete web | Abrir el sitio empaquetado en un directorio vacío. Completar la misión desde «Silencio» y entrar directamente al conflicto de práctica. |
+| 1. Inicio y paquete web | Descomprimir el [paquete de la demo](README.md#preparar-la-demo) en un directorio vacío. Completar la misión desde «Silencio» y entrar directamente al conflicto de práctica. |
 | 2. Enlace de prueba | Acceder a la versión de Amplify en una ventana privada. Verificar ambos modos, imágenes y controles. Si falta acceso a AWS, avanzar con los hitos locales. |
 | 3. Guardado y reproducción | Recargar tras un `add` y durante un conflicto. Al continuar, `status`, mapa y versiones coinciden. Cancelar recupera la rama original. |
 | 4. Validación | El mismo motor acepta soluciones divergentes y lineales, rechaza una ruta imposible o una mezcla desfasada y permite reintentar tras una desconexión. |

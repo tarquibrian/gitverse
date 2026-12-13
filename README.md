@@ -4,14 +4,14 @@ Una aventura en pixel art para aprender Git jugando. Bit necesita pisar dos plac
 
 **Estado · Prototipo jugable local** para la hackathon AWS desde Cero de Código Facilito. Incluye dos puzles, cartas de acciones, terminal simulada, mapa del historial y una partitura para resolver conflictos.
 
-![Bit en Umbral con el mapa de las dos historias reunidas](docs/arte/mapa-ramas-v1.png)
+![Inicio de GitVerse con Bit y sus dos ecos entre los portales de Umbral](docs/arte/inicio-v1.png)
 
 ## Jugar
 
-Descarga o clona el proyecto y abre `docs/arte/interfaz.html` en un navegador de escritorio. Conserva los archivos de la carpeta juntos. Puedes jugar sin instalar dependencias ni conectar una cuenta.
+Descarga o clona el proyecto y abre [index.html](index.html) en un navegador de escritorio. Si recibiste el ZIP, descomprímelo primero y conserva la carpeta `docs` junto al archivo de inicio. Puedes jugar sin instalar dependencias ni conectar una cuenta.
 
-- **Partida completa.** Pulsa «Jugar desde Silencio» al pie de la pantalla. Elige los nombres de tus ramas y visita Rebobina y Altacielo en el orden que quieras.
-- **Práctica de conflictos.** La pantalla inicial ya tiene dos ramas divergentes. Elige «Reunir ecos» o escribe `git merge main` en la terminal. Ajusta las notas, prepara el resultado y crea un anclaje. Después lleva la mezcla a `main`.
+- **Jugar desde Silencio.** Elige los nombres de tus ramas y visita Rebobina y Altacielo en el orden que quieras.
+- **Practicar un conflicto.** Empiezas con dos ramas divergentes. Elige «Reunir ecos» o escribe `git merge main` en la terminal. Ajusta las notas, prepara el resultado y crea un anclaje. Después lleva la mezcla a `main`.
 
 | Tecla | Acción |
 | --- | --- |
@@ -38,6 +38,17 @@ python3 tests/test_flujo_git.py -v
 ```
 
 El primero prueba el simulador. El segundo reproduce flujos equivalentes con Git real en repositorios temporales aislados. Para probar las ramas libres en el navegador, sigue el [recorrido manual](GITVERSE.md#6-validación-y-alcance-de-la-hackathon).
+
+## Preparar la demo
+
+Desde la raíz del repositorio, genera el ZIP y comprueba su contenido con Python 3.
+
+```sh
+python3 scripts/empaquetar.py
+python3 -m zipfile -l dist/gitverse.zip
+```
+
+El script genera `dist/gitverse.zip` con `index.html` en la raíz y los recursos necesarios para jugar. Se puede probar descomprimiéndolo en una carpeta vacía. Es el archivo previsto para el [despliegue manual en AWS Amplify Hosting](https://docs.aws.amazon.com/amplify/hosting/userguide/manual-deploys.html). El comando solo prepara la distribución local.
 
 ## Diseño y créditos
 
