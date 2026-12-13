@@ -4,16 +4,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="gitverse-api" content="">
 <title>GitVerse · El último compás</title>
+<link rel="preload" as="image" href="bit-pasos.svg" media="(prefers-reduced-motion: no-preference)">
 <link rel="stylesheet" href="interfaz.css">
 <main>
 <section id="room" aria-label="Observatorio Umbral">
  <div id="world">
   <svg viewBox="0 0 1672 941" aria-hidden="true">
+   <path id="gateway" d="M750 332V202a86 86 0 0 1 172 0v130Z"/>
+   <path id="amberPlate" class="plate" d="M322 524H476L469 613H306Z"/>
+   <path id="cyanPlate" class="plate" d="M1179 560L1272 492L1374 561L1282 632Z"/>
    <g id="amberGlow"><path class="trace" d="M445 578L742 657"/><path d="M792 170L836 212"/></g>
    <g id="cyanGlow"><path class="trace" d="M1225 578L922 657"/><path d="M881 170L836 212"/></g>
    <path id="stem" d="M836 212V266"/>
   </svg>
-  <div class="sprite" id="bit"></div><div class="sprite" id="amber"></div><div class="sprite" id="cyan"></div>
+  <i id="target" hidden></i>
+  <div class="sprite" id="amber"></div><div class="sprite" id="cyan"></div>
+  <div class="sprite" id="bit" aria-hidden="true"></div>
+  <div id="wave"></div>
+  <button id="exit" class="portal" aria-label="Examinar la puerta"><span hidden>Cruzar el portal</span></button>
+  <button id="arcade" class="portal" hidden><span>□ Rebobina</span></button>
+  <button id="city" class="portal" hidden><span>◇ Altacielo</span></button>
  </div>
  <div class="hud">
   <div class="objective"><small>✦ &nbsp;UMBRAL</small><strong id="goal"></strong></div>
@@ -23,9 +33,12 @@
     <button id="reset" aria-label="Reiniciar escena" title="Reiniciar escena">↻</button>
   </div>
  </div>
- <button id="exit" class="primary" hidden>Cruzar el portal</button>
- <button id="arcade" class="portal" hidden>□ Rebobina</button>
- <button id="city" class="portal" hidden>◇ Altacielo</button>
+ <div class="walk-controls">
+   <span class="walk-keys"><kbd>WASD</kbd> Mover</span>
+   <span class="walk-touch">Toca el suelo para moverte</span>
+   <button id="interaction" aria-keyshortcuts="E"><kbd>E</kbd> <span id="interactionText" aria-live="polite"></span></button>
+   <span id="journey" role="status" hidden></span>
+ </div>
 </section>
 <section class="panel" aria-label="Mesa de acciones">
  <div id="guide">
@@ -106,5 +119,6 @@
 <script src="partida.js"></script>
 <script src="verificacion.js"></script>
 <script src="guia.js"></script>
+<script src="paseo.js"></script>
 <script src="interfaz.js"></script>
 </html>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="192" height="120" viewBox="0 0 192 120" shape-rendering="crispEdges">
+  <!-- Cuatro pasos de 48 × 40. Sur, norte y oeste. El este refleja el perfil. -->
+  <defs>
+    <g id="estrella">
+      <path fill="#ffa641" d="M24 3h1v1h1v2h1v1h1v2h1v2h2v-1h2v4h3v2h-2v1h-1v1h-1v2h-1v2H18v-2h-1v-2h-1v-1h-1v-1h-2v-2h3v-4h2v1h2V9h1V7h1V6h1V4h1Z"/>
+      <path fill="#fffff4" d="M24 4h1v2h1v1h1v2h1v2h2v1h1v-1h1v4h2v1h-3v2h-2v2h-9v-2h-2v-2h-3v-1h2v-4h1v1h1v-1h2V9h1V7h1V6h1Z"/>
+      <path fill="#ffeab6" d="M24 6h1v1h1v2h1v2h2v1h3v3h1v1h-1v1h-1v2h-1v2H19v-2h-1v-2h-1v-1h-1v-1h1v-3h3v-1h2V9h1V7h1Z"/>
+      <path fill="#fff6d9" d="M24 8h1v1h1v1h2v1h1v1h1v2h2v3h-2v1h-1v1h-9v-1h-1v-1h-2v-3h2v-2h1v-1h1v-1h2V9h1Z"/>
+    </g>
+    <g id="bufanda">
+      <path fill="#82223c" d="M29 22h4v-2h4v-2h9v2h1v2h-2v-1h-5v1h-3v1h5v3h-5v1h-6v2h-4v-6h2Z"/>
+      <path fill="#f4512c" d="M28 22h4v-2h3v-2h9v1h2v1h-7v1h-3v2h-3v1h4v-1h6v2h-7v1h-4v1h-4Z"/>
+      <path fill="#ff893b" d="M31 21h2v-2h3v-2h7v1h-6v2h-3v2h-3Z"/>
+    </g>
+    <g id="cuerpo">
+      <path fill="#ffa641" d="M18 22h13v7h-1v2h-2v1h-7v-1h-2v-2h-1Z"/>
+      <path fill="#ffeab6" d="M19 24h11v5h-2v2h-7v-2h-2Z"/>
+      <path fill="#fff6d9" d="M19 25h11v4H19Z"/>
+    </g>
+    <g id="cuello">
+      <path fill="#82223c" d="M18 21h3v1h7v-1h3v4h-2v1h-2v1h-5v-1h-2v-1h-2Z"/>
+      <path fill="#f4512c" d="M18 21h2v1h2v1h5v-1h2v-1h2v3h-3v1h-7v-1h-3Z"/>
+      <path fill="#ff893b" d="M19 21h2v1h2v1h-3v-1h-1Z"/>
+    </g>
+    <g id="puño"><path fill="#ffa641" d="M1 0h3v1h1v4H4v1H1V5H0V1h1Z"/><path fill="#fff6d9" d="M1 1h3v3H1Z"/></g>
+    <g id="pie"><path fill="#de743a" d="M0 0h4v4H0Z"/><path fill="#ffd57b" d="M0 0h4v3H0Z"/><path fill="#fff6d9" d="M1 0h3v2H1Z"/></g>
+    <g id="frente">
+      <use xlink:href="#cuerpo"/><use xlink:href="#estrella"/><use xlink:href="#cuello"/>
+      <path fill="#211831" d="M21 14h2v4h-2Zm5 0h2v4h-2Z"/>
+    </g>
+    <g id="espalda">
+      <use xlink:href="#cuerpo"/><use xlink:href="#estrella"/><use xlink:href="#cuello"/>
+      <path fill="#c23338" d="M22 21h5v5h-5Z"/><path fill="#ff893b" d="M22 21h4v3h-4Z"/>
+    </g>
+    <g id="lado">
+      <use xlink:href="#cuerpo"/><use xlink:href="#estrella" transform="translate(1 0) scale(.91 1)"/>
+      <path fill="#211831" d="M17 14h2v4h-2Z"/>
+      <path fill="#82223c" d="M18 21h13v4h-9v1h-4Z"/>
+      <path fill="#f4512c" d="M17 21h7v-1h7v3h-6v1h-8Z"/>
+      <path fill="#ff893b" d="M18 21h5v1h-5Z"/>
+    </g>
+    <g id="paso">
+      <use xlink:href="#pie" x="18" y="31"/><use xlink:href="#pie" x="26" y="29"/>
+      <use xlink:href="#puño" x="15" y="23"/><use xlink:href="#puño" x="29" y="26"/>
+    </g>
+    <g id="apoyo">
+      <use xlink:href="#pie" x="19" y="31"/><use xlink:href="#pie" x="26" y="31"/>
+      <use xlink:href="#puño" x="15" y="24"/><use xlink:href="#puño" x="29" y="24"/>
+    </g>
+    <g id="ciclo">
+      <use xlink:href="#bufanda" y="1"/><use xlink:href="#paso"/>
+      <use xlink:href="#bufanda" x="48" y="-1"/><use xlink:href="#apoyo" x="48"/>
+      <use xlink:href="#bufanda" x="96"/><use xlink:href="#paso" transform="translate(145 0) scale(-1 1)"/>
+      <use xlink:href="#bufanda" x="144" y="1"/><use xlink:href="#apoyo" x="144"/>
+    </g>
+  </defs>
+  <use xlink:href="#ciclo"/>
+  <use xlink:href="#frente"/><use xlink:href="#frente" x="48" y="-1"/>
+  <use xlink:href="#frente" x="96"/><use xlink:href="#frente" x="144" y="-1"/>
+  <use xlink:href="#ciclo" y="40"/>
+  <use xlink:href="#espalda" y="40"/><use xlink:href="#espalda" x="48" y="39"/>
+  <use xlink:href="#espalda" x="96" y="40"/><use xlink:href="#espalda" x="144" y="39"/>
+  <g transform="translate(0 80)">
+    <use xlink:href="#bufanda"/><use xlink:href="#pie" x="16" y="31"/><use xlink:href="#pie" x="29" y="29"/>
+    <use xlink:href="#lado"/><use xlink:href="#puño" x="27" y="24"/>
+    <use xlink:href="#bufanda" x="48" y="-1"/><use xlink:href="#pie" x="69" y="31"/><use xlink:href="#pie" x="74" y="29"/>
+    <use xlink:href="#lado" x="48" y="-1"/><use xlink:href="#puño" x="70" y="24"/>
+    <use xlink:href="#bufanda" x="96" y="1"/><use xlink:href="#pie" x="112" y="31"/><use xlink:href="#pie" x="124" y="30"/>
+    <use xlink:href="#lado" x="96"/><use xlink:href="#puño" x="113" y="23"/>
+    <use xlink:href="#bufanda" x="144"/><use xlink:href="#pie" x="168" y="31"/><use xlink:href="#pie" x="162" y="29"/>
+    <use xlink:href="#lado" x="144" y="-1"/><use xlink:href="#puño" x="166" y="24"/>
+  </g>
+</svg>

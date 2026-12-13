@@ -18,7 +18,7 @@ Aventura de puzles en pixel art para una persona, en español y en navegador de 
 | Desenlace y aprendizaje | Solo se cruza con ambas rutas sincronizadas y confirmadas en `main`, sin cambios pendientes. El resumen explica el historial real y permite volver a jugar. |
 | Demo en AWS | El enlace abre la misión y, al terminar, se solicita la validación del recorrido. Una interrupción del servicio deja disponible el desenlace local y permite reintentar. |
 
-**Límite para una entrega individual.** Se interactúa con portales, símbolos y losetas por selección. La exploración libre con físicas, la migración a Phaser y TypeScript, el sonido, más mundos, cuentas, multijugador, clasificación, tutor de IA y sincronización entre dispositivos quedan fuera de esta entrega. La terminal incluye las operaciones de la tabla de la sección 2. Se posponen `reset`, `restore`, `revert`, `stash`, `rebase`, borrado y renombrado de ramas, remotos y conexión a repositorios reales.
+**Límite para una entrega individual.** Bit camina por Umbral con límites de suelo y zonas de interacción. En las otras dos épocas se eligen símbolos y losetas. Un motor de físicas, la migración a Phaser y TypeScript, el sonido, más mundos, cuentas, multijugador, clasificación, tutor de IA y sincronización entre dispositivos quedan fuera de esta entrega. La terminal incluye las operaciones de la tabla de la sección 2. Se posponen `reset`, `restore`, `revert`, `stash`, `rebase`, borrado y renombrado de ramas, remotos y conexión a repositorios reales.
 
 **Qué cuenta como aprendizaje.** Acabar la misión y haber resuelto un conflicto son logros distintos. Si el jugador siguió un camino lineal, el cierre puede invitarle a practicar una fusión. Un conflicto artificial enseñaría una regla equivocada.
 
@@ -105,7 +105,8 @@ El jugador decide qué quiere aislar. Puede abrir una rama por época, una por i
 
 ### Espacios y controles
 
-- **Umbral.** Cámara fija desde arriba en tres cuartos. Las dos placas y la puerta siempre están a la vista. Desde el círculo central se consulta el mapa temporal y se ensaya la partitura.
+- **Umbral.** Cámara fija desde arriba en tres cuartos. Las dos placas y la puerta siempre están a la vista. E en el círculo central abre el mapa temporal o el compás cuando están disponibles ambos ecos.
+- **Desplazamiento.** WASD, flechas o un toque en el suelo. E activa la acción que aparece al acercarse. Elegir un portal lleva a Bit hasta el arco y lo activa al llegar. Una nueva dirección o Esc cancelan ese viaje. Las pisadas iluminan las placas momentáneamente, sin modificar la partitura. Al recargar, Bit reaparece en el círculo. Los pasos por la sala quedan fuera del historial de Git y de la verificación en AWS.
 - **Rebobina · Pasado.** Entre recreativas y casetes, Bit repite una secuencia de cinco símbolos sobre cuatro placas. Puede consultar la cinta y conservar sus aciertos al equivocarse. El arcade marca el primer tiempo para ensayar la pista ámbar.
 - **Altacielo · Futuro.** Bit cruza una pasarela sobre las nubes. Tiene que pisar las quince losetas una vez cada una, desde el centro inferior hasta el cristal del centro superior. Puede deshacer pasos. La ciudad marca el tercer tiempo para ensayar la pista cian.
 - **Proyección.** La partitura controla en qué tiempo se ilumina cada eco en su placa. La silueta y la forma de cada placa permiten reconocer ambas voces.
@@ -318,7 +319,7 @@ La [prueba de interfaz](docs/arte/interfaz.html) usa una [simulación en JavaScr
 3. Ejecutar `git switch -c mezcla ayer` y luego `git merge mañana`. Sincronizar, aplicar, preparar y anclar. Verificar en el mapa que se preservan las dos líneas originales.
 4. Volver con `git switch main` y ejecutar `git merge mezcla`. La puerta se abre. Repetir desde Silencio grabando todo en una sola línea y comparar los dos desenlaces.
 
-**Prueba reproducible del diseño.** Ejecutar `python3 tests/test_flujo_git.py -v` desde la raíz. El [guion de pruebas](tests/test_flujo_git.py) usa Git real en repositorios locales temporales y rutas de ejemplo. Comprueba doce casos de historial, preparación, fusión y recuperación, incluidos la tercera rama de integración y los caminos lineales. Queda por comprobar la jugabilidad y las colisiones físicas cuando Bit pueda caminar por los escenarios.
+**Prueba reproducible del diseño.** Ejecutar `python3 tests/test_flujo_git.py -v` desde la raíz. El [guion de pruebas](tests/test_flujo_git.py) usa Git real en repositorios locales temporales y rutas de ejemplo. Comprueba doce casos de historial, preparación, fusión y recuperación, incluidos la tercera rama de integración y los caminos lineales. Ejecutar `node --test tests/paseo.test.cjs` para verificar los límites de la sala, las placas, la velocidad y la llegada a cada destino.
 
 ### Orden de construcción y comprobación
 

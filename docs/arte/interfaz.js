@@ -28,6 +28,7 @@ const cards={
  beat:['Compás','pulso.txt','#ffd290',8,'Escucha las dos voces con los ojos. Haz coincidir los pulsos para que la puerta responda.']
 };
 function modal(title,body,accept='',fn){
+ paseo.parar();
  $('verification').hidden=true;
  $('heading').textContent=title;$('body').textContent=body;
  $('accept').hidden=!accept;$('accept').textContent=accept;onAccept=fn;
@@ -49,7 +50,7 @@ function reiniciar(){
 $('reset').onclick=reiniciar;
 $('help').onclick=()=>{
  const intro=libre?'Elige tus propias líneas. Abre dos desde Silencio para experimentar con historias paralelas, o graba ambos ecos en una sola. Entra por los arcos y lleva el dueto a main.':'Empiezas en el acto final. El ámbar está en main y el cian en feat/cian. Lleva las dos voces a main.';
- modal('El último compás',intro+'\n\nPista explica el siguiente paso. Pulsa los dos símbolos de los ecos para ver el estado de la rama.\n\nC · Cartas. Elige una y revisa el comando.\nT · Terminal. Escribe o edita un comando.\nM · Mapa de tus líneas.\nP · Compás para sincronizar las voces.\n\nCada modo se guarda en este navegador. Completa el puzle y lleva el eco a Umbral para conservarlo. Los comandos son simulados.');
+ modal('El último compás',intro+'\n\nMuévete con WASD, las flechas o un toque en el suelo. Pulsa E para interactuar cerca de un arco, una placa o el círculo. También puedes tocar un portal para caminar hasta él y entrar.\n\nPista explica el siguiente paso. Pulsa los dos símbolos de los ecos para ver el estado de la rama.\n\nC · Cartas. Elige una y revisa el comando.\nT · Terminal. Escribe o edita un comando.\nM · Mapa de tus líneas.\nP · Compás para sincronizar las voces.\n\nCada modo se guarda en este navegador. Completa el puzle y lleva el eco a Umbral para conservarlo. Los comandos son simulados.');
 };
 let epoch;
 const puzzle=$('puzzle'), frame=puzzle.querySelector('iframe');
@@ -71,8 +72,29 @@ function visit(i){
  frame.src='escenarios.html?mision='+(i+1);
  puzzle.showModal();
 }
-$('arcade').onclick=()=>visit(0);
-$('city').onclick=()=>visit(1);
+function nombreAccion(lugar){
+ if(lugar==='center')return git.canMix?'Abrir compás':'Ver mapa';
+ if(lugar==='exit')return git.ready&&view!=='beat'?'Cruzar':'Ver puerta';
+ if(lugar==='amber'||lugar==='cyan')return lugar==='amber'?'Placa ámbar':'Placa cian';
+ if(lugar==='arcade'||lugar==='city')return $(lugar).hidden?'Ver eco':'Entrar';
+ return '';
+}
+function interactuar(lugar){
+ if(lugar==='center')return show(git.canMix?'beat':'map');
+ if(lugar==='exit'){
+   if(git.ready&&view!=='beat')return cruzar();
+   const pista=git.ready?'Cierra el ensayo y vuelve a las cartas para cruzar.':guia().mensaje;
+   return modal('La puerta de Umbral','Necesito los dos ecos en el mismo tiempo, con la mezcla confirmada en main.\n\n'+pista);
+ }
+ const i=Number(lugar==='cyan'||lugar==='city');
+ if((lugar==='arcade'||lugar==='city')&&!$(lugar).hidden)return visit(i);
+ const existe=!!git.work[RUTAS[i]];
+ const voz=i?'cian':'ámbar',mundo=i?'Altacielo':'Rebobina';
+ const estado=existe?'El eco '+voz+' está en '+git.name+'. '+(git.track[i]?'Llega en el tiempo '+git.track[i]+'.':'Falta su tiempo en pulso.txt.'):
+   git.takes[i]?'El eco '+voz+' está en otra línea. Abre el mapa para buscarlo.':
+   'Entra en '+mundo+' y graba un eco para que ocupe mi lugar.';
+ modal('Placa '+voz,'Cuando me alejo, mi luz se apaga. Para volver a casa necesito que las dos placas sigan encendidas mientras cruzo la puerta.\n\n'+estado);
+}
 puzzle.onclose=()=>{frame.removeAttribute('src')};
 window.addEventListener('message',e=>{
  const sameOrigin=e.origin===location.origin||(location.protocol==='file:'&&e.origin==='null');
@@ -268,6 +290,8 @@ function reportar(cmd,result){
  }
 }
 function act(cmd) {
+ paseo.parar();
+ const origen=git.name,abierta=git.ready;
  let result,error=false;
  try {result=partida.ejecutar(['git',cmd])} catch(e){result=e.message;error=true}
  if(!error){historyList.push(cmd); historyPos=historyList.length}
@@ -285,6 +309,8 @@ function act(cmd) {
  if(error&&view==='cards')return message(result,true);
  const next=conflict&&git.canMix?'beat':view==='cards'&&esConsulta(cmd)?'term':view;
  show(next);
+ if(git.name!==origen)paseo.viaje(origen,git.name);
+ if(!abierta&&git.ready)paseo.celebrar();
  if(!error&&next==='cards'&&selected==='switch'&&/^git\s+branch\s+/.test(cmd)){
    $('arg').firstChild.value=cmd.split(/\s+/)[2];
    preview();
@@ -451,7 +477,12 @@ function show(id){
    }
    $(b.dataset.tab).hidden=!here;
  });
- $('goal').textContent=guia().meta;$('branch').textContent='⑂ '+git.name;$('exit').hidden=!git.ready||id==='beat';
+ $('goal').textContent=guia().meta;$('branch').textContent='⑂ '+git.name;
+ const abierta=git.ready&&id!=='beat';
+ $('world').classList.toggle('ready',abierta);
+ $('exit').firstElementChild.hidden=!abierta;
+ $('exit').setAttribute('aria-label',abierta?'Cruzar el portal':'Examinar la puerta');
+ paseo.actualizar();
  indicarEstado();
  message(guia().mensaje,false,git.unresolved?'conflict':'hint');
  if(id==='cards')renderCards();
@@ -493,7 +524,7 @@ async function verificarFinal(){
  $('retry').hidden=estado!=='pendiente';
 }
 $('retry').onclick=verificarFinal;
-$('exit').onclick=()=>{
+function cruzar(){
  const story=git.history().map(n=>git.nodes[n]);
  const resolved=story.some(n=>n.resolved);
  const recap=resolved?'Dos líneas cambiaron el mismo compás de formas incompatibles. Conservaste los recorridos y resolviste el conflicto en pulso.txt.':
@@ -503,9 +534,10 @@ $('exit').onclick=()=>{
  modal('Bit vuelve a casa','Los ecos llegaron juntos en el tiempo '+git.track[0]+'. La puerta de Umbral está abierta.\n\n'+recap+extra,'Jugar de nuevo',reiniciar);
  if(apiPartidas&&location.protocol!=='file:'&&
     (location.origin==='https://gitverse.amplify.app'||apiPartidas==='/v1/partidas'))verificarFinal();
-};
+}
 tabs.forEach(b=>b.onclick=()=>show(b.dataset.tab));
 $('branch').onclick=()=>show('map');
+const paseo=iniciarPaseo({accion:nombreAccion,interactuar,pausado:()=>puzzle.open||$('dialog').open});
 document.addEventListener('keydown',e=>{
  if(puzzle.open||$('dialog').open||e.metaKey||e.ctrlKey||e.altKey)return;
  if(e.key==='Enter'&&e.repeat){e.preventDefault();return}
@@ -519,7 +551,7 @@ document.addEventListener('keydown',e=>{
  if(e.target.matches('input,select,textarea'))return;
  if(e.key.length!==1)return;
  const index='ctmp'.indexOf(e.key.toLowerCase());
- if(index>=0){e.preventDefault();show(tabs[index].dataset.tab)}
+ if(index>=0){e.preventDefault();paseo.parar();show(tabs[index].dataset.tab)}
 });
 $('shell').textContent='Umbral · Terminal de práctica\nEscribe git status o lleva una carta a la terminal.\n';
 if(partida.datos.acciones.length)selected=suggest();

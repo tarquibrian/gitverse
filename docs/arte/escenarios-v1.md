@@ -4,7 +4,7 @@
 
 **Una puerta que se recuerda por cómo suena.** Bit oye una parte de la melodía en una cinta del pasado. En el futuro, sus pisadas dibujan la otra. Las dos se oyen juntas en Umbral al sincronizar los ecos. Cada sonido tiene una señal visible equivalente.
 
-El [MVP](../../GITVERSE.md#alcance-de-la-entrega) conserva los dos escenarios y sus puzles por selección. Las indicaciones sobre sonido, desplazamiento libre y colisiones son referencias para una ampliación.
+El [MVP](../../GITVERSE.md#alcance-de-la-entrega) permite caminar por Umbral. Rebobina y Altacielo conservan sus puzles por selección. Las indicaciones sobre sonido y movimiento libre dentro de los puzles son referencias para una ampliación.
 
 ## 1. Umbral · Escuchar
 
@@ -12,7 +12,7 @@ El [MVP](../../GITVERSE.md#alcance-de-la-entrega) conserva los dos escenarios y 
 
 Umbral es el único lugar desde el que se ven las dos épocas a la vez. La luz de atardecer entra desde el arco izquierdo y la luz del cielo desde el derecho. La piedra índigo del centro deja destacar a Bit. El arco de salida repite en su puerta la bifurcación de la bufanda.
 
-- **Comienzo.** Solo aparece Bit, sobre el cuadrado izquierdo. Al alejarse, la huella dura un segundo y desaparece. La otra placa se distingue por su silueta de rombo.
+- **Comienzo.** Bit aparece en el círculo central. Los pasos dejan un rastro breve de luz. Al pisar el cuadrado o el rombo se ilumina la placa hasta que Bit se aleja.
 - **Una grabación.** Cada vez que un eco llega, se ilumina la mitad correspondiente del símbolo central. El resto del tiempo se apaga. El jugador puede observar el ciclo completo sin abrir el mapa.
 - **Dos grabaciones.** Si los pulsos se alternan, las mitades responden por turnos. Cuando coinciden, una línea de luz desciende hasta el círculo de Bit. La imagen muestra ese instante. La puerta se abre al cumplir las condiciones de la misión en `main`.
 

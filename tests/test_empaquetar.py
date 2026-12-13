@@ -19,7 +19,7 @@ class Panel(unittest.TestCase):
                 continue
             version = sha256(assets[arte / nombre]).hexdigest()[:12]
             url = f"{nombre}?v={version}"
-            if nombre == "cartas.svg":
+            if nombre.endswith(".svg"):
                 self.assertIn(f"url({url})", css)
             else:
                 self.assertIn(f'"{url}"', juego)

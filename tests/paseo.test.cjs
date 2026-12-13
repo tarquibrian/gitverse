@@ -1,0 +1,46 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const {suelo, zona, avanzar, caminar, lugares} = require('../docs/arte/paseo.js');
+
+test('los pies de Bit quedan entre los arcos, las mesas y el borde del panel', () => {
+  assert.equal(suelo(836,0).y,375);
+  assert.equal(suelo(836,941).y,704);
+  assert.ok(suelo(0,695).x>260);
+  assert.ok(suelo(1672,695).x<1400);
+  for (const punto of Object.values(lugares)) {
+    const {x,y}=punto;
+    assert.deepEqual(suelo(x,y),{x,y});
+  }
+});
+
+test('la placa cuadrada y el rombo se activan por la posición de los pies', () => {
+  assert.equal(zona({x:322,y:535}),'amber');
+  assert.equal(zona({x:322,y:635}),null);
+  assert.equal(zona({x:1277,y:510}),'cyan');
+  assert.equal(zona({x:1200,y:510}),null);
+  assert.equal(zona({x:836,y:530}),null);
+  for(const [id,p] of Object.entries(lugares))assert.equal(zona(p),id);
+});
+
+test('caminar en diagonal o usar dos teclas equivalentes no aumenta la velocidad', () => {
+  const inicio={x:836,y:550};
+  for(const [dx,dy] of [[1,0],[0,1],[1,1],[-1,-1],[2,1]]){
+    const {x,y}=caminar(inicio,dx,dy,56);
+    assert.ok(Math.abs(Math.hypot(x-inicio.x,(y-inicio.y)/.72)-56)<1e-8);
+  }
+  assert.deepEqual(caminar(inicio,0,0,56),inicio);
+  assert.deepEqual(caminar({x:836,y:375},0,-1,56),{x:836,y:375});
+});
+
+test('un clic llega al lugar elegido sin rebasarlo, incluso desde las esquinas', () => {
+  for(const start of [suelo(0,941),suelo(1672,941),suelo(0,0),suelo(1672,0),lugares.center]){
+    for(const [id,fin] of Object.entries(lugares)){
+      let p=start;
+      for(let i=0;i<100;i++)p=avanzar(p,fin.x-p.x,fin.y-p.y,18);
+      assert.equal(zona(p),id);
+      assert.equal(p.x,fin.x);
+      assert.equal(p.y,fin.y);
+      assert.equal(zona(avanzar(start,fin.x-start.x,fin.y-start.y,Infinity)),id);
+    }
+  }
+});

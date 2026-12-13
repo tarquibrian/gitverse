@@ -16,7 +16,9 @@ ASSETS = (
     "interfaz.css",
     "interfaz.js",
     "cartas.svg",
+    "bit-pasos.svg",
     "guia.js",
+    "paseo.js",
     "umbral-git.js",
     "partida.js",
     "verificacion.js",
@@ -35,10 +37,11 @@ def panel_assets(api):
     versioned = {}
     generated = {}
     # Procesar primero la ilustración permite que cambiarla invalide también el CSS.
-    for name in ("cartas.svg", "interfaz.css", *(f for f in ASSETS if f.endswith(".js"))):
+    for name in ("cartas.svg", "bit-pasos.svg", "interfaz.css", *(f for f in ASSETS if f.endswith(".js"))):
         data = (ROOT / directory / name).read_bytes()
         if name == "interfaz.css":
-            data = data.replace(b"url(cartas.svg)", f"url({versioned['cartas.svg']})".encode())
+            for image, url in versioned.items():
+                data = data.replace(f"url({image})".encode(), f"url({url})".encode())
         generated[directory / name] = data
         versioned[name] = f"{name}?v={sha256(data).hexdigest()[:12]}"
 

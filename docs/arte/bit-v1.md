@@ -40,14 +40,19 @@ Los colores identifican a cada grabación y su procedencia. Las ramas se identif
 - Usar coordenadas enteras, escalado sin suavizado y brillo en una capa independiente. La vista previa está ampliada cinco veces. Los valores de la tabla corresponden al PNG.
 - Comprobación técnica realizada sobre la hoja de sprites. Las 48 celdas tienen contenido distinto, conservan la misma línea de apoyo y dejan margen transparente en los cuatro bordes. Falta probarlas dentro del mapa jugable de 480 × 270.
 
-## Próximas poses, por prioridad
+## Caminar por Umbral
+
+La [hoja de pasos](bit-pasos.svg) usa la misma cuadrícula de 48 × 40 y la misma línea de apoyo que el reposo. Hay cuatro fotogramas por fila para frente, espalda y perfil izquierdo. El perfil derecho se obtiene por reflexión. El cambio de cuadro depende de la distancia recorrida. Las huellas y la iluminación de las placas se dibujan por separado.
+
+La posición se mide en los pies. Al cambiar de rama se conserva esa posición y una franja de luz recorre el escenario. Al desbloquear la puerta, Bit da un salto corto. Con movimiento reducido, se omiten los pasos animados, las huellas, la franja y el salto. La rama y las acciones disponibles siguen indicadas por texto.
+
+## Próximas poses
 
 | Prioridad | Movimiento | Criterio visual |
 | --- | --- | --- |
-| 1 | Caminar en cuatro direcciones | Cuatro cuadros por dirección con apoyo alterno. Usar el perfil reflejado para el lado opuesto. |
-| 2 | Investigar y grabar | Bit se inclina y aparece la primera huella en el suelo. Al preparar un cambio se marca el rastro elegido. |
-| 3 | Anclar y viajar | Al confirmar, una chispa sale del nudo hacia el mapa. Al cambiar de rama, Bit permanece en su sitio mientras cambia el entorno. |
-| 4 | Resolver el compás | Al coincidir las dos placas, las puntas de la bufanda se elevan y Bit salta. Reservar la apertura de la puerta para el resultado confirmado en `main`. |
+| 1 | Investigar y grabar | Bit se inclina y aparece la primera huella en el suelo. Al preparar un cambio se marca el rastro elegido. |
+| 2 | Anclar | Al confirmar, una chispa sale del nudo hacia el mapa. |
+| 3 | Resolver el compás | Al coincidir las dos placas, las puntas de la bufanda se elevan. |
 
 ## Origen de los recursos
 
