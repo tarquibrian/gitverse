@@ -42,7 +42,7 @@ Abre [GitVerse](https://gitverse.amplify.app/) en una ventana privada para empez
 
 ## 3:05–3:40 · Volver a casa
 
-**En pantalla** — Ejecuta las cartas sugeridas en orden. Enseña primero `git switch main` y el contador vacío. Después ejecuta `git merge futuro`. Pulsa «Cruzar el portal» y deja visible el resultado.
+**En pantalla** — Ejecuta las cartas sugeridas en orden. Enseña primero `git switch main` y el contador vacío. Después ejecuta `git merge futuro`. Pulsa «Cruzar el portal». En la historia de `main`, señala los dos caminos que salen de «Silencio». Selecciona «Ámbar» y vuelve a «Dueto» para mostrar en qué rama se creó la fusión.
 
 > Ya resolví el conflicto en «futuro». Ahora vuelvo a «main» y traigo la historia completa. Como «main» se quedó en el inicio, puede avanzar directamente hasta el resultado. ¡Las dos placas siguen encendidas y Bit puede cruzar!
 

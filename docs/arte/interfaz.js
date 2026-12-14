@@ -44,12 +44,17 @@ const cards={
  abort:['Cancelar','merge --abort','#ff9999',7,'Abandona la fusión y descarta la mezcla en curso. Ambas grabaciones originales se conservan.'],
  beat:['Compás','pulso.txt','#ffd290',8,'Escucha las notas o sigue las luces. Haz coincidir los pulsos para que la puerta responda.']
 };
-function modal(title,body,accept='',fn){
+function modal(title,body,accept='',fn,resumen=null){
  paseo.parar();
+ $('dialog').classList.toggle('victory',!!resumen);
+ $('homecoming').hidden=$('ending').hidden=!resumen;
+ $('kicker').textContent=resumen?'✦  MISIÓN COMPLETA  /  TIEMPO '+resumen.tiempo:'GITVERSE  /  UMBRAL';
  $('verification').hidden=true;
  $('heading').textContent=title;$('body').textContent=body;
  $('accept').hidden=!accept;$('accept').textContent=accept;onAccept=fn;
- $('dialog').showModal()
+ $('dialog').showModal();
+ if(resumen)mostrarHistoria(resumen);
+ $('dialog').scrollTop=0;
 }
 $('accept').onclick=()=>{$('dialog').close();onAccept?.()};
 $('close').onclick=()=>$('dialog').close();
@@ -595,17 +600,23 @@ setInterval(()=>{
    if(voces)sonido.tocar('pulso',voces);
  }
 },660);
-function renderMap(){
- const graph=$('graph'),depth=[],counts=[];
- const slots=git.nodes.map(node=>{
-   const x=node.parents.length?1+Math.max(...node.parents.map(p=>depth[p])):0;
-   depth.push(x);
+// La vista final conserva los identificadores aunque falten ramas laterales.
+function trazarHistoria(nodos,final=false){
+ const depth=[],counts=[];
+ const slots=nodos.map(({id,padres})=>{
+   const x=padres.length?1+Math.max(...padres.map(p=>depth[p])):0;
+   depth[id]=x;
    const y=counts[x]||0;
    counts[x]=y+1;
    return [x,y];
  });
- const width=counts.length*135,height=Math.max(2,...counts)*75;
- const positions=slots.map(([col,row])=>[67+135*col,(height-counts[col]*75)/2+26+75*row]);
+ const paso=final?Math.min(162,Math.max(105,Math.floor($('pathScroll').clientWidth/counts.length))):135;
+ const alto=final?65:75;
+ const width=counts.length*paso,height=Math.max(final?1:2,...counts)*alto;
+ const positions=[];
+ slots.forEach(([col,row],i)=>{
+   positions[nodos[i].id]=[Math.floor(paso/2)+paso*col,(height-counts[col]*alto)/2+(final?alto/2:26)+alto*row];
+ });
  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
  svg.setAttribute('viewBox','0 0 '+width+' '+height);
  svg.setAttribute('width',width);
@@ -615,13 +626,19 @@ function renderMap(){
    for(const k in attrs)child.setAttribute(k,attrs[k]);
    child.textContent=text;svg.append(child);return child;
  };
- git.nodes.forEach((node,n)=>{
-   const [x,y]=positions[n];
-   for(const parent of node.parents){
+ nodos.forEach(({id,padres})=>{
+   const [x,y]=positions[id];
+   for(const parent of padres){
      const [sx,sy]=positions[parent];
-     shape('path',{d:'M'+sx+' '+sy+' C'+(sx+55)+' '+sy+' '+(x-55)+' '+y+' '+x+' '+y,fill:'none',stroke:'#aa9bdb','stroke-width':3});
+     const curva=Math.round(paso*.4);
+     shape('path',{d:'M'+sx+' '+sy+' C'+(sx+curva)+' '+sy+' '+(x-curva)+' '+y+' '+x+' '+y,fill:'none',stroke:'#aa9bdb','stroke-width':3});
    }
  });
+ return {positions,svg,shape,width,paso};
+}
+function renderMap(){
+ const graph=$('graph');
+ const {positions,svg,shape}=trazarHistoria(git.nodes.map((n,id)=>({id,padres:n.parents})));
  git.nodes.forEach((node,n)=>{
    const [x,y]=positions[n],[a,c]=RUTAS.map(f=>node.files[f]);
    const label=a&&c?(node.beat[0]&&node.beat[0]===node.beat[1]?'Dueto':'Dos ecos'):a?'Ámbar':c?'Cian':n?'Compás':'Silencio';
@@ -720,15 +737,48 @@ async function verificarFinal(){
  $('retry').hidden=estado!=='pendiente';
 }
 $('retry').onclick=verificarFinal;
+function mostrarHistoria({commits,tipo,practica}){
+ const graph=$('pathGraph'),scroll=$('pathScroll'),prev=$('previousCommit'),next=$('nextCommit');
+ const {positions,svg,width,paso}=trazarHistoria(commits,true);
+ svg.setAttribute('aria-hidden','true');
+ graph.style.width=width+'px';
+ graph.replaceChildren(svg);
+ $('historyCount').textContent='Historia de main · '+commits.length+' commits';
+ $('practiceLink').hidden=practica||tipo==='conflicto';
+ let actual;
+ function elegir(i){
+   const nodo=commits[i],[x,y]=positions[nodo.id];
+   if(actual!==undefined)botones[actual].setAttribute('aria-pressed','false');
+   actual=i;
+   botones[i].setAttribute('aria-pressed','true');
+   prev.disabled=i===0;
+   next.disabled=i===commits.length-1;
+   $('commitName').textContent='#'+nodo.id+' · Creado en '+nodo.rama+' · '+nodo.mensaje;
+   $('commitDetail').textContent=nodo.detalle;
+   scroll.scrollLeft=x-scroll.clientWidth/2;
+   scroll.scrollTop=y-scroll.clientHeight/2;
+ }
+ const botones=commits.map((nodo,i)=>{
+   const [x,y]=positions[nodo.id],b=document.createElement('button'),rama=document.createElement('span');
+   b.className='milestone '+nodo.color;
+   b.style.left=x+'px';b.style.top=y+'px';b.style.width=Math.min(paso-24,116)+'px';
+   b.textContent='#'+nodo.id+' '+nodo.nombre;
+   rama.textContent=nodo.id===git.head?'main':nodo.id?nodo.rama:'Origen';
+   b.append(rama);
+   b.setAttribute('aria-pressed','false');
+   b.onclick=()=>elegir(i);
+   graph.append(b);
+   return b;
+ });
+ prev.onclick=()=>elegir(actual-1);
+ next.onclick=()=>elegir(actual+1);
+ elegir(commits.length-1);
+}
 function cruzar(){
+ if(!git.ready)return;
  sonido.tocar('final');
- const story=git.history().map(n=>git.nodes[n]);
- const resolved=story.some(n=>n.resolved);
- const recap=resolved?'Dos líneas cambiaron el mismo compás de formas incompatibles. Conservaste los recorridos y resolviste el conflicto en pulso.txt.':
-   story.some(n=>n.parents.length===2)?'Los cambios de las dos historias eran compatibles. Git pudo combinarlos automáticamente.':
-   'La historia de main es lineal. Cada anclaje partió del anterior, así que pudiste sincronizar los ecos sin resolver un conflicto.';
- const extra=libre&&!resolved?'\n\n¿Quieres practicar un conflicto? Cierra este mensaje y elige «Probar solo el final».':'';
- modal('Bit vuelve a casa','Los ecos llegaron juntos en el tiempo '+git.track[0]+'. La puerta de Umbral está abierta.\n\n'+recap+extra,'Jugar de nuevo',reiniciar);
+ const resumen=resumenDeBit(partida.datos);
+ modal('Bit vuelve a casa','¡Los dos ecos sonaron juntos! '+resumen.leccion,'Jugar de nuevo',reiniciar,resumen);
  if(apiPartidas&&location.protocol!=='file:'&&
     (location.origin==='https://gitverse.amplify.app'||apiPartidas==='/v1/partidas'))verificarFinal();
 }

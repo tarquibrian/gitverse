@@ -69,6 +69,10 @@ Los objetivos en pantalla hablan de Bit y su mundo, por ejemplo «Deja un eco en
 3. La versión confirmada de `main` contiene ambas grabaciones y la partitura sincronizada. No quedan ediciones pendientes ni una fusión abierta.
 4. El jugador elige «Cruzar el portal». Bit vuelve a casa y el resumen explica los pasos que condujeron al desenlace.
 
+**Historia al cruzar.** El [resumen interactivo](docs/arte/desenlace.js) reconstruye la partida en el navegador. El gráfico conserva los números originales y los padres de los commits alcanzables desde `main`. El total incluye «Silencio» y, en la práctica, las dos grabaciones iniciales. Cada punto revela la rama de creación y el mensaje de ese momento. Si `main` avanzó hasta un commit ya creado, el gráfico muestra el destino y la explicación distingue el avance de la creación. Las ramas que quedaron fuera de la integración siguen en el mapa general.
+
+El desenlace conserva la misma prioridad que el verificador. Un conflicto resuelto se reconoce incluso si el último paso fue un avance rápido. También distingue la fusión automática, el avance rápido en `main` y la historia lineal. La explicación local sigue disponible mientras se valida la partida. Explorar los puntos no ejecuta comandos ni envía datos.
+
 **El juego evalúa el resultado y permite ensayar.** En una rama de trabajo se puede hacer la prueba completa. El regreso a casa se activa desde `main` porque Umbral usa esa versión para su puerta real. Es una regla narrativa. Los nombres de las ramas de trabajo, el orden de visita y el número exacto de comandos no determinan la victoria.
 
 ## 2. Qué controla el jugador

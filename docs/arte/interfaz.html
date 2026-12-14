@@ -160,8 +160,38 @@
  <button id="continueStory">Saltar pregunta</button>
 </dialog>
 <dialog id="dialog" aria-labelledby="heading">
- <small>GITVERSE &nbsp; / &nbsp; UMBRAL</small>
+ <div id="homecoming" hidden aria-hidden="true">
+  <svg viewBox="0 0 640 128" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges">
+   <defs>
+    <path id="peak" d="M0 128V94h34v-8h25V74h25V62h26V50h20v-8h18v10h14v10h20v8h18v12h22v10h26v10h28v8h44v18z"/>
+    <path id="littleStar" d="M-2 -7h4v5h5v4H2v5h-4V2h-5v-4h5z"/>
+   </defs>
+   <path fill="#ffd181" d="M274 105V61h4V51h6v-8h8v-6h10v-5h36v5h10v6h8v8h6v10h4v44z"/>
+   <path fill="#fff2b0" d="M279 61h82v4h-82zM274 72h92v5h-92zM273 85h94v7h-94z"/>
+   <g fill="#584279"><use href="#peak" x="64" y="10"/><use href="#peak" transform="translate(595 18) scale(-1 1)"/></g>
+   <g fill="#302650"><use href="#peak" x="-25" y="14"/><use href="#peak" transform="translate(664 7) scale(-1 1)"/></g>
+   <path fill="#201936" d="M0 62h30v12h32v9h26v10h42v8h43v8h44v-6h36v-5h134v5h36v6h44v-8h43v-8h42V83h26v-9h32V62h30v66H0z"/>
+   <path fill="#a9849d" d="M253 98h134v4H253zM217 103h36v3h-36zM387 103h36v3h-36z"/>
+   <g fill="#fff5bb"><use href="#littleStar" x="130" y="27"/><use href="#littleStar" x="404" y="39"/><path d="M91 38h4v4h-4zM197 53h5v5h-5zM245 17h4v4h-4zM464 19h5v5h-5zM550 37h4v4h-4z"/></g>
+   <g fill="#92f7ec"><use href="#littleStar" x="231" y="39"/><use href="#littleStar" x="513" y="26"/></g>
+  </svg>
+  <div class="sprite echo-left"></div><div class="sprite echo-right"></div><div class="sprite home-bit"></div>
+ </div>
+ <small id="kicker">GITVERSE &nbsp; / &nbsp; UMBRAL</small>
  <h2 id="heading"></h2><p id="body"></p>
+ <section id="ending" hidden aria-label="Historia de la partida">
+  <div class="row history-title">
+   <strong id="historyCount"></strong>
+   <button id="previousCommit" aria-label="Commit anterior">←</button>
+   <button id="nextCommit" aria-label="Commit siguiente">→</button>
+  </div>
+  <div id="pathScroll"><div id="pathGraph" role="group" aria-label="Elige un commit para ver su historia"></div></div>
+  <div class="commit-story" aria-live="polite" aria-atomic="true">
+   <strong id="commitName"></strong>
+   <p id="commitDetail"></p>
+  </div>
+  <a id="practiceLink" href="interfaz.html">Practicar un conflicto →</a>
+ </section>
  <div id="verification" hidden>
   <span id="result" role="status"></span>
   <button id="retry" hidden>Reintentar validación</button>
@@ -173,6 +203,7 @@
 <script src="verificacion.js"></script>
 <script src="guia.js"></script>
 <script src="tutorial.js"></script>
+<script src="desenlace.js"></script>
 <script src="sonido.js"></script>
 <script src="paseo.js"></script>
 <script src="interfaz.js"></script>

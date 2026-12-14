@@ -237,6 +237,63 @@ dialog p{white-space:pre-line;overflow-wrap:anywhere;margin:10px 0 19px}
  @keyframes marca{to{stroke-dashoffset:-58}}
 }
 #verification{margin-bottom:18px;border-block:1px solid var(--edge);padding:12px 0;color:var(--teal);font-size:14px}
+#dialog.victory{
+ --inset:clamp(14px,4vw,28px);width:min(94%,614px);max-width:none;max-height:95svh;
+ padding:0 var(--inset) 22px;background:#201936
+}
+.victory::backdrop{background:#0b0623d6}
+#homecoming{
+ position:relative;overflow:hidden;margin:3px calc(3px - var(--inset)) 6px;
+ height:clamp(98px,18svh,130px);border-radius:7px 7px 0 0;
+ background:linear-gradient(#2e2562 0%,#9a5695 49%,#ffae72 85%)
+}
+#homecoming svg{position:absolute;inset:0;height:100%;width:100%}
+#homecoming .sprite{height:58%;width:auto;left:50%;bottom:-4%;top:auto;transform:translateX(-50%)}
+#homecoming .echo-left,#homecoming .echo-right{height:43%;bottom:-1%}
+#homecoming .echo-left{left:calc(50% - 70px);background-position-y:50%}
+#homecoming .echo-right{left:calc(50% + 70px);background-position-y:100%;filter:drop-shadow(0 0 10px #58ffef)}
+@media(prefers-reduced-motion:no-preference){
+ #dialog[open] .echo-left{--origin:-32px}
+ #dialog[open] .echo-right{--origin:32px}
+ #dialog[open] #homecoming .sprite{animation:idle 2s steps(16) infinite,regreso .55s ease-out}
+ @keyframes regreso{from{opacity:0;translate:var(--origin,0) 9px}}
+}
+.victory #heading{font-size:clamp(24px,4vw,30px);line-height:1.14;color:#fff6e4;margin:7px 0}
+.victory #body{color:#e4def7;margin:0 0 10px}
+#ending{margin:0 0 14px}
+.history-title{margin-bottom:6px;gap:6px}
+.history-title strong{font-size:14px;color:var(--gold);margin-right:auto}
+.history-title button{font-size:19px;padding:0;width:38px;line-height:1}
+.history-title button:disabled{opacity:.4;cursor:default}
+#pathScroll{
+ max-height:144px;overflow:auto;scrollbar-color:#8873ad #15122d;
+ background:radial-gradient(#382d52 1px,transparent 1px) 0 0/15px 15px,#131029;
+ border:1px solid var(--edge);border-radius:8px
+}
+#pathGraph{position:relative;margin:auto}
+#pathGraph svg{display:block}
+.milestone{
+ position:absolute;transform:translate(-50%,-50%);padding:6px 2px;
+ font-size:13px;line-height:1.25;color:var(--tint);background:#282046;border-color:var(--tint);
+ --tint:var(--lilac)
+}
+.milestone.amber{--tint:var(--gold)}
+.milestone.cyan{--tint:var(--teal)}
+.milestone.duo{--tint:#fff1c9}
+.milestone span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:3px;font:12px monospace}
+.milestone[aria-pressed=true]{background:var(--tint);color:#211833;box-shadow:0 0 14px #ffe7ac44}
+.commit-story{padding:12px 0 0;font-size:14px;color:#e3dff4}
+#commitName{display:block;font:600 14px/1.4 monospace;color:var(--teal);white-space:pre-wrap}
+#commitDetail{margin:4px 0 0;line-height:1.45}
+#practiceLink{display:inline-block;color:var(--gold);margin-top:9px;font-weight:600;font-size:14px}
+.victory>.row{justify-content:space-between}
+@media(max-width:440px){
+ .victory #body,.commit-story,#commitName,.history-title strong{font-size:13px}
+ .milestone{font-size:12px}
+ .victory .row button{font-size:14px}
+ .victory .history-title button{font-size:18px}
+ #kicker{font-size:10px;letter-spacing:1px}
+}
 #verification[data-estado="pendiente"],#verification[data-estado="rechazada"],#verification[data-estado="limite"]{color:var(--gold)}
 #retry{display:block;margin-top:10px}
 .portal{
