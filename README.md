@@ -74,6 +74,8 @@ El primero prueba el movimiento de Bit, la cinta de Rebobina, las dos soluciones
 
 ## Preparar la demo
 
+El [guion de la demo de 4 min 30 s](docs/demo.md) recorre una partida desde Silencio con dos ramas propias, la resolución del conflicto y la verificación en AWS. Incluye las soluciones de los puzles.
+
 Desde la raíz del repositorio, genera el ZIP y comprueba su contenido con Python 3.
 
 ```sh

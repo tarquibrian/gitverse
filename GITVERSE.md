@@ -347,4 +347,4 @@ La [prueba de interfaz](docs/arte/interfaz.html) usa una [simulación en JavaScr
 
 - Verificar que la demo pública permite iniciar, completar, reiniciar y volver a jugar sin credenciales.
 - Publicar el repositorio con README, instrucciones, créditos de recursos, arquitectura y límites de la simulación.
-- Preparar un video de hasta cinco minutos con objetivo educativo, demostración funcional y explicación de AWS. Apuntar a 4 minutos y medio.
+- Grabar un video de hasta cinco minutos con objetivo educativo, demostración funcional y explicación de AWS. El [guion de 4 min 30 s](docs/demo.md) sigue una partida verificada en producción con las ramas `ayer` y `futuro`.
