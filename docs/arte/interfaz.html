@@ -10,7 +10,28 @@
 <section id="room" aria-label="Observatorio Umbral">
  <div id="world">
   <svg viewBox="0 0 1672 941" aria-hidden="true">
+   <defs>
+    <path id="spark" fill="currentColor" stroke="none" d="M-2-10h4v6h2v2h6v4H4v2H2v6h-4V4h-2V2h-6v-4h6v-2h2Z"/>
+    <path id="arch" d="M-88 0v-115a88 88 0 0 1 176 0V0"/>
+   </defs>
    <path id="gateway" d="M750 332V202a86 86 0 0 1 172 0v130Z"/>
+   <g id="arcadeLight" class="arch-light" transform="translate(407 351)">
+    <use href="#arch" class="comet"/>
+    <path class="reflection" d="M-83 0H83l28 37h-222Z"/>
+    <path class="scan" d="M-79 -52H79m-158 9H79"/>
+    <use href="#spark" x="-62" y="-77"/><use href="#spark" x="53" y="-116"/><use href="#spark" x="17" y="-43"/>
+   </g>
+   <g id="cityLight" class="arch-light" transform="translate(1288 350) scale(1.12 1.02)">
+    <use href="#arch" class="comet"/>
+    <path class="reflection" d="M-83 0H83l28 37h-222Z"/>
+    <path class="lift" d="M-53 -79v-22m93 33v-12m-49 56v-32"/>
+    <use href="#spark" x="59" y="-78"/><use href="#spark" x="-48" y="-116"/><use href="#spark" x="-22" y="-39"/>
+   </g>
+   <g id="homeLight" class="arch-light" transform="translate(836 332) scale(.97 1.06)">
+    <use href="#arch" class="comet"/>
+    <path class="reflection" d="M-83 0H83l28 37h-222Z"/>
+    <use href="#spark" x="-44" y="-73"/><use href="#spark" x="54" y="-130"/><use href="#spark" x="15" y="-24"/>
+   </g>
    <path id="amberPlate" class="plate" d="M322 524H476L469 613H306Z"/>
    <path id="cyanPlate" class="plate" d="M1179 560L1272 492L1374 561L1282 632Z"/>
    <g id="amberGlow"><path class="trace" d="M445 578L742 657"/><path d="M792 170L836 212"/></g>
@@ -29,6 +50,7 @@
   <div class="objective"><small>✦ &nbsp;UMBRAL</small><strong id="goal"></strong></div>
   <div class="row">
     <button id="branch" title="Mapa temporal"></button>
+    <button id="sound" aria-label="Sonido" aria-pressed="true"></button>
     <button id="help" aria-label="Cómo jugar" title="Cómo jugar">?</button>
     <button id="reset" aria-label="Reiniciar escena" title="Reiniciar escena">↻</button>
   </div>
@@ -119,6 +141,7 @@
 <script src="partida.js"></script>
 <script src="verificacion.js"></script>
 <script src="guia.js"></script>
+<script src="sonido.js"></script>
 <script src="paseo.js"></script>
 <script src="interfaz.js"></script>
 </html>

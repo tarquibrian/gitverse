@@ -26,6 +26,10 @@ Visitar una época conserva la rama en la que estás. Al cambiar de rama con `gi
 
 Al terminar, **Repetir eco** te muestra el recorrido. Puedes detener la reproducción en cualquier momento. Pulsa **Llevar eco a Umbral** para incorporar la grabación a los cambios de tu rama. Aún falta prepararla y confirmarla con Git.
 
+**Escucha los ecos.** Las placas de Rebobina suenan a recreativa y las losetas de Altacielo, a cristal. Abre **Compás** para escuchar ambas voces al ritmo de las luces. Cuando las notas coinciden, suenan juntas. La puerta central se ilumina y suena un acorde al quedar lista en `main`.
+
+El altavoz o la tecla **V** activan o silencian los efectos en los tres escenarios. El sonido comienza tras interactuar con el juego. El navegador recuerda tu elección si permite almacenamiento local. Puedes completar la aventura guiándote por las pistas visuales. La opción de movimiento reducido del sistema desactiva los barridos y los destellos animados de los arcos.
+
 En el panel inferior, **Pista** abre la explicación de Bit y te permite ir a la acción sugerida. Pulsa el indicador de los ecos ámbar y cian para ver qué hay en tu rama y consultar `git status`.
 
 Cada carta muestra el comando y su efecto. **Ejecutar** lo aplica a la partida. **Llevar a terminal** lo copia para que puedas editarlo antes de enviarlo. Si estás escribiendo un nombre de rama o un mensaje de anclaje, puedes consultar el mapa y volver a la carta sin perder el texto.
@@ -39,8 +43,9 @@ Cada carta muestra el comando y su efecto. **Ejecutar** lo aplica a la partida. 
 | T | Escribir comandos o editar el que enviaste desde una carta |
 | M | Buscar ramas y consultar dónde se separan sus historias |
 | P | Ajustar el compás cuando estén disponibles los dos recorridos |
+| V | Activar o silenciar el sonido, también en los puzles |
 | Enter | Confirmar el nombre de la rama o el mensaje de anclaje, o enviar el comando en la terminal |
-| Esc | Cerrar un diálogo, detener un desplazamiento o regresar a las cartas desde la terminal |
+| Esc | Cerrar un diálogo, salir del puzle sin llevar el eco, detener un desplazamiento o regresar a las cartas desde la terminal |
 
 La puerta se abre cuando las dos grabaciones suenan al mismo tiempo en la versión confirmada de `main` y no quedan cambios pendientes. Una solución sin conflictos también es válida.
 
@@ -65,7 +70,7 @@ node --test tests/*.test.cjs
 python3 -m unittest discover -s tests -v
 ```
 
-El primero prueba el movimiento de Bit, la cinta de Rebobina, las dos soluciones de Altacielo, el simulador, las pistas, la recuperación de partidas, la validación y el código empaquetado de Lambda. El segundo comprueba el empaquetado del panel y de los puzles, y reproduce flujos equivalentes con Git real en repositorios temporales aislados. Para probar las ramas libres en el navegador, sigue el [recorrido manual](GITVERSE.md#6-validación-y-alcance-de-la-hackathon).
+El primero prueba el movimiento de Bit, la cinta de Rebobina, las dos soluciones de Altacielo, el sonido, el simulador, las pistas, la recuperación de partidas, la validación y el código empaquetado de Lambda. El segundo comprueba el empaquetado del panel y de los puzles, y reproduce flujos equivalentes con Git real en repositorios temporales aislados. Para probar las ramas libres en el navegador, sigue el [recorrido manual](GITVERSE.md#6-validación-y-alcance-de-la-hackathon).
 
 ## Preparar la demo
 

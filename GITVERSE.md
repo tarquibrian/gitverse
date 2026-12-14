@@ -18,7 +18,7 @@ Aventura de puzles en pixel art para una persona, en español y en navegador de 
 | Desenlace y aprendizaje | Solo se cruza con ambas rutas sincronizadas y confirmadas en `main`, sin cambios pendientes. El resumen explica el historial real y permite volver a jugar. |
 | Demo en AWS | El enlace abre la misión y, al terminar, se solicita la validación del recorrido. Una interrupción del servicio deja disponible el desenlace local y permite reintentar. |
 
-**Límite para una entrega individual.** Bit camina por Umbral con límites de suelo y zonas de interacción. En Rebobina camina entre placas y en Altacielo salta entre losetas. Un motor de físicas, la migración a Phaser y TypeScript, el sonido, más mundos, cuentas, multijugador, clasificación, tutor de IA y sincronización entre dispositivos quedan fuera de esta entrega. La terminal incluye las operaciones de la tabla de la sección 2. Se posponen `reset`, `restore`, `revert`, `stash`, `rebase`, borrado y renombrado de ramas, remotos y conexión a repositorios reales.
+**Límite para una entrega individual.** Bit camina por Umbral con límites de suelo y zonas de interacción. En Rebobina camina entre placas y en Altacielo salta entre losetas. Un motor de físicas, la migración a Phaser y TypeScript, la música de fondo, más mundos, cuentas, multijugador, clasificación, tutor de IA y sincronización entre dispositivos quedan fuera de esta entrega. La terminal incluye las operaciones de la tabla de la sección 2. Se posponen `reset`, `restore`, `revert`, `stash`, `rebase`, borrado y renombrado de ramas, remotos y conexión a repositorios reales.
 
 **Qué cuenta como aprendizaje.** Acabar la misión y haber resuelto un conflicto son logros distintos. Si el jugador siguió un camino lineal, el cierre puede invitarle a practicar una fusión. Un conflicto artificial enseñaría una regla equivocada.
 
@@ -81,7 +81,7 @@ Los objetivos en pantalla hablan de Bit y su mundo, por ejemplo «Deja un eco en
 | Crear un anclaje | El mapa añade un punto con el mensaje elegido. Solo avanza la rama activa. | `git commit` |
 | Traer cambios de otra historia | La vista previa muestra origen, destino y qué se puede incorporar. | `git merge` |
 
-El arco de una época siempre se ve igual, sea cual sea la rama. Los portales temporales usan etiquetas y un indicador «Estás aquí». Crear dos ramas en el mismo punto deja las dos versiones idénticas. Solo se dibujan historias divergentes cuando los commits las separan.
+Cada época conserva su color y su arquitectura en todas las ramas. Los arcos disponibles para grabar un eco se distinguen por su etiqueta y sus luces. Crear dos ramas en el mismo punto deja las dos versiones idénticas. Solo se dibujan historias divergentes cuando los commits las separan.
 
 ### Libertad para elegir las ramas
 
@@ -111,6 +111,8 @@ El jugador decide qué quiere aislar. Puede abrir una rama por época, una por i
 - **Altacielo · Futuro.** Bit cruza una pasarela sobre las nubes. Tiene que pisar las quince losetas una vez cada una, desde el centro inferior hasta el cristal del centro superior. Puede deshacer pasos. La ciudad marca el tercer tiempo para ensayar la pista cian.
 - **Grabación.** En las dos épocas se empieza con ↑ o W desde el arco o tocando el primer destino. Cada pulsación mueve a Bit un paso. Los aciertos se registran al llegar. En Altacielo, Retroceso o «Deshacer» cancela el salto en curso o retira el último paso. «Repetir eco» reproduce una copia del recorrido completo. «Llevar eco a Umbral» lo incorpora a la rama activa como edición local.
 - **Proyección.** La partitura controla en qué tiempo se ilumina cada eco en su placa. La silueta y la forma de cada placa permiten reconocer ambas voces.
+- **Sonido.** Al ensayar en Compás, cada voz se oye en el mismo tiempo en que se ilumina. La mezcla simultánea comparte el mismo instante del reloj de audio. Las repeticiones conservan las notas a menor volumen. V o el altavoz permiten silenciar todo. La preferencia se guarda aparte de las partidas.
+- **Viajes.** Al entrar en una época y regresar a Umbral, un barrido de luz parte del lado de su arco. Las transiciones respetan la opción de movimiento reducido, conservan el control del personaje y dejan la rama activa intacta.
 - **Entrada.** Clic o selección con Tab y Enter para los controles. M para el mapa, C para las cartas, T para la terminal y P para el compás. Al escribir en un campo de texto las letras solo introducen texto. Escape permite regresar a las cartas desde la terminal.
 - **Legibilidad.** La partitura muestra cuatro casillas, formas y un cursor de reproducción. Todas las pistas necesarias son visuales y textuales.
 
@@ -260,7 +262,7 @@ Tras integrar          main → M      feat/cian → M
 
 ### Modelo mínimo
 
-- **Archivos.** `ambar.ruta` y `cian.ruta` guardan recorridos por la cuadrícula. `pulso.txt` contiene una línea de cuatro tiempos separados por `|`. La base solo tiene la partitura vacía. Se versionan datos reproducibles. La posición del personaje, el audio y las pistas de ayuda pertenecen a la partida.
+- **Archivos.** `ambar.ruta` y `cian.ruta` guardan recorridos por la cuadrícula. `pulso.txt` contiene una línea de cuatro tiempos separados por `|`. La base solo tiene la partitura vacía. Se versionan datos reproducibles. La posición del personaje, el audio y las pistas de ayuda quedan fuera del historial.
 - **Tres estados visibles.** El ensayo usa el contenido local. El panel «Preparado» enseña la copia tomada por `git add`. El historial contiene las versiones confirmadas. Si se edita tras preparar, el panel avisa que hay cambios posteriores. Se puede volver a preparar antes de confirmar.
 - **Historial.** Cada rama referencia un commit. En el mapa, un círculo blanco señala la posición de `HEAD` y la lista destaca la rama activa. Una fusión divergente completada registra los dos padres. Un avance rápido solo mueve la referencia.
 - **Alcance.** Para este prototipo basta comparar la base, la versión activa y la entrante por archivo. Las rutas son independientes y el conflicto previsto afecta a un archivo de una sola línea. Si ambos lados coinciden, conservar el valor común. Si solo cambió uno, aplicar su cambio. Dos cambios incompatibles requieren intervención. Este modelo acotado no implementa el algoritmo general de fusión de texto.

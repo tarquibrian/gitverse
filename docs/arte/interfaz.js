@@ -3,6 +3,7 @@ const $=id=>document.getElementById(id);
 const libre=new URLSearchParams(location.search).has('libre');
 const partida = new Partida(libre);
 const git = partida.git;
+const sonido=controlSonido($('sound'));
 if(libre){
   $('mode').textContent='Probar solo el final →';
   $('mode').href='interfaz.html';
@@ -25,7 +26,7 @@ const cards={
  add:['Preparar','add','#90eecc',5,'Guarda una copia de los cambios elegidos para el próximo anclaje. Si vuelves a editarlos, prepáralos otra vez.'],
  commit:['Anclar','commit','#ffd079',6,'Registra la versión preparada en la línea activa. Si hay una fusión pendiente, la termina.'],
  abort:['Cancelar','merge --abort','#ff9999',7,'Abandona la fusión y descarta la mezcla en curso. Ambas grabaciones originales se conservan.'],
- beat:['Compás','pulso.txt','#ffd290',8,'Escucha las dos voces con los ojos. Haz coincidir los pulsos para que la puerta responda.']
+ beat:['Compás','pulso.txt','#ffd290',8,'Escucha las notas o sigue las luces. Haz coincidir los pulsos para que la puerta responda.']
 };
 function modal(title,body,accept='',fn){
  paseo.parar();
@@ -50,12 +51,38 @@ function reiniciar(){
 $('reset').onclick=reiniciar;
 $('help').onclick=()=>{
  const intro=libre?'Elige tus propias líneas. Abre dos desde Silencio para experimentar con historias paralelas, o graba ambos ecos en una sola. Entra por los arcos y lleva el dueto a main.':'Empiezas en el acto final. El ámbar está en main y el cian en feat/cian. Lleva las dos voces a main.';
- modal('El último compás',intro+'\n\nMuévete con WASD, las flechas o un toque en el suelo. Pulsa E para interactuar cerca de un arco, una placa o el círculo. También puedes tocar un portal para caminar hasta él y entrar.\n\nPista explica el siguiente paso. Pulsa los dos símbolos de los ecos para ver el estado de la rama.\n\nC · Cartas. Elige una y revisa el comando.\nT · Terminal. Escribe o edita un comando.\nM · Mapa de tus líneas.\nP · Compás para sincronizar las voces.\n\nCada modo se guarda en este navegador. Completa el puzle y lleva el eco a Umbral para conservarlo. Los comandos son simulados.');
+ modal('El último compás',intro+'\n\nMuévete con WASD, las flechas o un toque en el suelo. Pulsa E para interactuar cerca de un arco, una placa o el círculo. También puedes tocar un portal para caminar hasta él y entrar.\n\nPista explica el siguiente paso. Pulsa los dos símbolos de los ecos para ver el estado de la rama.\n\nC · Cartas. Elige una y revisa el comando.\nT · Terminal. Escribe o edita un comando.\nM · Mapa de tus líneas.\nP · Compás para sincronizar las voces.\nV · Activa o silencia los efectos de sonido.\n\nCada modo se guarda en este navegador. Completa el puzle y lleva el eco a Umbral para conservarlo. Los comandos son simulados.');
 };
 let epoch;
 const puzzle=$('puzzle'), frame=puzzle.querySelector('iframe');
+// El barrido parte del arco que se ha cruzado. Es una capa decorativa:
+// los controles y la entrega del eco no esperan al final de la animación.
+function transicion(superficie,i,regreso){
+ superficie.querySelector('.curtain')?.remove();
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||!superficie.animate)return;
+ const velo=document.createElement('div');
+ velo.className=regreso?'curtain return':'curtain';
+ velo.setAttribute('aria-hidden','true');
+ const arriba=Boolean(i)!==regreso;
+ velo.style.setProperty('--barrido',arriba?'180deg':'0deg');
+ velo.style.setProperty('--luz',i?'var(--teal)':'var(--gold)');
+ const fin=arriba?'-101%':'101%';
+ const animaciones=[];
+ superficie.append(velo);
+ for(let columna=0;columna<25;columna++){
+   const tira=document.createElement('i');
+   velo.append(tira);
+   const distancia=Math.abs(columna-(i?18:6));
+   const delay=distancia*7+(columna%3)*16;
+   const efecto=tira.animate([{transform:'translateY(0)'},{transform:'translateY('+fin+')'}],
+     {delay,duration:regreso?255:320,easing:'steps(22)',fill:'both'});
+   animaciones.push(efecto.finished);
+ }
+ Promise.allSettled(animaciones).then(()=>velo.remove());
+}
 function take(i,steps){
  partida.ejecutar(['eco',i,steps]);
+ sonido.tocar('pulso',i+1);
  mix=compasActual();
  selected=suggest();
  show('cards');
@@ -69,8 +96,11 @@ function visit(i){
    return;
  }
  epoch=i;
+ sonido.tocar('entrar',epoch);
+ puzzle.dataset.epoca=i?'futuro':'pasado';
  const url=new URL(frame.dataset.src,location.href);
  url.searchParams.set('mision',i+1);
+ puzzle.setAttribute('aria-busy','true');
  frame.src=url.href;
  puzzle.showModal();
  frame.focus();
@@ -98,10 +128,22 @@ function interactuar(lugar){
    'Entra en '+mundo+' y graba un eco para que ocupe mi lugar.';
  modal('Placa '+voz,'Cuando me alejo, mi luz se apaga. Para volver a casa necesito que las dos placas sigan encendidas mientras cruzo la puerta.\n\n'+estado);
 }
-puzzle.onclose=()=>{frame.removeAttribute('src');frame.style.removeProperty('height')};
+puzzle.onclose=()=>{
+ puzzle.querySelector('.curtain')?.remove();
+ frame.removeAttribute('src');
+ frame.style.removeProperty('height');
+ sonido.tocar('regresar');
+ transicion($('room'),epoch,true);
+};
+frame.onload=()=>{
+ if(!puzzle.open||!frame.hasAttribute('src'))return;
+ puzzle.removeAttribute('aria-busy');
+ transicion(puzzle,epoch,false);
+};
 window.addEventListener('message',e=>{
  const sameOrigin=e.origin===location.origin||(location.protocol==='file:'&&e.origin==='null');
  if(!puzzle.open||e.source!==frame.contentWindow||!sameOrigin)return;
+ if(e.data?.event==='gitverse-audio')return sonido.recibir(e.data,e.source);
  if(e.data?.event==='gitverse-alto'&&Number.isFinite(e.data.height)){
    frame.style.height=Math.max(180,Math.min(e.data.height,1200))+'px';
    return;
@@ -309,6 +351,11 @@ function act(cmd) {
  $('shell').append(line,response);
  if(!error&&view==='term')$('line').value='';
  const conflict=!error&&git.busy&&!git.applied&&/^git\s+merge\s+/.test(cmd);
+ if(error)sonido.tocar('error');
+ else if(conflict)sonido.tocar('conflicto');
+ else if(!abierta&&git.ready)sonido.tocar('puerta');
+ else if(git.name!==origen)sonido.tocar('rama');
+ else if(/^git\s+commit\s+/.test(cmd))sonido.tocar('anclaje');
  if(!error&&!esConsulta(cmd)){
    if(conflict||git.clean)mix=partida.ensayo||compasActual();
    selected=suggest();
@@ -407,7 +454,14 @@ function light(){
  $('stem').style.opacity=!blocked&&a&&a===c&&((git.ready&&view!=='beat')||a===tick+1)?1:0;
  if(view==='beat')for(let i=1;i<=4;i++)$('score').children[i].classList.toggle('now',i===tick+1);
 }
-setInterval(()=>{tick=(tick+1)%4;light()},660);
+setInterval(()=>{
+ tick=(tick+1)%4;
+ light();
+ if(view==='beat'&&!puzzle.open&&!$('dialog').open){
+   const voces=(mix[0]===tick+1?1:0)+(mix[1]===tick+1?2:0);
+   if(voces)sonido.tocar('pulso',voces);
+ }
+},660);
 function renderMap(){
  const graph=$('graph'),depth=[],counts=[];
  const slots=git.nodes.map(node=>{
@@ -533,6 +587,7 @@ async function verificarFinal(){
 }
 $('retry').onclick=verificarFinal;
 function cruzar(){
+ sonido.tocar('final');
  const story=git.history().map(n=>git.nodes[n]);
  const resolved=story.some(n=>n.resolved);
  const recap=resolved?'Dos líneas cambiaron el mismo compás de formas incompatibles. Conservaste los recorridos y resolviste el conflicto en pulso.txt.':
@@ -545,7 +600,10 @@ function cruzar(){
 }
 tabs.forEach(b=>b.onclick=()=>show(b.dataset.tab));
 $('branch').onclick=()=>show('map');
-const paseo=iniciarPaseo({accion:nombreAccion,interactuar,pausado:()=>puzzle.open||$('dialog').open});
+const paseo=iniciarPaseo({
+ accion:nombreAccion,interactuar,pausado:()=>puzzle.open||$('dialog').open,
+ alPisar:id=>sonido.tocar('pulso',id==='amber'?1:2)
+});
 document.addEventListener('keydown',e=>{
  if(puzzle.open||$('dialog').open||e.metaKey||e.ctrlKey||e.altKey)return;
  if(e.key==='Enter'&&e.repeat){e.preventDefault();return}

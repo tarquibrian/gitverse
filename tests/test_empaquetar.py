@@ -26,6 +26,9 @@ class Panel(unittest.TestCase):
                 if nombre == "bit-pasos.svg":
                     self.assertIn(f"url({url})", estilos)
                     self.assertIn(f'"{url}"', mundos)
+            elif nombre == "sonido.js":
+                self.assertIn(f'"{url}"', mundos)
+                self.assertIn(f'"{url}"', juego)
             elif nombre in ("escenarios.css", "escenarios.js", "recorrido.js"):
                 self.assertIn(f'"{url}"', mundos)
             else:

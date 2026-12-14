@@ -18,6 +18,7 @@ ASSETS = (
     "cartas.svg",
     "bit-pasos.svg",
     "guia.js",
+    "sonido.js",
     "paseo.js",
     "umbral-git.js",
     "partida.js",

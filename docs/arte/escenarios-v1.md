@@ -4,7 +4,7 @@
 
 **Una puerta que se recuerda por cómo suena.** Bit oye una parte de la melodía en una cinta del pasado. En el futuro, sus pisadas dibujan la otra. Las dos se oyen juntas en Umbral al sincronizar los ecos. Cada sonido tiene una señal visible equivalente.
 
-En el [MVP](../../GITVERSE.md#alcance-de-la-entrega) Bit camina libremente por Umbral. En Rebobina y Altacielo se mueve un paso por pulsación o toque. Al completar cada puzle se puede ver el eco repetir el recorrido. El sonido y la animación del entorno quedan como propuestas para una ampliación.
+En el [MVP](../../GITVERSE.md#alcance-de-la-entrega) Bit camina libremente por Umbral. En Rebobina y Altacielo se mueve un paso por pulsación o toque. Al completar cada puzle se puede ver y oír el eco repetir el recorrido. El [sintetizador](sonido.js) genera los efectos con Web Audio a partir de la primera interacción. Los portales y las transiciones tienen animación propia. Los demás movimientos ambientales de la tabla son propuestas para una ampliación.
 
 ## 1. Umbral · Escuchar
 
@@ -68,7 +68,9 @@ Si hay atasco, la primera pista puede ser «Guarda el centro del puente para cam
 | Silueta clave | Círculo y bifurcación | Cuadrado y dos bobinas | Rombo y torres |
 | Movimiento ambiental | Polvo de estrellas | Bobinas y luces de válvulas | Nubes y dirigible |
 | Señal de interacción | Mitad de la puerta iluminada | Símbolo en pantalla y placa | Rombo iluminado y rastro |
-| Sonido propuesto | Acorde con dos voces | Clic de casete y notas cortas | Cristal y viento tenue |
+| Sonido | Acorde con dos voces | Barrido descendente y notas cortas de recreativa | Barrido ascendente y notas de cristal |
+
+En Umbral una línea de luz recorre el borde de cada arco disponible. La entrada del pasado muestra un barrido horizontal y la del futuro, destellos ascendentes. El arco central responde a la mezcla confirmada en `main`. Con movimiento reducido se conservan los nombres, las placas y la luz de la puerta abierta.
 
 - **Escala.** Cámara fija en tres cuartos. Lienzo de 480 × 270 px. Cuadrícula base de 30 × 16 baldosas de 16 px, con 7 px de margen superior e inferior. El personaje ocupa unos 32 px de alto. Los controles y las colisiones siguen los ejes de pantalla.
 - **Lectura.** Reservar los tonos marfil y bermellón de mayor contraste para Bit. Separar las señales por forma, brillo y sonido. Mantener las decoraciones animadas en la periferia. Reducir su movimiento al iniciar cada puzle.

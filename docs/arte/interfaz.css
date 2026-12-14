@@ -6,6 +6,14 @@ main{width:min(100%,1350px,max(910px,calc((100svh - 350px)*2.16)));margin:auto;c
 #world{width:100%;aspect-ratio:1672 / 941;background:url(umbral-fondo-v1.png) top/100% auto;position:absolute;overflow:hidden;user-select:none}
 #world svg{position:absolute;width:100%;height:100%;fill:none;stroke:currentColor;stroke-linecap:round;stroke-width:9;pointer-events:none}
 #world g,#stem{filter:drop-shadow(0 0 8px currentColor);transition:opacity .12s}
+#arcadeLight{color:#ffb950}
+#cityLight{color:#55fffa}
+#homeLight{color:#fff3b3}
+.arch-light{display:none;stroke-width:5;pointer-events:none}
+.arch-light .reflection{stroke:none;fill:currentColor;opacity:.16}
+.arch-light .comet{stroke-dasharray:36 20 6 444;stroke-linecap:butt}
+.arch-light .scan,.arch-light .lift{stroke-width:3;stroke-linecap:butt}
+#cityLight .comet{animation-direction:reverse}
 .trace{stroke-width:8;stroke-dasharray:1 26}
 #amberGlow{color:var(--gold)}#cyanGlow{color:var(--teal)}#stem{color:#fff8cd}
 .sprite{position:absolute;width:10%;aspect-ratio:48/40;transform:translate(-50%,-87.5%);image-rendering:pixelated;background:url(bit-reposo-v1.png) 0 0/1600% 300%;filter:drop-shadow(0 0 14px #ffbd57aa);transition:opacity .12s}
@@ -43,8 +51,11 @@ input,select{border-color:#9387ac;min-width:0;background:var(--ink)}
 button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:1px}
 .hud button,.objective,.panel,dialog{box-shadow:inset 0 0 0 2px #16112d,inset 0 0 0 3px #605285,0 3px 0 #0e0927,0 6px 16px #06021c52;border:1px solid #8c7ba9;background:#15112df5}
 .hud button,.objective{padding:9px 14px;border-radius:6px}
-#branch{color:var(--teal);max-width:min(31vw,calc(48cqw - 236px));overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 14px monospace}
-#reset,#help{width:42px;height:42px;padding:0;font-size:20px}
+#branch{color:var(--teal);max-width:min(31vw,calc(48cqw - 289px));overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 14px monospace}
+#reset,#help,#sound{width:42px;height:42px;padding:0;font-size:20px}
+#sound{display:grid;place-items:center;color:var(--gold)}
+#sound[aria-pressed=false]{color:var(--soft)}
+#sound[aria-pressed=false] .ondas,#sound[aria-pressed=true] .silencio{display:none}
 .objective{display:grid;gap:2px}
 small,footer{font:600 12px/1.4 monospace;letter-spacing:1.4px;color:var(--gold)}
 
@@ -204,6 +215,14 @@ dialog p{white-space:pre-line;overflow-wrap:anywhere;margin:10px 0 19px}
 #city{left:76%;color:var(--teal)}
 #puzzle{padding:0;width:min(96vw,1100px,max(580px,calc((92svh - 135px)*1.77)));max-width:none;max-height:94svh;background:#100e21}
 #puzzle iframe{border:0;display:block;width:100%;height:min(87svh,calc(55vw + 178px),815px)}
+#puzzle[data-epoca=pasado]{--origen:24%;--luz:var(--gold)}
+#puzzle[data-epoca=futuro]{--origen:76%;--luz:var(--teal)}
+#puzzle[open]{border-color:var(--luz);transform-origin:var(--origen) 30%}
+#puzzle[aria-busy=true] iframe{opacity:0}
+#puzzle[aria-busy=true]::before{content:'✦';position:absolute;inset:0;display:grid;place-items:center;color:var(--luz);font-size:44px;background:radial-gradient(ellipse,#382858,transparent 68%)}
+.curtain{position:absolute;inset:0;display:flex;overflow:hidden;pointer-events:none}
+.curtain i{flex:1;box-shadow:1px 0 #15112d;background:linear-gradient(var(--barrido),#15112d 72%,#302459 92%,var(--luz) 98%,#fff3dc 98%)}
+.curtain.return i{opacity:.5;background:linear-gradient(var(--barrido),transparent 78%,var(--luz) 98%,#fff3dc 98%);box-shadow:none}
 h2{font-size:20px;margin:4px 0}
 [hidden]{display:none!important}
 @media(hover:hover){
@@ -217,6 +236,24 @@ h2{font-size:20px;margin:4px 0}
  #signal:hover,nav button:hover{background-color:#43385e}
 }
 @media(prefers-reduced-motion:no-preference){
+ #world:has(#arcade:not([hidden])) #arcadeLight,
+ #world:has(#city:not([hidden])) #cityLight,
+ .ready #homeLight{display:block}
+ .arch-light .comet{animation:contorno 3.8s linear infinite}
+ .arch-light .reflection{transform-box:fill-box;transform-origin:50% 0;animation:reflejo 2.6s ease-in-out infinite alternate}
+ .arch-light .scan{animation:barrido 3.9s steps(32) infinite}
+ .arch-light .lift{animation:ascenso 2.4s steps(24) infinite}
+ .arch-light use[href="#spark"]{animation:destello 2.7s steps(18) infinite}
+ .arch-light use[href="#spark"]:nth-last-child(2){animation-delay:-1s}
+ .arch-light use[href="#spark"]:last-child{animation-delay:-1.8s}
+ #world:has(#arcade:is(.near,:hover,:focus-visible)) #arcadeLight,
+ #world:has(#city:is(.near,:hover,:focus-visible)) #cityLight,
+ #world:has(#exit:is(.near,:hover,:focus-visible)) #homeLight{filter:drop-shadow(0 0 12px currentColor) brightness(1.35)}
+ @keyframes contorno{to{stroke-dashoffset:506}}
+ @keyframes reflejo{from{opacity:.07;scale:1 .45}to{opacity:.28;scale:1 1.2}}
+ @keyframes barrido{0%,80%,100%{opacity:0;translate:0 -90px}15%,55%{opacity:.48}70%{opacity:0;translate:0 44px}}
+ @keyframes ascenso{0%,100%{opacity:0}30%,60%{opacity:.9}to{translate:0 -73px}}
+ @keyframes destello{0%,85%,100%{opacity:0}35%{opacity:1}to{translate:0 -42px}}
  .sprite{animation:idle 2s steps(16) infinite}
  #bit[data-walk]{animation:none;background-image:url(bit-pasos.svg);background-size:400% 300%;background-position-x:var(--step)}
  #bit[data-walk=north]{background-position-y:50%}
@@ -224,8 +261,10 @@ h2{font-size:20px;margin:4px 0}
  #bit[data-walk=east]{transform:translate(-50%,-87.5%) scaleX(-1)}
  .portal{transition:box-shadow 150ms ease-out}
  .portal:enabled:active{scale:1}
- #puzzle[open]{animation:entrar 210ms ease-out}
- @keyframes entrar{from{opacity:0;translate:0 8px}}
+ #puzzle[open]{animation:entrar 310ms ease-out}
+ #puzzle[open]::backdrop{animation:oscurecer 280ms ease-out}
+ @keyframes entrar{from{opacity:0;scale:.8}to{opacity:1;scale:1}}
+ @keyframes oscurecer{from{background-color:transparent}}
  @keyframes idle{to{background-position-x:106.6666667%}}
  button{transition:scale 150ms ease-out,background-color 120ms}
  button:enabled:active{scale:.96}
@@ -268,8 +307,8 @@ h2{font-size:20px;margin:4px 0}
  .objective,.hud button{padding:5px 8px;box-shadow:none;border:none;background:transparent}
  .objective{font-size:13px;line-height:1.1;gap:2px;padding:0;max-width:50%}
  small{font-size:10px}
- #branch{font-size:12px;padding:0;max-width:26vw}
- #reset,#help{width:30px;font-size:17px}
+ #branch{font-size:12px;padding:0;max-width:min(26vw,calc(50vw - 105px))}
+ #reset,#help,#sound{width:30px;font-size:17px}
  .panel{margin-top:0;--pad:10px}
  #cards,#map,#beat{grid-template-columns:100%}
  .page{gap:14px}

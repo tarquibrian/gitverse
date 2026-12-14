@@ -9,6 +9,9 @@ const nav=[...document.querySelectorAll('nav button')];
 const mission=Number(new URLSearchParams(location.search).get('mision'));
 const embedded=window.parent!==window&&(mission===1||mission===2);
 const origen=location.protocol==='file:'?'*':location.origin;
+const sonido=controlSonido(el('sound'),embedded?(efecto,valor,eco)=>{
+ window.parent.postMessage({event:'gitverse-audio',efecto,valor,eco},origen);
+}:null);
 const reducir=matchMedia('(prefers-reduced-motion: reduce)');
 const walker=el('walker');
 const rutas=[null,new Recorrido(true),new Recorrido(false)];
@@ -57,6 +60,7 @@ function abrir(index){
  scene=index;
  actual=rutas[index];
  const [file,title,accent,alt]=scenes[index];
+ if(!embedded&&index)sonido.tocar('entrar',index-1);
  document.documentElement.style.setProperty('--accent',accent);
  nav.forEach((b,i)=>b.setAttribute('aria-current',String(i===scene)));
  el('art').src=file+'-v1.png';
@@ -86,6 +90,7 @@ function dibujar(aviso=''){
  el('replay').hidden=clean||!fin;
  el('replay').textContent=repeticion?'Detener':'Repetir eco';
  el('back').hidden=clean||fin;
+ el('sound').hidden=clean;
  el('redo').hidden=clean||!scene;
  el('go').hidden=clean;
  el('go').disabled=!!frame&&!repeticion;
@@ -175,6 +180,11 @@ function solicitar(orden){
  cola.push(orden);
  siguiente();
 }
+function pisada(ruta,i,eco){
+ ruta.pisar(i);
+ sonido.tocar(ruta.arcade?'placa':'loseta',i,eco);
+ if(ruta.completo)sonido.tocar('completo',Number(!ruta.arcade),eco);
+}
 function siguiente(){
  if(frame||!cola.length||actual.completo)return;
  const orden=cola.shift();
@@ -182,6 +192,7 @@ function siguiente(){
  const error=actual.error(i);
  const b=el('hotspots').children[i];
  if(error){
+   sonido.tocar('error');
    cola.length=0;
    el('hotspots').querySelector('.miss')?.classList.remove('miss');
    clearTimeout(fallo);
@@ -192,7 +203,7 @@ function siguiente(){
  b.classList.add('destination');
  mover(actual.posicion,actual.destinos[i],()=>{
    b.classList.remove('destination');
-   actual.pisar(i);
+   pisada(actual,i,false);
    dibujar();
    siguiente();
  });
@@ -206,7 +217,7 @@ function reproducir(){
  function proximo(){
    const i=actual.pasos[repeticion.pasos.length];
    mover(repeticion.posicion,repeticion.destinos[i],()=>{
-     repeticion.pisar(i);
+     pisada(repeticion,i,true);
      dibujar();
      const fin=repeticion.completo;
      pausa=setTimeout(fin?()=>{detener();dibujar()}:proximo,fin?550:reducir.matches?380:135);
@@ -222,6 +233,7 @@ function deshacer(){
  if(interrumpido||!actual.pasos.length)return dibujar();
  const desde=actual.posicion;
  actual.pasos.pop();
+ sonido.tocar('atras');
  mover(desde,actual.posicion,()=>{dibujar();siguiente()});
  dibujar();
 }
@@ -258,7 +270,12 @@ el('replay').onclick=()=>{
 document.addEventListener('keydown',e=>{
  if(!scene||clean||e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return;
  const tecla=e.key.toLowerCase();
- if(Object.hasOwn(direcciones,tecla)){
+ if(tecla==='escape'&&embedded){
+   // El diálogo pertenece a Umbral. El navegador puede retener Esc en el iframe.
+   e.preventDefault();
+   detener();
+   window.parent.postMessage({event:'gitverse-eco',steps:null},origen);
+ }else if(Object.hasOwn(direcciones,tecla)){
    e.preventDefault();
    if(!e.repeat)solicitar(direcciones[tecla]);
  }else if(tecla==='backspace'&&!actual.arcade){

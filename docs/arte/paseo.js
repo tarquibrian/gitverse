@@ -40,7 +40,7 @@ function caminar(pos,x,y,paso){
   return avanzar(pos,Math.sign(x)*paso,Math.sign(y)*paso*.72,paso);
 }
 
-function iniciarPaseo({accion,interactuar,pausado}){
+function iniciarPaseo({accion,interactuar,pausado,alPisar}){
   const nodo=id=>document.getElementById(id);
   const mundo=nodo('world'),bit=nodo('bit'),punto=nodo('target');
   const reducir=matchMedia('(prefers-reduced-motion: reduce)');
@@ -73,7 +73,10 @@ function iniciarPaseo({accion,interactuar,pausado}){
     if(!tramo)return;
     pos=siguiente;
     colocar(bit,pos);
-    if(zona(pos)!==cerca)actualizar();
+    if(zona(pos)!==cerca){
+      actualizar();
+      if(cerca==='amber'||cerca==='cyan')alPisar(cerca);
+    }
     if(reducir.matches)return;
     recorrido+=tramo;
     bit.dataset.walk=Math.abs(dx)>Math.abs(dy)?(dx>0?'east':'west'):(dy>0?'south':'north');
