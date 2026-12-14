@@ -34,6 +34,7 @@
    </g>
    <path id="amberPlate" class="plate" d="M322 524H476L469 613H306Z"/>
    <path id="cyanPlate" class="plate" d="M1179 560L1272 492L1374 561L1282 632Z"/>
+   <ellipse id="circleLesson" class="plate" cx="836" cy="674" rx="130" ry="74"/>
    <g id="amberGlow"><path class="trace" d="M445 578L742 657"/><path d="M792 170L836 212"/></g>
    <g id="cyanGlow"><path class="trace" d="M1225 578L922 657"/><path d="M881 170L836 212"/></g>
    <path id="stem" d="M836 212V266"/>
@@ -69,9 +70,11 @@
    <strong id="speaker">Bit</strong>
    <span id="feedback"></span>
   </div>
+  <button id="lessonAction" hidden></button>
   <button id="hint" aria-label="Pista para el siguiente paso">
    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 14v-2a5 5 0 1 1 6 0v2zM8 17h4M1 7h1m16 0h1M3 1l1 1m12 0 1-1"/></svg>Pista
   </button>
+  <button id="stopLesson" aria-label="Salir del tutorial" title="Salir del tutorial" hidden>Salir</button>
  </div>
  <nav aria-label="Controles">
   <button data-tab="cards" aria-keyshortcuts="C" aria-controls="cards"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 14H2V2h10v2M7 6h10v12H7zM12 9v6m-3-3h6"/></svg>Cartas <kbd>C</kbd></button>
@@ -128,6 +131,34 @@
 <footer><span>GITVERSE &nbsp; ✦ &nbsp; EL ÚLTIMO COMPÁS</span><span id="saved" role="status"></span><a href="../../index.html">Volver al inicio</a><a id="mode" href="?libre">Jugar desde Silencio →</a></footer>
 </main>
 <dialog id="puzzle" aria-label="Grabar un eco"><iframe data-src="escenarios.html" title="Puzle de la época"></iframe></dialog>
+<dialog id="story" aria-labelledby="storyTitle" aria-describedby="storyText">
+ <div class="story-scene" aria-hidden="true">
+  <div class="sprite memory amber"></div><div class="sprite memory cyan"></div>
+  <div class="sprite hero"></div>
+ </div>
+ <div class="story-copy">
+  <small>✦ &nbsp; UMBRAL &nbsp; / &nbsp; EL ÚLTIMO COMPÁS</small>
+  <h2 id="storyTitle">¿Me ayudas a volver a casa?</h2>
+  <p id="storyText">Soy Bit. Al cruzar el tiempo, mi luz se partió en dos. Una mitad cayó en el pasado y la otra, en el futuro.</p>
+  <p>Para abrir la puerta tengo que encender <strong>las dos placas</strong> a la vez. Si grabamos un eco en cada época, ¡podrán pisarlas por mí!</p>
+  <div class="story-actions">
+   <button id="learn" class="primary" autofocus>Aprender con Bit <span aria-hidden="true">→</span></button>
+   <button id="skip">Jugar sin guía</button>
+  </div>
+  <div class="story-note" id="storyNote">Aprende Git jugando. Puedes salir del tutorial cuando quieras.</div>
+ </div>
+</dialog>
+<dialog id="prediction" aria-labelledby="question" aria-describedby="situation">
+ <small>BIT &nbsp; / &nbsp; TU PRIMER COMMIT</small>
+ <h2 id="question">¿Dónde quedó mi eco?</h2>
+ <p id="situation"></p>
+ <div class="answers">
+  <button id="both">También lo veré en la rama nueva</button>
+  <button id="only"></button>
+ </div>
+ <p id="answer" role="status" hidden></p>
+ <button id="continueStory">Saltar pregunta</button>
+</dialog>
 <dialog id="dialog" aria-labelledby="heading">
  <small>GITVERSE &nbsp; / &nbsp; UMBRAL</small>
  <h2 id="heading"></h2><p id="body"></p>
@@ -141,6 +172,7 @@
 <script src="partida.js"></script>
 <script src="verificacion.js"></script>
 <script src="guia.js"></script>
+<script src="tutorial.js"></script>
 <script src="sonido.js"></script>
 <script src="paseo.js"></script>
 <script src="interfaz.js"></script>

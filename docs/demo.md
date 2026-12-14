@@ -6,7 +6,7 @@ Abre [GitVerse](https://gitverse.amplify.app/) en una ventana privada para empez
 
 ## 0:00–0:25 · La puerta
 
-**En pantalla** — Elige «Jugar desde Silencio». Toca el centro de la placa cuadrada y vuelve al círculo. Deja que se vea cómo se apaga la luz al salir.
+**En pantalla** — Elige «Jugar desde Silencio». Cuando Bit te pida ayuda, elige «Jugar sin guía» para seguir este guion. Toca el centro de la placa cuadrada y vuelve al círculo. Deja que se vea cómo se apaga la luz al salir.
 
 > ¿Cómo puedo pisar dos placas al mismo tiempo y además cruzar esa puerta? Soy Brian y creé GitVerse para que quienes empiezan con Git puedan ver qué pasa con sus cambios. Este es Bit. Para volver a casa necesita dos versiones de sí mismo.
 

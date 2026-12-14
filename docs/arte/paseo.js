@@ -40,7 +40,7 @@ function caminar(pos,x,y,paso){
   return avanzar(pos,Math.sign(x)*paso,Math.sign(y)*paso*.72,paso);
 }
 
-function iniciarPaseo({accion,interactuar,pausado,alPisar}){
+function iniciarPaseo({accion,interactuar,pausado,alPisar,alCambiarZona}){
   const nodo=id=>document.getElementById(id);
   const mundo=nodo('world'),bit=nodo('bit'),punto=nodo('target');
   const reducir=matchMedia('(prefers-reduced-motion: reduce)');
@@ -76,6 +76,7 @@ function iniciarPaseo({accion,interactuar,pausado,alPisar}){
     if(zona(pos)!==cerca){
       actualizar();
       if(cerca==='amber'||cerca==='cyan')alPisar(cerca);
+      alCambiarZona(cerca);
     }
     if(reducir.matches)return;
     recorrido+=tramo;
@@ -192,7 +193,11 @@ function iniciarPaseo({accion,interactuar,pausado,alPisar}){
   }
   colocar(bit,pos);
   actualizar();
-  return {parar,actualizar,viaje,celebrar};
+  return {
+    parar,actualizar,viaje,celebrar,
+    acercar:nombre=>ir(lugares[nombre]),
+    get sobrePlaca(){return cerca==='amber'||cerca==='cyan'}
+  };
 }
 
 if(typeof module!=='undefined')module.exports={suelo,zona,avanzar,caminar,lugares};

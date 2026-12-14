@@ -54,7 +54,11 @@ Bit es una pequeña estrella con bufanda naranja. En Umbral, un observatorio fue
 
 **Identidad de Bit.** La estrella marfil conserva su bufanda bermellón en todas las líneas temporales. Las dos puntas de la bufanda repiten la bifurcación de la puerta. Los ecos conservan su silueta y toman el color y la figura de su placa. La [guía de personaje](docs/arte/bit-v1.md) incluye la [prueba animada de reposo](docs/arte/bit-reposo-v1.gif) y la especificación de los fotogramas.
 
-**Primero se juega.** En el MVP el encargo inicial explica por qué Bit necesita a los dos ecos. El jugador puede atravesar cualquiera de los arcos o abrir una línea desde «Silencio». Al grabar por primera vez descubre qué placa responde y por qué todavía necesita la otra voz.
+**Primero se juega.** En la introducción, Bit cuenta que su luz se partió entre pasado y futuro. «Aprender con Bit» invita a pisar una placa y volver al círculo. La luz se apaga al alejarse. El jugador descubre por qué hacen falta los dos ecos y puede abrir una línea o atravesar cualquiera de los arcos. «Jugar sin guía» omite el tutorial.
+
+**Acompañamiento opcional.** La [guía interactiva](docs/arte/tutorial.js) lee las ramas, los archivos y el estado de la fusión para sugerir el siguiente paso. «Pista» explica el motivo. El jugador puede abrir la carta sugerida, llevarla a la terminal o tomar otra decisión. La opción «Salir» conserva los avances. Desde «? → Historia y tutorial» se puede retomar la guía en la aventura actual. La práctica de conflicto tiene acceso directo.
+
+El navegador guarda la preferencia del tutorial aparte de las dos partidas. Las respuestas, las pistas y las pisadas quedan fuera del historial que valida el servidor. Reiniciar la aventura vuelve a ofrecer la introducción.
 
 Los objetivos en pantalla hablan de Bit y su mundo, por ejemplo «Deja un eco en la placa ámbar». Los nombres de Git se ven en las cartas y la terminal. Las instrucciones técnicas de este documento sirven para diseñar y comprobar la misión. La partida evita exigir al jugador que reproduzca una lista de comandos.
 
@@ -167,7 +171,9 @@ La advertencia del ejemplo aparece si el estado actual la justifica. Una fusión
 
 **Recorrido sugerido.** Bit descubre dos caminos que nacen del mismo punto. El jugador investiga la carta «Abrir línea». Los nombres y pasos de los tres actos ilustran una de las soluciones posibles.
 
-La primera vez, el mapa guía al jugador para colocar dos accesos en el anclaje «Silencio» antes de comenzar la grabación. Esto permite ensayar ambas voces por separado. Si la segunda rama naciera de la primera ya terminada, heredaría sus cambios y desaparecería el conflicto previsto. El juego nunca inventa una divergencia al fusionar.
+El tutorial propone guardar la primera voz en una rama propia. Si `main` sigue en «Silencio» y falta abrir la segunda línea, Bit pregunta dónde quedará la grabación al crear una rama desde `main`. Se puede responder, cambiar de respuesta u omitir la pregunta. Crear la segunda rama desde la primera ya terminada haría que heredara el eco. El juego nunca inventa una divergencia al fusionar.
+
+Otra opción, la que se muestra a continuación, es abrir las dos ramas desde «Silencio» antes de grabar. Bit reconoce la segunda rama y sugiere viajar a ella cuando haga falta.
 
 ```bash
 git branch feat/ambar

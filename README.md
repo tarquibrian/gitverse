@@ -15,6 +15,10 @@ Abre la demo en un navegador de escritorio. Puedes jugar sin instalar dependenci
 - **Jugar desde Silencio.** Elige los nombres de tus ramas y visita Rebobina y Altacielo en el orden que quieras.
 - **Practicar un conflicto.** Empiezas con dos ramas divergentes. Elige «Reunir ecos» o escribe `git merge main` en la terminal. Ajusta las notas, prepara el resultado y crea un anclaje. Después lleva la mezcla a `main`.
 
+**Aprender con Bit.** Al iniciar una aventura nueva en esta versión, Bit te cuenta cómo se dividió su luz. Elige **Aprender con Bit** para seguir sus indicaciones o **Jugar sin guía** para explorar por tu cuenta. Las aventuras en curso y la práctica se abren directamente. En la aventura, **? → Historia y tutorial** permite volver a leer la historia y activar la guía sin reiniciar. **Salir** oculta la guía y conserva la partida.
+
+Empieza por pisar una placa y volver al círculo. Después, Bit señala dónde crear una rama, cómo consultar tus cambios con `git status` y qué diferencia hay entre preparar y confirmar. Tras guardar el primer eco en una rama propia, prueba a predecir qué pasará si abres otra desde `main`. Puedes cambiar de plan, omitir la pregunta y alternar entre cartas y terminal. Tú eliges qué comandos ejecutar.
+
 **Recorre Umbral.** Mueve a Bit con las flechas o WASD. También puedes tocar el suelo o elegir un arco para que camine hasta él y entre. Prueba a pisar una placa y alejarte. Tu luz se apaga al salir y necesitas un eco que la mantenga encendida. Pulsa **E** cerca de un objeto para interactuar.
 
 Visitar una época conserva la rama en la que estás. Al cambiar de rama con `git switch`, Bit se queda en su sitio y ves qué ecos hay en la nueva línea.
@@ -70,7 +74,7 @@ node --test tests/*.test.cjs
 python3 -m unittest discover -s tests -v
 ```
 
-El primero prueba el movimiento de Bit, la cinta de Rebobina, las dos soluciones de Altacielo, el sonido, el simulador, las pistas, la recuperación de partidas, la validación y el código empaquetado de Lambda. El segundo comprueba el empaquetado del panel y de los puzles, y reproduce flujos equivalentes con Git real en repositorios temporales aislados. Para probar las ramas libres en el navegador, sigue el [recorrido manual](GITVERSE.md#6-validación-y-alcance-de-la-hackathon).
+El primero prueba el movimiento de Bit, la cinta de Rebobina, las dos soluciones de Altacielo, el sonido, el simulador, las pistas, el tutorial, la recuperación de partidas, la validación y el código empaquetado de Lambda. El segundo comprueba el empaquetado del panel y de los puzles, y reproduce flujos equivalentes con Git real en repositorios temporales aislados. Para probar las ramas libres en el navegador, sigue el [recorrido manual](GITVERSE.md#6-validación-y-alcance-de-la-hackathon).
 
 ## Preparar la demo
 
