@@ -140,8 +140,11 @@ function dibujar(aviso=''){
      ruta.bloqueado?'El camino se cerró. Usa Deshacer para probar otra ruta.':
      'Usa las flechas, WASD o toca una loseta vecina. Sin diagonales ni repeticiones. Reserva el cristal para el final.';
  }
- if(fin)mensaje=ruta.arcade?'Cinta completa. El eco ámbar llega en el primer tiempo.':
-   'Puente completo. El eco cian llega en el tercer tiempo.';
+ if(fin){
+   mensaje=ruta.arcade?'Cinta completa. El eco ámbar llega en el primer tiempo.':
+     'Puente completo. El eco cian llega en el tercer tiempo.';
+   if(embedded)mensaje+=' Pulsa «Llevar eco a Umbral» para volver con tu grabación.';
+ }
  if(repeticion)mensaje='Estás viendo tu grabación. Puedes detenerla o llevar el eco a Umbral.';
  el('message').textContent=aviso||mensaje;
 }

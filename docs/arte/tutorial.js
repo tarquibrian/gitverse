@@ -23,31 +23,31 @@ function leccionDeBit(git, rutas, opciones, fase, pista) {
   if (git.ready) return paso('La puerta de casa',
     '¡Las dos luces siguen encendidas en main! Cruza la puerta del centro conmigo.', 'Cruzar', {lugar:'exit'});
   if (git.unresolved && !git.applied && git.canMix) return paso('Conflicto · pulso.txt',
-    'Ambas ramas cambiaron la misma línea. Compara las versiones y coloca mis dos notas en una columna. Después aplica la mezcla.',
+    'Las dos ramas cambiaron el ritmo. Toca una casilla para alinear Ámbar y Cian en la misma columna y pulsa «Aplicar mezcla».',
     'Ver versiones', {panel:'beat'});
   if (git.busy && !git.canMix) return paso('Fusión en pausa', pista.mensaje, 'Ver carta');
   if (git.unresolved) return paso('Resolver · git add',
-    'Ya elegiste el ritmo. Prepara pulso.txt para marcar el conflicto como resuelto. Luego confirmaremos la fusión.', 'Ver carta');
+    'Ya editaste el ritmo. Ejecuta «Preparar» para indicar a Git que elegiste una versión de pulso.txt.', 'Ver carta');
   if (git.pending.length) return paso('Preparar · git add',
     git.staged.length ? 'Aún quedan cambios por preparar. Puedes añadirlos o confirmar solo lo que elegiste.' :
-      'Tus cambios están en la zona de trabajo. Revisa los archivos y ejecuta «Preparar» para elegir qué guardar en el próximo commit.',
+      'Ejecuta «Preparar» para elegir qué guardar. Luego usarás «Anclar» para dejarlo en la historia de esta rama.',
     'Ver cambios', {estado:true, detalle:'git status muestra qué cambió. «Preparar» copia los archivos elegidos al índice, la selección para el próximo commit. Si los editas otra vez, vuelve a prepararlos.'});
   if (git.staged.length || git.busy) return paso('Anclar · git commit',
     git.busy ? 'Ejecuta «Anclar» para registrar la solución y unir las dos historias en esta rama.' :
-      'Lo preparado ya está en el índice. Escribe un mensaje en «Anclar» y ejecuta la carta. El commit quedará en ' + git.name + '.',
+      'Ejecuta «Anclar» para guardar lo que preparaste en ' + git.name + '. Ese punto de la historia se llama commit.',
     'Ver carta');
   if (git.canMix && !git.together) return paso('Compás',
     'Mis voces llegan por separado. Coloca las dos notas en la misma columna y pulsa «Aplicar mezcla».', 'Abrir compás', {panel:'beat'});
   if (git.together) return paso('Volver · git switch',
-    'La mezcla quedó en ' + git.name + '. Usa «Viajar» para volver a main. Allí podremos traerla sin perderla.', 'Ver carta', {rama:'main'});
+    'La puerta solo se abre en main. Usa «Viajar» para volver allí. La mezcla te espera en ' + git.name + '.', 'Ver carta', {rama:'main'});
 
   if (git.nodes.length === 1 && git.refs.size === 1 && !git.takes.some(Boolean)) {
-    if (fase === 'placa') return paso('Una luz fugaz',
-      '¿Ves el cuadrado ámbar a la izquierda? Tócalo o camina hasta él con las flechas para encenderlo.', 'Ir a la placa',
-      {lugar:'amber', meta:'Pisa una placa', detalle:'Las placas responden a mis pasos. También puedes moverte con WASD o tocar el suelo.'});
-    if (fase === 'volver') return paso('Una luz fugaz',
-      '¡Se encendió! Vuelve al círculo del centro y mira qué pasa con la luz.', 'Ir al círculo',
-      {lugar:'center', meta:'Vuelve al círculo', detalle:'La placa se apaga al salir. Para mantener las dos encendidas mientras cruzo, necesito dos ecos.'});
+    if (fase === 'placa') return paso('Tu primer paso',
+      'Toca el cuadrado ámbar de la izquierda o camina hasta él con las flechas. ¡Vamos a encenderlo!', 'Ir a la placa',
+      {lugar:'amber', origen:'main', meta:'Pisa una placa', detalle:'Tú mueves a la estrella con bufanda. También puedes usar WASD o pulsar «Ir a la placa» para que camine hasta allí.'});
+    if (fase === 'volver') return paso('Prueba la luz',
+      'Ahora vuelve al círculo del centro. Mira qué pasa con la placa cuando te alejas.', 'Ir al círculo',
+      {lugar:'center', origen:'main', meta:'Vuelve al círculo', detalle:'Al salir, la luz se apaga. Necesitamos dos ecos que se queden en las placas mientras cruzamos.'});
   }
 
   // Al partir desde Silencio por segunda vez conviene construir el otro eco
@@ -55,7 +55,7 @@ function leccionDeBit(git, rutas, opciones, fase, pista) {
   const ambasGrabadas = rutas.every((_,i) => git.takes[i]);
   if (otra && (primera !== -1 || ambasGrabadas)) {
     return paso('Reunir · git merge',
-      'Estás en ' + git.name + '. Ejecuta «Reunir ecos» para traer aquí lo que guardaste en ' + otra + '. Esa rama se conserva.',
+      'Ejecuta «Reunir ecos» para traer los cambios de ' + otra + ' a ' + git.name + '. Git intentará combinar las dos historias.',
       'Ver carta', {meta:'Reúne los ecos', carta:'merge', rama:otra, detalle:'git merge ' + otra + ' incorpora la historia de ' + otra + ' en la rama actual, ' + git.name + '. Puedes pulsar «Llevar a terminal» para probar el comando y enviarlo con Enter.'});
   }
   if (primera === -1 && git.name === 'main') {
@@ -66,8 +66,8 @@ function leccionDeBit(git, rutas, opciones, fase, pista) {
       'El primer eco sigue a salvo en ' + otra + '. Abre otra línea desde main, marca «Viajar al crear» y graba la voz que falta.',
       'Ver carta', {meta:'Abre otra línea', carta:'branch', origen:'main', detalle:'main sigue en Silencio. Una rama creada aquí puede tener su propia historia antes de reunir las dos voces.'});
     return paso('Tu primera rama',
-      'Una rama es otra línea de tiempo. Dale un nombre en «Abrir línea», marca «Viajar al crear» y pulsa «Ejecutar».',
-      'Ver carta', {meta:'Abre una línea', carta:'branch', origen:'main', detalle:'main es la línea donde se abre la puerta. Una rama nueva empieza en el mismo commit que su origen. Con «Viajar al crear», git switch -c crea la rama y entra en ella.'});
+      'Vamos a guardar un eco en otra línea de tiempo, una rama. Usa «Abrir línea» con «Viajar al crear» y pulsa «Ejecutar».',
+      'Ver carta', {meta:'Crea una rama', carta:'branch', origen:'main', detalle:'main es la historia principal. Puedes dejar el nombre sugerido o escribir otro. Con «Viajar al crear» entras en la nueva rama. Lo que guardes allí dejará main intacta hasta que unas las historias.'});
   }
   const mismoInicio = opciones.some(n => git.refs.get(n) === git.head);
   if (primera !== -1 && git.name !== 'main' && vacia('main') && !git.takes[falta] && !mismoInicio) {
@@ -75,18 +75,36 @@ function leccionDeBit(git, rutas, opciones, fase, pista) {
       'Tu eco quedó en ' + git.name + '. Usa «Viajar» para entrar en ' + libre + ' y graba allí la otra voz.', 'Ver carta',
       {meta:'Cambia de línea', carta:'switch', rama:libre, detalle:'La rama ' + libre + ' aún no contiene tu primer eco. Puedes trabajar allí sin cambiar la historia de ' + git.name + '.'});
     return paso('Otra rama desde main',
-      'Tu eco quedó en ' + git.name + '. Abre otra línea desde main con «Viajar al crear». Así grabaremos la otra voz por separado.',
+      'Tu eco quedó en ' + git.name + '. Ejecuta «Abrir línea» desde main con «Viajar al crear» para grabar el otro por separado.',
       'Ver carta', {meta:'Abre otra línea', carta:'branch', origen:'main', predecir:true, detalle:'El campo «Desde» elige lo que heredas. Si eliges main, empiezas sin ecos. Si eliges ' + git.name + ', heredas el eco ' + colores[primera] + '. Ambas rutas son válidas.'});
   }
   const mundo = primera !== -1 ? falta : git.takes[0] && !git.takes[1] ? 1 : 0;
   const elegir = primera === -1 && !git.takes.some(Boolean);
-  const mensaje = elegir ? 'Estás en ' + git.name + '. Entra en el arco de Rebobina o Altacielo y lleva el eco a Umbral. El arco conserva tu rama.' :
+  const mensaje = elegir ? 'Ya estás en ' + git.name + '. Toca Rebobina, el arco izquierdo. Repite los cinco símbolos y pulsa «Llevar eco a Umbral».' :
     (mismoInicio && primera !== -1 ? 'Estas dos ramas comparten el primer eco. ' : '') +
-    'Entra en ' + casas[mundo] + ' y lleva el eco ' + colores[mundo] + ' a Umbral. Tu rama seguirá siendo ' + git.name + '.';
+    'Toca ' + casas[mundo] + (mundo?' a la derecha.':' a la izquierda.') + ' Graba el eco ' + colores[mundo] + ' y pulsa «Llevar eco a Umbral».';
   return paso(elegir?'Graba un eco':'La otra voz', mensaje, casas[mundo], {
     meta:elegir?'Graba un eco':'Busca la otra voz', lugar:mundo?'city':'arcade', carta:'map',
     detalle:'Cada época permite crear una grabación. Al traerla a Umbral modificas la ruta y pulso.txt en tu zona de trabajo. Los commits de las demás ramas se conservan.'
   });
 }
 
-if (typeof module !== 'undefined') module.exports = leccionDeBit;
+// El mapa de la misión distingue una grabación local de un eco ya confirmado.
+function estadoMision(git, rutas) {
+  const ecos = rutas.map((ruta,i) => {
+    if (git.nodes[git.head].files[ruta]) return '✓ Guardado aquí';
+    if (git.work[ruta]) return 'Por confirmar aquí';
+    if (!git.takes[i]) return 'Por grabar';
+    for (const [nombre, id] of git.refs) {
+      if (git.nodes[id].files[ruta]) return 'Guardado en ' + nombre;
+    }
+    return 'Toma disponible';
+  });
+  const puerta = git.ready ? '✓ Lista para cruzar' :
+    git.together ? (git.clean ? 'Lleva la mezcla a main' : 'Confirma la mezcla') :
+    git.canMix ? 'Sincroniza las voces' :
+    git.takes[0] && git.takes[1] ? 'Reúne los ecos' : 'Necesitas los dos ecos';
+  return {ecos, puerta};
+}
+
+if (typeof module !== 'undefined') module.exports = {leccionDeBit, estadoMision};

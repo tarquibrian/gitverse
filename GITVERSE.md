@@ -26,7 +26,7 @@ Aventura de puzles en pixel art para una persona, en español y en navegador de 
 
 La [demo pública en AWS Amplify](https://gitverse.amplify.app/) permite completar la misión y practicar el conflicto sin iniciar sesión. Ambos modos guardan su progreso por separado y verifican la solución en AWS al cruzar el portal. Quedan pendientes las pruebas con jugadores y el video de entrega.
 
-**Prueba local.** Abre la [pantalla de inicio](index.html) en el navegador. «Jugar desde Silencio» inicia una [partida libre](docs/arte/interfaz.html?libre) en `main` con los dos arcos disponibles. «Practicar un conflicto» abre el [último compás](docs/arte/interfaz.html) con las grabaciones en ramas divergentes. El inicio ofrece continuar cada modo por separado. La [galería de escenarios](docs/arte/escenarios.html) sigue disponible por separado.
+**Prueba local.** Abre la [pantalla de inicio](index.html) en el navegador. «Empezar aventura» inicia una [partida libre](docs/arte/interfaz.html?libre) en `main` con los dos arcos disponibles. «Practicar un conflicto» abre el [último compás](docs/arte/interfaz.html) con las grabaciones en ramas divergentes. El inicio ofrece continuar cada modo por separado. La [galería de escenarios](docs/arte/escenarios.html) sigue disponible por separado.
 
 El panel de Umbral evolucionó desde el [primer diseño](docs/arte/interfaz-v1.png) hasta las [cartas ilustradas](docs/arte/cartas.svg) y las pistas de Bit.
 
@@ -54,9 +54,9 @@ Bit es una pequeña estrella con bufanda naranja. En Umbral, un observatorio fue
 
 **Identidad de Bit.** La estrella marfil conserva su bufanda bermellón en todas las líneas temporales. Las dos puntas de la bufanda repiten la bifurcación de la puerta. Los ecos conservan su silueta y toman el color y la figura de su placa. La [guía de personaje](docs/arte/bit-v1.md) incluye la [prueba animada de reposo](docs/arte/bit-reposo-v1.gif) y la especificación de los fotogramas.
 
-**Primero se juega.** En la introducción, Bit cuenta que su luz se partió entre pasado y futuro. «Aprender con Bit» invita a pisar una placa y volver al círculo. La luz se apaga al alejarse. El jugador descubre por qué hacen falta los dos ecos y puede abrir una línea o atravesar cualquiera de los arcos. «Jugar sin guía» omite el tutorial.
+**Primero se juega.** En la introducción, Bit cuenta que su luz se partió entre pasado y futuro. «Aprender con Bit» invita a pisar una placa y volver al círculo. «Pisa aquí» y «Vuelve aquí» señalan el suelo. Al alejarse se apaga la luz y aparece la primera carta. «Viajar al crear» viene marcado en las nuevas ramas sugeridas por la guía. El jugador puede cambiar esa elección y empezar por cualquiera de los dos arcos. «Jugar sin guía» omite el tutorial.
 
-**Acompañamiento opcional.** La [guía interactiva](docs/arte/tutorial.js) lee las ramas, los archivos y el estado de la fusión para sugerir el siguiente paso. «Pista» explica el motivo. El jugador puede abrir la carta sugerida, llevarla a la terminal o tomar otra decisión. La opción «Salir» conserva los avances. Desde «? → Historia y tutorial» se puede retomar la guía en la aventura actual. La práctica de conflicto tiene acceso directo.
+**Acompañamiento opcional.** La [guía interactiva](docs/arte/tutorial.js) lee las ramas, los archivos y el estado de la fusión para sugerir el siguiente paso. «Pista» explica el motivo. El jugador puede abrir la carta sugerida, llevarla a la terminal o tomar otra decisión. «Ver misión» resume los dos puzles y el estado de la puerta. Al empezar y cuando toca cruzar un portal, el resumen ocupa el lugar de las cartas en el recorrido guiado. «Ver cartas y terminal» o los atajos permiten abrir los controles en cualquier momento. «Ocultar guía» conserva los avances. «Ver guía» o «? → Historia y tutorial» permiten retomar la guía. La práctica de conflicto tiene acceso directo.
 
 El navegador guarda la preferencia del tutorial aparte de las dos partidas. Las respuestas, las pistas y las pisadas quedan fuera del historial que valida el servidor. Reiniciar la aventura vuelve a ofrecer la introducción.
 

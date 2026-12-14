@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { Partida, reproducir } = require('../docs/arte/partida.js');
 const guiaDeBit = require('../docs/arte/guia.js');
-const leccionDeBit = require('../docs/arte/tutorial.js');
+const {leccionDeBit, estadoMision} = require('../docs/arte/tutorial.js');
 const rutas = ['ambar.ruta','cian.ruta'];
 const ecos = [[0,2,3,1,0],[12,11,10,5,0,1,6,7,8,13,14,9,4,3,2]];
 
@@ -33,9 +33,40 @@ test('Las dos primeras indicaciones enseñan a moverse sin tocar el repositorio'
   const {paso,actual} = partida();
   assert.equal(paso('placa').lugar,'amber');
   assert.equal(paso('volver').lugar,'center');
+  assert.equal(paso('volver').origen,'main');
+  assert.equal(paso().carta,'branch');
   assert.equal(paso().origen,'main');
   assert.deepEqual(actual().datos.acciones,[]);
   assert.equal(actual().git.refs.size,1);
+});
+
+test('La misión ubica las grabaciones al cambiar de rama y distingue una mezcla de una victoria',()=>{
+  const {actual,cmd,grabar,anclar,recargar}=partida();
+  const resumen=()=>estadoMision(actual().git,rutas);
+  assert.deepEqual(resumen().ecos,['Por grabar','Por grabar']);
+  cmd('git switch -c ayer');
+  grabar(0);
+  assert.equal(resumen().ecos[0],'Por confirmar aquí');
+  anclar();
+  assert.equal(resumen().ecos[0],'✓ Guardado aquí');
+  cmd('git switch -c futuro main');
+  recargar();
+  assert.equal(resumen().ecos[0],'Guardado en ayer');
+  grabar(1);
+  anclar();
+  assert.equal(resumen().puerta,'Reúne los ecos');
+  cmd('git merge ayer');
+  assert.equal(resumen().puerta,'Sincroniza las voces');
+  actual().ejecutar(['compas',[3,3]]);
+  assert.equal(resumen().puerta,'Confirma la mezcla');
+  anclar();
+  assert.equal(resumen().puerta,'Lleva la mezcla a main');
+  cmd('git switch main');
+  assert.equal(resumen().puerta,'Reúne los ecos');
+  cmd('git merge futuro');
+  const antes=structuredClone(actual().datos);
+  assert.equal(resumen().puerta,'✓ Lista para cruzar');
+  assert.deepEqual(actual().datos,antes);
 });
 
 for (const i of [0,1]) test('Dos ramas propias, recuperación y conflicto al empezar por '+['Rebobina','Altacielo'][i],()=>{

@@ -53,15 +53,21 @@ La validación demuestra que la secuencia funciona. Para evaluar si alguien pued
 
 Elige un modo en la [pantalla de inicio](https://gitverse.amplify.app/).
 
-- **Jugar desde Silencio.** Elige los nombres de tus ramas y visita Rebobina y Altacielo en el orden que quieras.
+- **Empezar aventura.** Empieza en «Silencio», con las dos placas vacías. Si es tu primera partida, elige **Aprender con Bit**.
 - **Practicar un conflicto.** Empiezas con dos ramas divergentes. Elige «Reunir ecos» o escribe `git merge main` en la terminal. Ajusta las notas, prepara el resultado y crea un anclaje. Después lleva la mezcla a `main`.
 
-**Aprender con Bit.** Al iniciar una aventura nueva, Bit te cuenta cómo se dividió su luz. Elige **Aprender con Bit** para seguir sus indicaciones o **Jugar sin guía** para explorar por tu cuenta. Las aventuras en curso y la práctica se abren directamente. En la aventura, **? → Historia y tutorial** permite volver a leer la historia y activar la guía sin reiniciar. **Salir** oculta la guía y conserva la partida.
+### Tu primera partida
+
+1. **Pisa el cuadrado ámbar y vuelve al círculo.** Toca las marcas del suelo o usa las flechas. La luz se apaga al alejarte. Necesitas dos ecos, copias de Bit que pisen las placas mientras tú cruzas.
+2. **Guarda el primer eco.** Una rama es una línea de tiempo. En «Abrir línea» puedes dejar el nombre sugerido y «Viajar al crear» activado. Pulsa «Ejecutar». Entra en Rebobina, repite la secuencia y pulsa «Llevar eco a Umbral». Ejecuta «Preparar» y «Anclar» para guardar tu grabación.
+3. **Crea la segunda rama desde `main`.** El primer eco queda en la rama anterior. En Altacielo, visita las 15 losetas y termina bajo el cristal. Lleva el eco a Umbral, prepáralo y ánclalo.
+4. **Reúne las dos historias.** En la segunda rama, trae la primera con «Reunir ecos». Si hay conflicto, pon las dos notas en la misma columna, aplica la mezcla, prepara y ancla.
+5. **Vuelve a casa.** Usa «Viajar» para volver a `main`, la línea principal. Desde allí, usa «Reunir ecos» para traer la rama con la mezcla y cruza la puerta central.
+
+**Ver misión** muestra qué ecos tienes en la rama actual y qué falta para cruzar. **Pista** explica la sugerencia. Puedes usar **Ocultar guía** y **Ver guía** sin perder la partida. Si prefieres explorar, elige **Jugar sin guía**. Puedes empezar por cualquiera de los dos arcos.
 
 <details>
-<summary>Ver el recorrido, los controles y cómo retomar la partida</summary>
-
-Empieza por pisar una placa y volver al círculo. Después, Bit señala dónde crear una rama, cómo consultar tus cambios con `git status` y qué diferencia hay entre preparar y confirmar. Puedes cambiar de plan, omitir la pregunta y alternar entre cartas y terminal.
+<summary>Ver los controles y cómo retomar la partida</summary>
 
 **Recorre Umbral.** Mueve a Bit con las flechas o WASD. También puedes tocar el suelo o elegir un arco para que camine hasta él y entre. Prueba a pisar una placa y alejarte. Tu luz se apaga al salir y necesitas un eco que la mantenga encendida. Pulsa **E** cerca de un objeto para interactuar.
 

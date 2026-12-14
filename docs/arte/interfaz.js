@@ -74,8 +74,18 @@ function reiniciar(){
 }
 $('reset').onclick=reiniciar;
 $('help').onclick=()=>{
- const intro=libre?'Elige tus propias líneas. Abre dos desde Silencio para experimentar con historias paralelas, o graba ambos ecos en una sola. Entra por los arcos y lleva el dueto a main.':'Empiezas en el acto final. El ámbar está en main y el cian en feat/cian. Lleva las dos voces a main.';
- modal('El último compás',intro+'\n\nMuévete con WASD, las flechas o un toque en el suelo. Pulsa E para interactuar cerca de un arco, una placa o el círculo. También puedes tocar un portal para caminar hasta él y entrar.\n\nPista explica el siguiente paso. Pulsa los dos símbolos de los ecos para ver el estado de la rama.\n\nC · Cartas. Elige una y revisa el comando.\nT · Terminal. Escribe o edita un comando.\nM · Mapa de tus líneas.\nP · Compás para sincronizar las voces.\nV · Activa o silencia los efectos de sonido.\n\nCada modo se guarda en este navegador. Completa el puzle y lleva el eco a Umbral para conservarlo. Los comandos son simulados.');
+ const recorrido=libre?
+   '1. Resuelve el puzle de cada portal lateral y pulsa «Llevar eco a Umbral».\n2. Guarda cada eco con «Preparar» y «Anclar».\n3. Reúne los dos ecos al mismo ritmo en main, la línea principal. Cruza la puerta del centro.':
+   'En esta práctica ya tienes dos ecos en ramas distintas. Usa «Reunir ecos», iguala sus tiempos en «Compás» y aplica la mezcla. Pulsa «Preparar» y «Anclar» para guardar la solución en main.';
+ modal('Cómo jugar',[
+   'Ayuda a Bit a volver a casa. Sus dos ecos tienen que pisar las placas al mismo tiempo para abrir la puerta.',
+   'Ahora · '+guia().mensaje,
+   recorrido,
+   'Toca el suelo o usa las flechas o WASD para caminar. Toca un portal para entrar o pulsa E cuando estés cerca.',
+   '«Ver misión» muestra dónde está cada eco. «Pista» explica el siguiente paso.',
+   'C · Cartas     T · Terminal     M · Mapa\nP · Compás     V · Sonido',
+   'El juego se guarda en este navegador. Los comandos solo afectan a tu partida.'
+ ].join('\n\n'));
  if(libre){
    $('accept').hidden=false;
    $('accept').textContent='Historia y tutorial';
@@ -86,7 +96,7 @@ function presentacion(){
  paseo.parar();
  $('storyNote').textContent=partida.datos.acciones.length?
    'La guía se adapta a tu partida. Conservarás tus avances.':
-   'Aprende Git jugando. Puedes salir del tutorial cuando quieras.';
+   'Muévete con las flechas, WASD o tocando el suelo. Puedes jugar solo con las cartas, sin escribir comandos.';
  $('story').showModal();
 }
 function elegirGuia(activar){
@@ -95,9 +105,12 @@ function elegirGuia(activar){
    const inicio=paseo.sobrePlaca?'volver':'placa';
    guardarFase(partida.datos.acciones.length?'git':inicio);
    selected=suggest();
+   deckRevision=-1;
    show(git.unresolved&&!git.applied&&git.canMix?'beat':'cards');
+   if(guia().lugar)mostrarPlan(true);
  }else{
    guardarFase('libre');
+   mostrarPlan(false);
    message(guia().mensaje);
    actualizarLeccion();
  }
@@ -105,7 +118,7 @@ function elegirGuia(activar){
 $('learn').onclick=()=>elegirGuia(true);
 $('skip').onclick=()=>elegirGuia(false);
 $('story').oncancel=()=>{if(fase==='inicio')guardarFase('libre')};
-$('stopLesson').onclick=()=>elegirGuia(false);
+$('stopLesson').onclick=()=>aprendiendo()?elegirGuia(false):presentacion();
 
 function preguntarPorEco(){
  const nombre=git.name;
@@ -250,21 +263,47 @@ function guia(){
  const opciones=choices(),pista=guiaDeBit(git,RUTAS,opciones);
  return aprendiendo()?leccionDeBit(git,RUTAS,opciones,fase,pista):pista;
 }
+function mostrarPlan(visible){
+ $('plan').hidden=!visible;
+ $('controls').hidden=visible;
+ $('mission').setAttribute('aria-expanded',String(visible));
+ $('missionLabel').textContent=visible?'Misión ▴':'Ver misión ▾';
+ if(!visible)return;
+ const {ecos,puerta}=estadoMision(git,RUTAS);
+ $('amberStatus').textContent=ecos[0];
+ $('cyanStatus').textContent=ecos[1];
+ $('doorStatus').textContent=puerta;
+ $('controlsButton').textContent=view==='cards'?'Ver cartas y terminal':'Volver a los controles';
+}
+$('mission').onclick=()=>{mostrarPlan($('plan').hidden);actualizarLeccion()};
+$('controlsButton').onclick=()=>{mostrarPlan(false);actualizarLeccion();tabs.find(b=>b.dataset.tab===view).focus()};
+$('marker').onclick=seguirLeccion;
 function actualizarLeccion(){
  document.querySelectorAll('.teaching').forEach(n=>n.classList.remove('teaching'));
- const {meta,accion,lugar,panel,carta}=guia();
+ const {meta,accion,lugar,panel,carta,estado}=guia();
  $('goal').textContent=meta;
  const activa=aprendiendo();
  $('guide').classList.toggle('learning',activa);
- $('lessonAction').hidden=$('stopLesson').hidden=!activa;
+ $('stopLesson').hidden=!libre;
+ $('stopLesson').textContent=activa?'Ocultar guía':'Ver guía';
+ $('stopLesson').title=activa?'Salir del tutorial y conservar la partida':'Ver la historia y activar el tutorial';
+ const mostrandoCarta=view==='cards'&&selected===carta&&!lugar&&!panel&&!estado;
+ const mostrandoCompas=panel==='beat'&&view==='beat';
+ $('lessonAction').hidden=!activa||((mostrandoCarta||mostrandoCompas)&&$('plan').hidden);
+ $('marker').hidden=!activa||!['amber','center'].includes(lugar);
  if(!activa)return;
+ if(!$('marker').hidden){
+   $('marker').dataset.place=lugar;
+   $('marker').textContent=lugar==='amber'?'Pisa aquí':'Vuelve aquí';
+ }
  $('lessonAction').textContent=accion;
  if(lugar){
    const destino={amber:'amberPlate',center:'circleLesson'}[lugar]||lugar;
    $(destino).classList.add('teaching');
  }else if(panel==='beat'){
-   const control=view==='beat'?'#apply':'[data-tab=beat]';
-   document.querySelector(control).classList.add('teaching');
+   if(view!=='beat')document.querySelector('[data-tab=beat]').classList.add('teaching');
+   else if(mix[0]===mix[1])$('apply').classList.add('teaching');
+   else $('score').querySelectorAll('button')[mix[1]-1].classList.add('teaching');
  }else if(view==='cards'){
    const control=selected===carta?$('fire'):$('deck').querySelector('[data-action="'+carta+'"]');
    control?.classList.add('teaching');
@@ -386,7 +425,7 @@ function detail(){
    $('origin').replaceChildren(...[git.name,...choices()].map(n=>new Option(n+' · #'+git.refs.get(n),n)));
    const origen=guia().origen;
    if(origen)$('origin').value=origen;
-   $('enterBranch').checked=!!origen&&git.name!==origen;
+   $('enterBranch').checked=!!origen;
  }
  $('label').textContent=cards[key][0];$('arg').replaceChildren();
  let input;
@@ -501,6 +540,7 @@ function act(cmd) {
  if(error&&view==='cards')return message(result,true);
  const next=conflict&&git.canMix?'beat':view==='cards'&&esConsulta(cmd)?'term':view;
  show(next);
+ if(next==='cards'&&aprendiendo()&&guia().lugar)mostrarPlan(true);
  if(git.name!==origen)paseo.viaje(origen,git.name);
  if(!abierta&&git.ready)paseo.celebrar();
  if(!error&&next==='cards'&&selected==='switch'&&/^git\s+branch\s+/.test(cmd)){
@@ -565,7 +605,7 @@ function renderBeat(){
      button.textContent=mix[i]===j?(i?'◆':'■'):'·';
      button.onclick=()=>{
        mix[i]=j;partida.ensayar(mix);estadoGuardado();renderBeat();
-       board.children[5+i*5+j].focus({preventScroll:true});light();
+       board.children[5+i*5+j].focus({preventScroll:true});light();actualizarLeccion();
        message(mix[0]===mix[1]?'¡Eso es! Aplica la mezcla para conservar este ritmo.':'Todavía llegan por separado. Prueba a mover una de las notas.');
      };
      board.append(button)
@@ -679,6 +719,7 @@ function show(id){
  $('arcade').hidden=!libre||git.busy||!!git.work[RUTAS[0]];
  $('city').hidden=!libre||git.busy||!!git.work[RUTAS[1]];
  if(id==='beat'&&!canEdit)return message('El compás se abre con los dos ecos en la misma rama. '+guia().mensaje);
+ mostrarPlan(false);
  view=id;
  tabs.forEach(b=>{
    const here=b.dataset.tab===id;
@@ -791,7 +832,8 @@ const paseo=iniciarPaseo({
    if(fase==='placa'&&(lugar==='amber'||lugar==='cyan'))guardarFase('volver');
    else if(fase==='volver'&&lugar==='center')guardarFase('git');
    else return;
-   message((fase==='git'?'¡Se apagó! Necesito un eco. ':'')+guia().mensaje);
+   if(fase==='git')mostrarPlan(false);
+   message((fase==='git'?'¡Se apagó! ':'')+guia().mensaje);
    actualizarLeccion();
  }
 });
@@ -799,7 +841,7 @@ document.addEventListener('keydown',e=>{
  if(hayDialogo()||e.metaKey||e.ctrlKey||e.altKey)return;
  if(e.key==='Enter'&&e.repeat){e.preventDefault();return}
  if(e.key==='Escape'){show('cards');tabs[0].focus();return}
- if(e.key==='Enter'&&view==='cards'&&!e.isComposing&&
+ if(e.key==='Enter'&&$('plan').hidden&&view==='cards'&&!e.isComposing&&
    (e.target===document.body||e.target.matches('#arg input'))){
    e.preventDefault();
    $('fire').click();
@@ -813,6 +855,7 @@ document.addEventListener('keydown',e=>{
 $('shell').textContent='Umbral · Terminal de práctica\nEscribe git status o lleva una carta a la terminal.\n';
 if(partida.datos.acciones.length)selected=suggest();
 show(partida.ensayo||(git.busy&&!git.applied&&git.canMix)?'beat':'cards');
+if(aprendiendo()&&guia().lugar)mostrarPlan(true);
 if(fase==='inicio')presentacion();
 function comprobarGuardado(){
  try{

@@ -13,13 +13,13 @@ node --test --test-reporter=spec tests/demo.test.cjs
 
 ## 0:00–0:22 · La puerta
 
-**En pantalla** — Elige «Jugar desde Silencio» y «Aprender con Bit». Pulsa «Ir a la placa» y luego «Ir al círculo». Deja que se vea cómo se apaga la luz.
+**En pantalla** — Elige «Empezar aventura» y «Aprender con Bit». Señala los dos ecos en el resumen de misión. Pulsa «Pisa aquí» y luego «Vuelve aquí». Deja que se vea cómo se apaga la luz.
 
 > ¿Alguna vez cambiaron de rama y pensaron que habían perdido su trabajo? Soy Brian. Creé GitVerse para que quienes empiezan con Git puedan ver dónde quedó. Este es Bit. Necesita pisar dos placas a la vez y cruzar esa puerta.
 
 ## 0:22–1:03 · Guardar el primer eco
 
-**En pantalla** — En «Abrir línea», reemplaza el nombre por `ayer`, marca «Viajar al crear» y muestra `git switch -c ayer`. Pulsa «Ejecutar». Entra en Rebobina, toca **W S D W A** y elige «Llevar eco a Umbral».
+**En pantalla** — En «Abrir línea», reemplaza el nombre por `ayer`, comprueba que «Viajar al crear» esté marcado y muestra `git switch -c ayer`. Pulsa «Ejecutar». Entra en Rebobina, toca **W S D W A** y elige «Llevar eco a Umbral».
 
 > Cada carta me enseña el comando que voy a ejecutar. Con esta creo la rama «ayer» y entro en ella. Ahora cruzo al pasado. Cambié de época y sigo en la rama «ayer». Aquí grabo los pasos de un eco que podrá pisar la placa por mí.
 

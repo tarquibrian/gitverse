@@ -7,17 +7,20 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at center,#322456,#100c24 75%);color:#fff5e7;font:16px/1.45 system-ui,sans-serif}
-main{width:min(100%,max(790px,calc((100svh - 198px)*2.12)),1800px);text-align:center;padding-bottom:32px;overflow:hidden;background:#100c24}
+main{width:min(100%,max(780px,calc((100svh - 245px)*2.12)),1800px);text-align:center;padding-bottom:28px;overflow:hidden;background:#100c24}
 .stage{position:relative;aspect-ratio:1672/780;background:url(docs/arte/umbral-v1.png) top center / 100% auto no-repeat}
 .stage::after{content:"";position:absolute;inset:90% 0 0;background:linear-gradient(transparent,#100c24)}
 h1{position:absolute;top:47%;width:49%;left:25.5%;margin:0;filter:drop-shadow(0 4px 1px #100a2b) drop-shadow(0 0 12px #271234)}
 h1 svg{width:100%;display:block}
 h2{margin:0;color:#ffda8d;letter-spacing:.19em;font:700 clamp(13px,1.25vw,17px) monospace;text-transform:uppercase}
-p{max-width:660px;text-wrap:balance;margin:10px auto 21px;padding:0 16px;color:#e1dbf5;font-size:clamp(16px,1.35vw,19px)}
+p{max-width:730px;text-wrap:balance;margin:10px auto 20px;padding:0 16px;color:#e1dbf5;font-size:clamp(16px,1.35vw,19px)}
+strong{color:#fff1d8}
+small{display:block;font-size:13px;font-weight:500;opacity:.9}
 nav{display:flex;justify-content:center;gap:16px}
 a{border:1px solid #9984c6;border-radius:7px;background:#302648;color:inherit;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 21px;font-weight:700;box-shadow:inset 0 0 0 3px #211a39,0 4px #1d1730}
 a:first-child{background:#ffcd78;color:#221731;border-color:#ffe5b0;box-shadow:inset 0 0 0 3px #f4ae50,0 4px #a55b34}
 a svg{width:18px;height:18px;fill:currentColor}
+a span{text-align:left}
 a:focus-visible{outline:3px solid #7cf4da;outline-offset:5px}
 @media(hover:hover){a:hover{filter:brightness(1.13)}}
 @media(prefers-reduced-motion:no-preference){a{transition:scale 150ms ease-out}a:active{scale:.96}}
@@ -51,16 +54,16 @@ a:focus-visible{outline:3px solid #7cf4da;outline-offset:5px}
       </svg>
     </h1>
   </div>
-  <h2>El último compás</h2>
-  <p>Ayuda a Bit a volver a casa. Graba un eco en el pasado y otro en el futuro. Usa Git para reunirlos y encender las dos placas a la vez.</p>
+  <h2>El último compás · Aprende Git jugando</h2>
+  <p><strong>Juegas como Bit, la estrella con bufanda.</strong> Para volver a casa necesitas pisar dos placas a la vez y cruzar la puerta. Resuelve dos puzles y usa Git para reunir a dos copias de Bit que pisen por ti.</p>
   <nav aria-label="Elegir partida">
     <a href="docs/arte/interfaz.html?libre">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h2v1h2v2h3v2h3v1h2v2h-2v1h-3v2H7v2H5v1H3Z"/></svg>
-      <span id="aventura">Jugar desde Silencio</span>
+      <span><span id="aventura">Empezar aventura</span><small id="notaAventura">Primera vez · Guía paso a paso</small></span>
     </a>
     <a href="docs/arte/interfaz.html">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1h5v5H5v1h2v2H4V8H3V6H1Zm9 0h5v5h-2v2h-1v1H9v2h2v5H5v-5h2V8h3V7h1V6h-1Z"/></svg>
-      <span id="practica">Practicar un conflicto</span>
+      <span><span id="practica">Practicar un conflicto</span><small>Ir directo al puzle de fusión</small></span>
     </a>
   </nav>
 </main>
@@ -69,7 +72,9 @@ a:focus-visible{outline:3px solid #7cf4da;outline-offset:5px}
 <script>
 function actualizarInicio(){
   try {
-    document.getElementById('aventura').textContent=localStorage.getItem(clavePartida(true))?'Continuar aventura':'Jugar desde Silencio';
+    const continuar=localStorage.getItem(clavePartida(true));
+    document.getElementById('aventura').textContent=continuar?'Continuar aventura':'Empezar aventura';
+    document.getElementById('notaAventura').textContent=continuar?'Retoma tu partida guardada':'Primera vez · Guía paso a paso';
     document.getElementById('practica').textContent=localStorage.getItem(clavePartida(false))?'Continuar práctica':'Practicar un conflicto';
   } catch { /* Si el almacenamiento está bloqueado, ambos modos siguen disponibles. */ }
 }
