@@ -1,23 +1,67 @@
-# GitVerse
+# GitVerse · El último compás
 
-**[Jugar en el navegador](https://gitverse.amplify.app/)** · [Misión completa](https://gitverse.amplify.app/docs/arte/interfaz.html?libre) · [Practicar un conflicto](https://gitverse.amplify.app/docs/arte/interfaz.html)
+**[Jugar en el navegador](https://gitverse.amplify.app/)** · [Practicar un conflicto](https://gitverse.amplify.app/docs/arte/interfaz.html) · [Cómo jugar](#jugar) · [Arquitectura en AWS](#cómo-se-valida-una-partida-en-aws) · [Prueba local](#una-misión-tres-desenlaces) · [Guion de la demo](docs/demo.md)
 
-Una aventura en pixel art para aprender Git jugando. Bit necesita pisar dos placas a la vez para volver a casa. El jugador graba un eco en el pasado y otro en el futuro, explora qué cambia en cada rama y reúne ambos recorridos en `main`.
+**Hice un commit, cambié de rama y mi trabajo desapareció. ¿Dónde quedó?**
 
-Prototipo público para la hackathon AWS desde Cero de Código Facilito. Incluye dos puzles, cartas de acciones, terminal simulada, mapa del historial y una partitura para resolver conflictos.
+GitVerse convierte esa duda en una aventura de pixel art para quienes empiezan con Git. Bit necesita mantener dos placas encendidas mientras cruza la puerta de casa. Graba un eco en el pasado y otro en el futuro, sigue sus historias en el mapa y reúne las dos voces en `main`.
+
+Proyecto individual para la hackathon **AWS desde Cero** de Código Facilito. Se juega en español desde un navegador de escritorio, sin cuenta ni instalación.
 
 ![Inicio de GitVerse con Bit y sus dos ecos entre los portales de Umbral](docs/arte/inicio-v1.png)
 
+## Qué puedes descubrir jugando
+
+- **El origen de una rama importa.** En la [misión completa](https://gitverse.amplify.app/docs/arte/interfaz.html?libre), elige «Aprender con Bit». Tras tu primer commit en una rama propia, Bit te pide predecir qué heredará una rama creada desde `main`. Comprueba tu respuesta al cambiar de rama y busca el eco en el mapa.
+- **Una fusión puede ser válida y dejar la puerta cerrada.** En la [práctica de conflictos](https://gitverse.amplify.app/docs/arte/interfaz.html), las rutas ocupan archivos distintos, pero ambas ramas editaron la misma línea de `pulso.txt`. Puedes confirmar una mezcla desfasada. Para abrir la puerta tendrás que corregir el ritmo y guardar el cambio, sin repetir la fusión.
+
+## Cómo funciona
+
+Las cartas muestran el comando y su efecto antes de ejecutarlo. Con **Llevar a terminal** puedes editarlo y seguir jugando sobre el mismo historial. El [simulador](docs/arte/umbral-git.js) mantiene en memoria tres archivos, el índice, las ramas y los commits. La terminal solo opera sobre la partida.
+
+Puedes crear ramas con nombres propios, preparar archivos por separado o cancelar una fusión. También puedes ganar en una sola línea. El [desenlace](docs/arte/desenlace.js) recorre los commits que llegaron a `main` y explica las decisiones de tu partida. Las [pruebas con Git real](tests/test_flujo_git.py) reproducen casos equivalentes en repositorios temporales.
+
+### Cómo se valida una partida en AWS
+
+![Amplify sirve el juego. Al cruzar el portal, el navegador envía las acciones a API Gateway y Lambda reconstruye la partida.](docs/arquitectura.svg)
+
+1. **Durante la partida**, AWS Amplify Gen 3 sirve el juego. El navegador ejecuta los comandos sin esperar una respuesta de la API. El [guardado local](docs/arte/partida.js) conserva las acciones, los nombres de ramas y los mensajes en `localStorage`. Borrar los datos del sitio elimina las partidas.
+2. **Al cruzar el portal**, el [cliente](docs/arte/verificacion.js) envía un `POST /v1/partidas` a Amazon API Gateway con la versión, el modo, un identificador aleatorio y las acciones. Sustituye nombres de ramas propias por etiquetas y mensajes de commit por «Eco». Omite consultas, errores y borradores.
+3. **En AWS Lambda**, el [verificador](api/validar.cjs) reproduce las acciones desde el inicio. Comprueba que los dos ecos estén sincronizados y confirmados en `main`, sin cambios pendientes. Devuelve el tipo de integración y los conceptos practicados. Si se interrumpe la conexión, el resumen local sigue disponible y puedes reintentar.
+
+La [plantilla de AWS CloudFormation](api/infraestructura.cjs) define la API, la función y sus permisos en Ohio (`us-east-2`). El código que la genera empaqueta para Lambda los mismos módulos de JavaScript que usa el navegador. Así mantenemos **una sola implementación de las reglas** y podemos reconstruir cada solución sin una base de datos.
+
+### Una misión, tres desenlaces
+
+Desde la raíz del repositorio, con Node.js, reproduce la [partida de la demo](docs/demo.md) y dos variantes. La [prueba](tests/demo.test.cjs) conecta el cliente al código de Lambda en local, sin red ni credenciales de AWS.
+
+```sh
+node --test --test-reporter=spec tests/demo.test.cjs
+```
+
+| Qué cambia en el recorrido | Acciones | Cuerpo JSON | HTTP | Qué ocurre |
+| --- | ---: | ---: | ---: | --- |
+| Vuelves a `main` y omites `git merge futuro` | 13 | 476 bytes | 422 | El dueto sigue en `futuro` |
+| Integras las voces en tiempos distintos | 14 | 499 bytes | 422 | Las placas se encienden por separado |
+| Integras las dos voces en el tercer tiempo | 14 | 499 bytes | 200 | Bit vuelve a casa |
+
+Las dos últimas partidas tienen el mismo tamaño. **Solo cambia el ritmo** y el verificador detecta la diferencia al reconstruir `main`. El juego solo permite cruzar con una solución válida. La prueba envía también los intentos fallidos, una vez por caso. Las cifras excluyen cabeceras y archivos del juego.
+
+La validación demuestra que la secuencia funciona. Para evaluar si alguien puede aplicar lo aprendido a otro problema, proponemos una [prueba con jugadores](GITVERSE.md#prueba-con-una-persona-que-está-aprendiendo-git).
+
 ## Jugar
 
-Abre la demo en un navegador de escritorio. Puedes jugar sin instalar dependencias ni conectar una cuenta. Elige un modo en la pantalla de inicio.
+Elige un modo en la [pantalla de inicio](https://gitverse.amplify.app/).
 
 - **Jugar desde Silencio.** Elige los nombres de tus ramas y visita Rebobina y Altacielo en el orden que quieras.
 - **Practicar un conflicto.** Empiezas con dos ramas divergentes. Elige «Reunir ecos» o escribe `git merge main` en la terminal. Ajusta las notas, prepara el resultado y crea un anclaje. Después lleva la mezcla a `main`.
 
-**Aprender con Bit.** Al iniciar una aventura nueva en esta versión, Bit te cuenta cómo se dividió su luz. Elige **Aprender con Bit** para seguir sus indicaciones o **Jugar sin guía** para explorar por tu cuenta. Las aventuras en curso y la práctica se abren directamente. En la aventura, **? → Historia y tutorial** permite volver a leer la historia y activar la guía sin reiniciar. **Salir** oculta la guía y conserva la partida.
+**Aprender con Bit.** Al iniciar una aventura nueva, Bit te cuenta cómo se dividió su luz. Elige **Aprender con Bit** para seguir sus indicaciones o **Jugar sin guía** para explorar por tu cuenta. Las aventuras en curso y la práctica se abren directamente. En la aventura, **? → Historia y tutorial** permite volver a leer la historia y activar la guía sin reiniciar. **Salir** oculta la guía y conserva la partida.
 
-Empieza por pisar una placa y volver al círculo. Después, Bit señala dónde crear una rama, cómo consultar tus cambios con `git status` y qué diferencia hay entre preparar y confirmar. Tras guardar el primer eco en una rama propia, prueba a predecir qué pasará si abres otra desde `main`. Puedes cambiar de plan, omitir la pregunta y alternar entre cartas y terminal. Tú eliges qué comandos ejecutar.
+<details>
+<summary>Ver el recorrido, los controles y cómo retomar la partida</summary>
+
+Empieza por pisar una placa y volver al círculo. Después, Bit señala dónde crear una rama, cómo consultar tus cambios con `git status` y qué diferencia hay entre preparar y confirmar. Puedes cambiar de plan, omitir la pregunta y alternar entre cartas y terminal.
 
 **Recorre Umbral.** Mueve a Bit con las flechas o WASD. También puedes tocar el suelo o elegir un arco para que camine hasta él y entre. Prueba a pisar una placa y alejarte. Tu luz se apaga al salir y necesitas un eco que la mantenga encendida. Pulsa **E** cerca de un objeto para interactuar.
 
@@ -55,17 +99,11 @@ La puerta se abre cuando las dos grabaciones suenan al mismo tiempo en la versi�
 
 **Explora el desenlace.** Cuando Bit vuelve a casa, elige un punto de la historia o usa las flechas del resumen para repasar los commits que llegaron a `main`, incluido «Silencio». Puedes ver en qué rama se creó cada uno y por qué Git pudo avanzar, combinar los cambios o pedirte una decisión. Recorrer el gráfico deja intacta tu partida. Si completaste la aventura sin resolver un conflicto, el cierre ofrece un enlace a la práctica.
 
-**Continuar una partida**. La aventura y la práctica se guardan por separado en este navegador. Para conservar un eco, termina el puzle y llévalo a Umbral. Puedes cerrar la pestaña incluso durante un conflicto y retomar la mezcla desde el inicio. El botón ↻ pide confirmación y reinicia solo el modo abierto. Si el navegador bloquea el guardado, aparece un aviso y puedes seguir jugando durante la sesión.
+**Continuar una partida.** La aventura y la práctica se guardan por separado en este navegador. Para conservar un eco, termina el puzle y llévalo a Umbral. Puedes cerrar la pestaña incluso durante un conflicto y retomar la mezcla desde el inicio. El botón ↻ pide confirmación y reinicia solo el modo abierto. Si el navegador bloquea el guardado, aparece un aviso y puedes seguir jugando durante la sesión.
 
-Para jugar en local, descarga o clona el proyecto y abre [index.html](index.html). Si recibiste el ZIP, descomprímelo primero y conserva la carpeta `docs` junto al archivo de inicio.
+</details>
 
-## Cómo funciona
-
-El [simulador de Git](docs/arte/umbral-git.js) mantiene en memoria las dos rutas, la partitura, el área de preparación y el historial. Las cartas y la terminal usan el mismo motor. Los comandos del juego solo afectan la partida. Para [recuperar el progreso](docs/arte/partida.js), el juego reproduce las acciones guardadas en `localStorage`, incluidos nombres de ramas y mensajes de anclaje. Borrar los datos del sitio elimina las partidas.
-
-**AWS en producción.** Amplify Gen 3 publica el juego. El navegador guarda cada partida y envía la solución a API Gateway al cruzar el portal. El [verificador de Lambda](api/validar.cjs) reproduce la partida con el mismo simulador. CloudFormation administra la API y la función en Ohio (`us-east-2`). La partida permanece en el dispositivo y el verificador funciona sin base de datos.
-
-**Datos enviados.** El navegador envía el modo, la versión, un identificador aleatorio por partida y la secuencia de acciones. Sustituye los nombres de ramas propias por etiquetas y todos los mensajes de commit por «Eco». Excluye consultas, errores y borradores. La función reconstruye el historial y verifica la apertura de la puerta en `main`. Si falla la conexión, puedes reintentar desde el resumen.
+Para jugar en local, descarga o clona el proyecto y abre [index.html](index.html). Si recibiste el ZIP, descomprímelo primero y conserva la carpeta `docs` junto al archivo de inicio. Al abrir el archivo directamente puedes completar la misión sin verificación remota.
 
 ## Verificar el prototipo
 
@@ -80,7 +118,7 @@ El primero prueba el movimiento de Bit, la cinta de Rebobina, las dos soluciones
 
 ## Preparar la demo
 
-El [guion de la demo de 4 min 30 s](docs/demo.md) recorre una partida desde Silencio con dos ramas propias, la resolución del conflicto y la verificación en AWS. Incluye las soluciones de los puzles.
+El [guion de 4 min 30 s](docs/demo.md) incluye la pregunta de Bit, las teclas de ambos puzles y la fusión en dos ramas. Para la explicación técnica prepara el [diagrama a pantalla completa](docs/arquitectura.svg) y la [prueba de los tres desenlaces](#una-misión-tres-desenlaces).
 
 Desde la raíz del repositorio, genera el ZIP y comprueba su contenido con Python 3.
 

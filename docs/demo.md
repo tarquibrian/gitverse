@@ -1,61 +1,80 @@
-# GitVerse · Guion de la demo
+# GitVerse · El último compás
 
-**Duración prevista de 4 min 30 s.** La pregunta que guía la partida es qué ocurre con un cambio cuando viajas a otra rama. El momento clave es ver desaparecer el primer eco, encontrarlo en el mapa y recuperarlo al fusionar las dos historias.
+**Guion de 4 min 30 s** · Una partida con dos ramas, una decisión musical y una verificación en AWS. Los párrafos en cita son la narración. Las indicaciones en negrita son para quien graba.
 
-Abre [GitVerse](https://gitverse.amplify.app/) en una ventana privada para empezar sin tocar otras partidas. Comprueba el altavoz y prepara en otra pestaña el [diagrama de arquitectura](../GITVERSE.md#5-arquitectura-del-mvp). Los comandos de este recorrido van en la terminal del juego. En cada puzle, pulsa una tecla por paso.
+## Antes de grabar
 
-## 0:00–0:25 · La puerta
+- Abre [GitVerse](https://gitverse.amplify.app/) en una ventana privada nueva. Prueba el sonido y comprueba que se vea el panel inferior. Los comandos de Git se escriben en **la terminal del juego**.
+- Deja listo el [diagrama de arquitectura](arquitectura.svg) a pantalla completa. Reserva la terminal del equipo para la [prueba local](../README.md#una-misión-tres-desenlaces). Desde la raíz del repositorio, ejecuta el siguiente comando y encuadra los tres resultados con letra grande. Oculta rutas personales, notificaciones y credenciales.
 
-**En pantalla** — Elige «Jugar desde Silencio». Cuando Bit te pida ayuda, elige «Jugar sin guía» para seguir este guion. Toca el centro de la placa cuadrada y vuelve al círculo. Deja que se vea cómo se apaga la luz al salir.
+```sh
+node --test --test-reporter=spec tests/demo.test.cjs
+```
 
-> ¿Cómo puedo pisar dos placas al mismo tiempo y además cruzar esa puerta? Soy Brian y creé GitVerse para que quienes empiezan con Git puedan ver qué pasa con sus cambios. Este es Bit. Para volver a casa necesita dos versiones de sí mismo.
+## 0:00–0:22 · La puerta
 
-## 0:25–1:10 · Una rama y un primer cambio
+**En pantalla** — Elige «Jugar desde Silencio» y «Aprender con Bit». Pulsa «Ir a la placa» y luego «Ir al círculo». Deja que se vea cómo se apaga la luz.
 
-**En pantalla** — En «Abrir línea», escribe `ayer`. Marca «Viajar al crear», enseña la vista previa de `git switch -c ayer` y pulsa «Ejecutar». Entra en Rebobina. Pulsa **W S D W A** y deja sonar la cinta. Elige «Llevar eco a Umbral».
+> ¿Alguna vez cambiaron de rama y pensaron que habían perdido su trabajo? Soy Brian. Creé GitVerse para que quienes empiezan con Git puedan ver dónde quedó. Este es Bit. Necesita pisar dos placas a la vez y cruzar esa puerta.
 
-> Con esta carta creo una rama y entro en ella. Aquí arriba sigue diciendo «ayer» aunque viaje al pasado. El portal me lleva a un lugar donde puedo hacer algo nuevo. En este caso, grabar cinco notas para que el eco ámbar ocupe mi lugar.
+## 0:22–1:03 · Guardar el primer eco
 
-**En pantalla** — Ejecuta «Preparar» y después «Anclar». Deja visible el mensaje del commit antes de confirmarlo.
+**En pantalla** — En «Abrir línea», reemplaza el nombre por `ayer`, marca «Viajar al crear» y muestra `git switch -c ayer`. Pulsa «Ejecutar». Entra en Rebobina, toca **W S D W A** y elige «Llevar eco a Umbral».
 
-> La grabación cambió dos archivos, la ruta y la partitura. Con `git add` elijo lo que voy a guardar. Con `git commit` dejo esa versión en la historia de «ayer».
+> Cada carta me enseña el comando que voy a ejecutar. Con esta creo la rama «ayer» y entro en ella. Ahora cruzo al pasado. Cambié de época y sigo en la rama «ayer». Aquí grabo los pasos de un eco que podrá pisar la placa por mí.
 
-## 1:10–2:00 · ¿Dónde quedó el eco?
+**En pantalla** — Pulsa «Ver cambios». Señala `ambar.ruta` y `pulso.txt` en `git status`. Elige «Ver carta · Preparar», deja «Todos» y ejecuta. Confirma «Anclar» con el mensaje sugerido.
 
-**En pantalla** — Abre «Terminal» y escribe `git switch -c futuro main`. Haz una pausa antes de pulsar Enter. Señala el cambio de 1/2 a 0/2 ecos.
+> Cambiaron la ruta y la partitura. Con git add elijo qué incluir. Con git commit guardo esa versión en «ayer».
 
-> ¿Qué creen que pasará con el eco si creo «futuro» desde «main»? Desaparece de la sala. El trabajo sigue guardado en «ayer». Elegí como punto de partida «main», que todavía está en el inicio. Si hubiese creado la rama desde «ayer», habría heredado la grabación.
+## 1:03–1:50 · ¿Dónde quedó mi eco?
 
-**En pantalla** — Vuelve a «Cartas» y entra en Altacielo. Recorre el puente con **W · AA · WW · D · S · DD · S · D · WW · AA**. Deja oír los saltos. Lleva el eco a Umbral, prepara y ancla. Abre «Mapa».
+**En pantalla** — Deja dos segundos para leer la pregunta de Bit. Selecciona «Solo en ayer» y «Continuar». En «Abrir línea», escribe `futuro`, comprueba «Desde → main» y «Viajar al crear». Pulsa «Llevar a terminal», muestra `git switch -c futuro main` y presiona Enter. Señala cómo el contador pasa de un eco a cero.
 
-> En el futuro construí un puente de quince pasos. Aquí se ven las dos historias. Nacieron en el mismo sitio y ahora cada una tiene un cambio que la otra necesita.
+> Bit me pide una predicción. Si abro otra rama desde main, ¿veré el eco? Voy a comprobarlo en la terminal. La carta y la terminal usan el mismo simulador. El eco desaparece porque main sigue en el inicio. Si hubiera partido de «ayer», lo habría heredado.
 
-## 2:00–3:05 · El conflicto se escucha
+**En pantalla** — Vuelve a «Cartas». Entra en Altacielo y pulsa **W · AA · WW · D · S · DD · S · D · WW · AA**. Cada letra es una pulsación. Lleva el eco a Umbral, ejecuta «Preparar» con «Todos» y «Anclar». Abre «Mapa».
 
-**En pantalla** — Con `futuro` activa, abre «Terminal» y ejecuta `git merge ayer`. Pulsa «Ver las versiones». Señala las dos propuestas de `pulso.txt` y cierra el diálogo.
+> En «futuro» grabo la segunda voz. Miren el mapa. Aquí está el primer eco, a salvo en «ayer». Ahora tengo dos historias con un origen común.
 
-> Las dos rutas están en archivos distintos. Git puede reunirlas. El problema está en esta línea de la partitura. «Ayer» puso la nota ámbar en el primer tiempo y «futuro» puso la cian en el tercero. Las dos ramas editaron la misma línea y ahora me toca decidir cómo debe quedar.
+## 1:50–2:45 · El conflicto se escucha
 
-**En pantalla** — Deja pasar los cuatro tiempos. Pulsa la casilla 3 de Ámbar y espera a que ambas placas se iluminen juntas. Haz una pausa para escuchar el acorde. Pulsa «Aplicar mezcla», prepara `pulso.txt` y ancla «Unir los ecos».
+**En pantalla** — Con `futuro` activa, abre «Terminal» y ejecuta `git merge ayer`. En «Compás», pulsa «Ver las versiones». Señala las filas de `futuro` y `ayer` en `pulso.txt` y cierra el diálogo.
 
-> Podría conservar las notas separadas y confirmar una mezcla válida para Git. La puerta seguiría cerrada. Para que Bit vuelva a casa necesito que las dos voces lleguen juntas. Las reúno en el tercer tiempo, marco el archivo como resuelto y confirmo la fusión.
+> Las rutas se guardaron en archivos distintos y Git puede reunirlas. Pero ambas ramas cambiaron la misma línea de la partitura. «Ayer» puso la nota ámbar en el primer tiempo. «Futuro» puso la cian en el tercero. ¿Cómo deben sonar juntas?
 
-## 3:05–3:40 · Volver a casa
+**En pantalla** — Deja sonar un compás completo. Mueve Ámbar al tiempo 3. Guarda silencio un instante para que se oiga el acorde. Pulsa «Aplicar mezcla», ejecuta «Preparar» y confirma «Anclar» con «Unir los ecos».
 
-**En pantalla** — Ejecuta las cartas sugeridas en orden. Enseña primero `git switch main` y el contador vacío. Después ejecuta `git merge futuro`. Pulsa «Cruzar el portal». En la historia de `main`, señala los dos caminos que salen de «Silencio». Selecciona «Ámbar» y vuelve a «Dueto» para mostrar en qué rama se creó la fusión.
+> Podría confirmar una mezcla con las notas separadas. Git aceptaría el commit y la puerta seguiría cerrada. Para que Bit vuelva a casa, ambas voces tienen que llegar al mismo tiempo. Las junto en el tercero, marco el conflicto como resuelto con git add y confirmo la fusión.
 
-> Ya resolví el conflicto en «futuro». Ahora vuelvo a «main» y traigo la historia completa. Como «main» se quedó en el inicio, puede avanzar directamente hasta el resultado. ¡Las dos placas siguen encendidas y Bit puede cruzar!
+## 2:45–3:15 · Qué llegó a main
 
-## 3:40–4:30 · Qué comprueba AWS
+**En pantalla** — Ejecuta «Viajar» con `git switch main`. Pausa en la sala vacía. Ejecuta «Reunir ecos» con `git merge futuro` y pulsa «Cruzar el portal». En «Bit vuelve a casa», selecciona «Ámbar» y luego «Dueto».
 
-**En pantalla** — Muestra «Verificada · Conflicto resuelto». Pasa al diagrama y señala el recorrido desde el navegador hasta Lambda. Termina con la portada y los enlaces a la [demo](https://gitverse.amplify.app/) y al [repositorio](https://github.com/tarquibrian/gitverse).
+> La mezcla quedó en «futuro». Al volver a main, la sala sigue vacía. Traigo la historia completa y las placas se encienden. Aquí se ve dónde nació cada cambio. La fusión ocurrió en «futuro» y main pudo avanzar hasta ese mismo commit. Eso es un avance rápido.
 
-> AWS Amplify sirve el juego. El navegador guarda mi partida. Al cruzar la puerta, el juego sustituye los nombres de mis ramas y los mensajes de commit, y envía la secuencia de acciones a través de API Gateway. Una función Lambda reproduce esas acciones con el mismo simulador y comprueba que llegué a «main» con los dos ecos sincronizados.
+## 3:15–3:52 · Qué comprueba AWS
+
+**En pantalla** — Muestra «✓ Verificada · Conflicto resuelto» en la demo pública. Pasa al [diagrama](arquitectura.svg). Sigue con el cursor las flechas de ida y la respuesta.
+
+> ¿Cómo comprueba GitVerse que resolví el conflicto? AWS Amplify sirve el juego. El navegador guarda mi progreso y ejecuta los comandos en memoria. Al cruzar, sustituye los nombres de mis ramas y los mensajes de commit. Envía las acciones en una sola petición a API Gateway.
 >
-> También se puede ganar jugando en una sola rama. Si quieren practicar justo la parte difícil, pueden abrir directamente el conflicto desde la portada. La próxima vez que cambien de rama y algo desaparezca, ¿en qué historia lo buscarían?
+> AWS Lambda reproduce mis acciones y comprueba cómo quedó main. Comparte el simulador con el navegador. Así mantengo las reglas en un solo lugar. CloudFormation define la API, la función y sus permisos.
 
-## Comprobaciones antes de grabar
+## 3:52–4:17 · Dos mezclas del mismo tamaño
 
-- El recorrido completo con `ayer` y `futuro` se verificó el 14 de diciembre de 2026 en la [versión publicada](https://github.com/tarquibrian/gitverse/commit/090e9bc). Cronometra una toma con tu narración. Si te acercas a los cinco minutos, acorta las pausas de escritura y conserva la comparación de las dos partituras.
-- Si aparece «Validación pendiente», conserva la partida y pulsa «Reintentar validación» cuando vuelva la conexión. Muestra el estado que devuelva la API.
-- Para repetir únicamente el final, abre [Practicar un conflicto](https://gitverse.amplify.app/docs/arte/interfaz.html). Allí la rama inicial es `feat/cian` y la carta «Reunir ecos» propone `git merge main`. Los nombres difieren de los de la aventura.
+**En pantalla** — Rotula el cambio de vista como **Prueba local del código de Lambda**. Señala las tres respuestas del comando que preparaste. Detente en las dos últimas filas, ambas de 499 bytes.
+
+> Aquí pruebo el mismo verificador en local. Si omito la última fusión, rechaza la partida. Estas otras dos tienen catorce acciones y 499 bytes cada una. Solo cambia el ritmo. ¿Ven el código 200? Solo ahí las dos voces están sincronizadas y confirmadas en main.
+
+## 4:17–4:30 · Volver a jugar
+
+**En pantalla** — Vuelve al mapa del desenlace. Termina en la portada y superpón los enlaces a [gitverse.amplify.app](https://gitverse.amplify.app/) y [github.com/tarquibrian/gitverse](https://github.com/tarquibrian/gitverse).
+
+> También pueden probar otras ramas o practicar directamente el conflicto. La próxima vez que cambien de rama y algo desaparezca, ¿en qué historia lo buscarían?
+
+## Control de la toma
+
+- Cronometra el video exportado, incluidos los títulos. El máximo es **5 minutos**. Si necesitas recortar, acelera los saltos de Altacielo y conserva la predicción, el acorde y la prueba de AWS.
+- Si aparece «Validación pendiente», conserva la partida y pulsa «Reintentar validación» cuando vuelva la conexión. Graba el estado que devuelva la API. Los dos rechazos de la prueba local se provocan fuera de la interfaz, que solo permite cruzar con una solución válida.
+- Para ensayar solo la mezcla, abre [Practicar un conflicto](https://gitverse.amplify.app/docs/arte/interfaz.html). Empiezas en `feat/cian` y la carta propone `git merge main`. Usa la aventura completa para grabar el recorrido de `ayer` y `futuro`.
