@@ -4,7 +4,7 @@
 
 **Una puerta que se recuerda por cómo suena.** Bit oye una parte de la melodía en una cinta del pasado. En el futuro, sus pisadas dibujan la otra. Las dos se oyen juntas en Umbral al sincronizar los ecos. Cada sonido tiene una señal visible equivalente.
 
-El [MVP](../../GITVERSE.md#alcance-de-la-entrega) permite caminar por Umbral. Rebobina y Altacielo conservan sus puzles por selección. Las indicaciones sobre sonido y movimiento libre dentro de los puzles son referencias para una ampliación.
+En el [MVP](../../GITVERSE.md#alcance-de-la-entrega) Bit camina libremente por Umbral. En Rebobina y Altacielo se mueve un paso por pulsación o toque. Al completar cada puzle se puede ver el eco repetir el recorrido. El sonido y la animación del entorno quedan como propuestas para una ampliación.
 
 ## 1. Umbral · Escuchar
 
@@ -22,14 +22,14 @@ Umbral es el único lugar desde el que se ven las dos épocas a la vez. La luz d
 
 Una sala de recreativas al cerrar. La pantalla de tubo y las dos bobinas son el centro de atención. Máquinas, taburetes y plantas encuadran el suelo. El sol bajo dibuja franjas en un lateral, lejos de las teclas. El mismo timbre de cinta acompaña la placa ámbar al volver a Umbral.
 
-**Puzle.** El monitor reproduce cinco símbolos y las teclas responden una a una. El jugador puede repetir la pista, sin límite de tiempo. El primer símbolo coincide con el último, como una cinta que regresa al inicio.
+**Puzle.** Una cinta en la esquina superior derecha muestra cinco símbolos. Bit entra desde el arco por el pasillo central y camina de una tecla a otra. El primer símbolo coincide con el último, como una cinta que regresa al inicio.
 
 | Posición | Izquierda | Derecha |
 | --- | --- | --- |
 | Arriba | Estrella ✦ | Luna ☾ |
 | Abajo | Nota ♪ | Rayo ϟ |
 
-La secuencia de prueba es **estrella → nota → rayo → luna → estrella**. Cada acierto hace avanzar el carrete. Una nota incorrecta produce un breve rebobinado hasta el último acierto. Se conservan los pasos correctos. En la maqueta se puede ocultar la pista para intentarlo de memoria.
+La secuencia es **estrella → nota → rayo → luna → estrella**. Cada acierto hace avanzar la cinta. Una nota incorrecta se ilumina en rojo y Bit conserva los pasos correctos. Se puede ocultar la pista para intentarlo de memoria.
 
 **Resultado.** Bit vuelve con el recorrido de la cinta. La placa cuadrada recibe el eco ámbar en el primer tiempo. El número de pasos del puzle y el compás de la puerta son independientes.
 
@@ -72,7 +72,7 @@ Si hay atasco, la primera pista puede ser «Guarda el centro del puente para cam
 
 - **Escala.** Cámara fija en tres cuartos. Lienzo de 480 × 270 px. Cuadrícula base de 30 × 16 baldosas de 16 px, con 7 px de margen superior e inferior. El personaje ocupa unos 32 px de alto. Los controles y las colisiones siguen los ejes de pantalla.
 - **Lectura.** Reservar los tonos marfil y bermellón de mayor contraste para Bit. Separar las señales por forma, brillo y sonido. Mantener las decoraciones animadas en la periferia. Reducir su movimiento al iniciar cada puzle.
-- **Capas.** Separar fondo, suelo, elementos interactivos, Bit y ecos, luz y primer plano. La estrella del monitor y las teclas iluminadas son estados dinámicos. El arte de referencia ya incluye a Bit y el primer destello de cada puzle. Para el juego habrá que separar esas capas.
+- **Capas.** En los puzles, el arco de regreso cubre la figura fija de Bit en la ilustración. Sobre el escenario se dibujan las placas, el rastro y el personaje animado. La sombra de Bit sigue el suelo durante los saltos. Con movimiento reducido, Bit pasa de un destino al siguiente sin animación.
 - **Interfaz.** En las dos épocas, reservar el área de juego para el recorrido. Al abrir las cartas o la terminal se pausa la entrada de movimiento. En Umbral, conservar visibles la puerta y sus dos placas durante el ensayo.
 - **Continuidad.** Cruzar un arco cambia la ambientación. Cambiar de rama conserva la posición de Bit en Umbral y actualiza las grabaciones. Los portales, las telas y los símbolos de las placas mantienen el mismo significado en ambas ramas.
 
@@ -80,7 +80,7 @@ Si hay atasco, la primera pista puede ser «Guarda el centro del puente para cam
 
 Abrir [escenarios.html](escenarios.html) en navegador, con las imágenes de la misma carpeta. Los dos arcos laterales del observatorio permiten entrar en cada puzle. La opción «Solo arte» oculta las zonas de interacción y permite comparar los tres encuadres. La maqueta conserva el avance al cambiar de vista durante la sesión.
 
-Es un estudio de composición con controles superpuestos. Los personajes y la pantalla de tubo están dibujados dentro del concepto. El [prototipo integrado](interfaz.html?libre) usa estos puzles para grabar los ecos, simular Git y abrir la puerta.
+El [prototipo integrado](interfaz.html?libre) usa los mismos puzles. Allí «Llevar eco a Umbral» entrega los pasos a la rama activa. En la maqueta, el botón permite probar la otra época.
 
 ## 6. Referencias y prompts
 

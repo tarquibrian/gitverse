@@ -13,7 +13,9 @@ class Panel(unittest.TestCase):
         arte = Path("docs/arte")
         inicio = assets[Path("index.html")].decode()
         juego = assets[arte / "interfaz.html"].decode()
+        mundos = assets[arte / "escenarios.html"].decode()
         css = assets[arte / "interfaz.css"].decode()
+        estilos = assets[arte / "escenarios.css"].decode()
         for nombre in ASSETS:
             if not nombre.endswith((".js", ".css", ".svg")):
                 continue
@@ -21,11 +23,18 @@ class Panel(unittest.TestCase):
             url = f"{nombre}?v={version}"
             if nombre.endswith(".svg"):
                 self.assertIn(f"url({url})", css)
+                if nombre == "bit-pasos.svg":
+                    self.assertIn(f"url({url})", estilos)
+                    self.assertIn(f'"{url}"', mundos)
+            elif nombre in ("escenarios.css", "escenarios.js", "recorrido.js"):
+                self.assertIn(f'"{url}"', mundos)
             else:
                 self.assertIn(f'"{url}"', juego)
             if nombre in ("partida.js", "umbral-git.js"):
                 self.assertIn(f'"docs/arte/{url}"', inicio)
         self.assertIn('href="docs/arte/interfaz.html?libre"', inicio)
+        version = sha256(assets[arte / "escenarios.html"]).hexdigest()[:12]
+        self.assertIn(f'data-src="escenarios.html?v={version}"', juego)
 
     def test_la_api_solo_cambia_la_configuracion_del_juego(self):
         api = "https://ejemplo.execute-api.us-east-2.amazonaws.com/v1/partidas"

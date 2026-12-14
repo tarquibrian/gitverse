@@ -17,7 +17,14 @@ Abre la demo en un navegador de escritorio. Puedes jugar sin instalar dependenci
 
 **Recorre Umbral.** Mueve a Bit con las flechas o WASD. También puedes tocar el suelo o elegir un arco para que camine hasta él y entre. Prueba a pisar una placa y alejarte. Tu luz se apaga al salir y necesitas un eco que la mantenga encendida. Pulsa **E** cerca de un objeto para interactuar.
 
-Visitar una época conserva la rama en la que estás. Al cambiar de rama con `git switch`, Bit se queda en su sitio y ves qué ecos hay en la nueva línea. En los dos puzles se eligen símbolos y losetas.
+Visitar una época conserva la rama en la que estás. Al cambiar de rama con `git switch`, Bit se queda en su sitio y ves qué ecos hay en la nueva línea.
+
+**Graba los ecos.** En cada puzle, toca un destino o pulsa **↑** o **W** para entrar desde el arco. Cada pulsación de las flechas o WASD mueve a Bit un paso.
+
+- En **Rebobina**, sigue los cinco símbolos de la cinta. Una nota equivocada conserva tus aciertos. Usa **Ocultar pista** para probar de memoria.
+- En **Altacielo**, salta por las quince losetas sin repetir ninguna. Guarda el cristal para el final. Con **Deshacer** o **Retroceso** puedes volver sobre tus pasos.
+
+Al terminar, **Repetir eco** te muestra el recorrido. Puedes detener la reproducción en cualquier momento. Pulsa **Llevar eco a Umbral** para incorporar la grabación a los cambios de tu rama. Aún falta prepararla y confirmarla con Git.
 
 En el panel inferior, **Pista** abre la explicación de Bit y te permite ir a la acción sugerida. Pulsa el indicador de los ecos ámbar y cian para ver qué hay en tu rama y consultar `git status`.
 
@@ -25,7 +32,8 @@ Cada carta muestra el comando y su efecto. **Ejecutar** lo aplica a la partida. 
 
 | Tecla | Acción |
 | --- | --- |
-| WASD o flechas | Caminar por Umbral, también en diagonal |
+| WASD o flechas | Caminar por Umbral, también en diagonal, o avanzar un paso por pulsación en cada puzle |
+| Retroceso | Deshacer el último salto en Altacielo mientras grabas |
 | E | Entrar en un arco, examinar una placa o la puerta, o usar el círculo central |
 | C | Elegir una carta y ver el comando que ejecutará |
 | T | Escribir comandos o editar el que enviaste desde una carta |
@@ -57,7 +65,7 @@ node --test tests/*.test.cjs
 python3 -m unittest discover -s tests -v
 ```
 
-El primero prueba el movimiento de Bit, el simulador, las pistas, la recuperación de partidas, la validación y el código empaquetado de Lambda. El segundo comprueba el empaquetado del panel y reproduce flujos equivalentes con Git real en repositorios temporales aislados. Para probar las ramas libres en el navegador, sigue el [recorrido manual](GITVERSE.md#6-validación-y-alcance-de-la-hackathon).
+El primero prueba el movimiento de Bit, la cinta de Rebobina, las dos soluciones de Altacielo, el simulador, las pistas, la recuperación de partidas, la validación y el código empaquetado de Lambda. El segundo comprueba el empaquetado del panel y de los puzles, y reproduce flujos equivalentes con Git real en repositorios temporales aislados. Para probar las ramas libres en el navegador, sigue el [recorrido manual](GITVERSE.md#6-validación-y-alcance-de-la-hackathon).
 
 ## Preparar la demo
 
@@ -68,7 +76,7 @@ python3 scripts/empaquetar.py
 python3 -m zipfile -l dist/gitverse.zip
 ```
 
-El script genera `dist/gitverse.zip` con `index.html` en la raíz y los recursos necesarios para jugar. Añade una versión a las direcciones de los scripts, los estilos y las ilustraciones de las cartas para que el navegador reconozca los cambios al actualizar el panel. Se puede probar descomprimiéndolo en una carpeta vacía.
+El script genera `dist/gitverse.zip` con `index.html` en la raíz y los recursos necesarios para jugar. Añade una versión a las direcciones de los scripts, los estilos, los SVG y la página de los puzles para que el navegador reconozca los cambios al actualizar el juego. Se puede probar descomprimiéndolo en una carpeta vacía.
 
 El 13 de diciembre de 2026 se publicó la [primera demo](https://github.com/tarquibrian/gitverse/commit/c07f349f65532731d24e58a8a8a4eec555d72c7b). Ese mismo día, el despliegue `0my6wo929c` incorporó el [guardado](https://github.com/tarquibrian/gitverse/commit/545565a) y la [validación](https://github.com/tarquibrian/gitverse/commit/e177f58). La aplicación `gitverse` usa un [ZIP precompilado](https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/deploy.html). Hacer push a GitHub solo actualiza el repositorio.
 

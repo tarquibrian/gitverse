@@ -2,52 +2,9 @@
 <html lang="es">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GitVerse · Estudio de escenarios</title>
-<style>
-*{box-sizing:border-box}
-:root{color-scheme:dark;--ink:#f2edff;--muted:#bfb8d9;--accent:#c5afff}
-body{margin:0;background:#100e21;color:var(--ink);font:16px/1.45 system-ui,sans-serif}
-main{width:min(96%,1220px,calc((100svh - 184px)*1.78));min-width:min(96%,680px);margin:0 auto}
-header,nav,.brand,.foot,.tools,footer{display:flex;align-items:center;gap:12px}
-header,footer,.foot{justify-content:space-between}
-header{padding:14px 0}
-.brand{font:bold 19px monospace;gap:0;letter-spacing:1px}
-.bit{width:48px;height:40px;background:url(bit-reposo-v1.png) no-repeat}
-button{cursor:pointer;font:inherit;color:inherit;border:1px solid #4a4364;border-radius:7px;padding:8px 13px;background:#211d36;touch-action:manipulation}
-button:hover{border-color:var(--accent)}
-button:focus-visible{outline:3px solid white;outline-offset:2px}
-button:disabled{pointer-events:none;opacity:.5}
-nav{gap:3px}
-nav button{border-color:transparent;background:transparent;font-weight:550;color:var(--muted);font-size:15px}
-nav button[aria-current=true],#clean[aria-pressed=true]{background:#302a49;color:var(--accent)}
-#clean{font-size:14px}
-#stage{isolation:isolate;position:relative;aspect-ratio:1672/941;background:#15152f;box-shadow:0 0 0 1px #464062,0 16px 50px #03031257}
-img,#hotspots,svg{position:absolute;inset:0;width:100%;height:100%}
-svg{pointer-events:none}
-#hotspots button{position:absolute;transform:translate(-50%,-50%);color:white;font:bold clamp(13px,2vw,26px) monospace;background:transparent;border:0;padding:0;border-radius:5px;text-shadow:0 2px 3px #100b2b}
-#hotspots button:hover,#hotspots button:focus-visible{box-shadow:inset 0 0 0 3px var(--accent);background:#fff1}
-#hotspots button.taken{background:#112953df;box-shadow:inset 0 0 0 2px #58cdc7}
-#hotspots button.last{box-shadow:inset 0 0 0 3px white;background:#137a71ec}
-#hotspots button.lit{background:#ffe1993d;box-shadow:0 0 16px #ffcb55,inset 0 0 0 3px #ffe6ac}
-#hotspots button.portal:hover{box-shadow:inset 0 0 0 2px var(--accent);border-radius:45% 45% 4px 4px}
-.foot{padding:18px 0 14px;min-height:92px}
-h1{margin:0;font-size:21px;letter-spacing:-.5px}
-#count{font:600 14px monospace;letter-spacing:0;margin-left:10px;color:var(--accent)}
-p{margin:4px 0 0;color:var(--muted);font-size:15px}
-.tools{flex-shrink:0;gap:8px;font-size:14px}
-.main-action{background:var(--accent);border-color:transparent;color:#18142d;font-weight:650}
-footer{border-top:1px solid #383350;padding:12px 0;color:#a8a1c3;font:12px/1.5 monospace;flex-wrap:wrap}
-footer a:first-of-type{color:var(--accent);font-weight:bold}
-footer a{color:inherit;text-underline-offset:3px}
-[hidden]{display:none!important}
-@media(max-width:780px){
- main{width:96%}
- header, .foot{flex-wrap:wrap;gap:8px}
- header{padding:8px 0}nav{order:3;justify-content:space-between;width:100%}nav button{padding:8px}
- .foot{padding:14px 5px}.tools{width:100%;justify-content:flex-end}.tools button{flex-grow:1}
- h1{font-size:19px}footer{font-size:11px}#clean{margin-right:4px}
-}
-</style>
+<title>GitVerse · Los ecos de Bit</title>
+<link rel="stylesheet" href="escenarios.css">
+<link rel="preload" as="image" href="bit-pasos.svg" media="(prefers-reduced-motion: no-preference)">
 <main>
 <header>
 <div class="brand"><span class="bit"></span>GitVerse</div>
@@ -58,138 +15,43 @@ footer a{color:inherit;text-underline-offset:3px}
 </header>
 <div id="stage">
 <img id="art" alt="" draggable="false">
-<svg viewBox="0 0 1672 941" aria-hidden="true"><polyline id="trail" points="" stroke="#9bfff6" stroke-width="7" opacity=".9" stroke-linecap="round" fill="none"/></svg>
+<svg id="effects" viewBox="0 0 1672 941" aria-hidden="true">
+ <defs>
+  <linearGradient id="threshold" x2="0" y2="1">
+   <stop stop-color="#231b49"/><stop offset="1" stop-color="#100d27"/>
+  </linearGradient>
+ </defs>
+ <!-- El arco de regreso ocupa la entrada del tablero en ambos mundos. -->
+ <g id="gate" transform="translate(692 693) scale(4)" shape-rendering="crispEdges">
+  <path fill="#171330" d="M2 42h4V15h3V9h5V5h7V2h30v3h7v4h5v6h3v27h4v8h-5v3H7v-3H2Z"/>
+  <path fill="#574877" d="M5 43h3V16h3v-6h5V7h6V4h28v3h6v3h5v6h3v27h3v6h-5v2H10v-2H5Z"/>
+  <path fill="url(#threshold)" d="M12 45V17h3v-5h6V9h30v3h6v5h3v28Z"/>
+  <path fill="var(--accent)" d="M10 42V17h2v-5h4V9h6V7h28v2h6v3h4v5h2v25h-2V19h-2v-5h-4v-3h-5V9H23v2h-5v3h-4v5h-2v23ZM6 45h60v2H6Z"/>
+  <path fill="#aea2cf" d="M9 25h3v11H9zM60 25h3v11h-3zM21 48h30v2H21z"/>
+  <path fill="var(--accent)" opacity=".72" d="M24 18h6v6h-2v2h2v2h2v2h3v-7h2v7h3v-2h2v-2h2v-2h-2v-6h6v6h-2v3h-2v2h-2v2h-2v1h-3v6h2v5h-6v-5h2v-6h-3v-1h-2v-2h-2v-2h-2v-3h-2Z"/>
+  <path fill="#fff8dc" d="M35 3h2v2h2v2h-2v2h-2V7h-2V5h2zM17 34h1v1h-1zM52 26h1v1h-1zM22 15h1v1h-1zM46 36h1v1h-1z"/>
+ </g>
+ <polyline id="trail" points="" stroke="var(--accent)" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+</svg>
 <div id="hotspots"></div>
+<div id="walker" aria-hidden="true" hidden><i></i></div>
+<div id="recording" hidden><i></i><span id="mode"></span></div>
+<div id="tape" aria-hidden="true" hidden></div>
 </div>
 <section class="foot">
-<div aria-live="polite">
+<div class="caption" aria-live="polite" aria-atomic="true">
 <h1><span id="title"></span><span id="count"></span></h1>
 <p id="message"></p>
 </div>
 <div class="tools">
 <button id="back"></button>
+<button id="replay" hidden>Repetir eco</button>
 <button id="redo">Reiniciar</button>
 <button id="go" class="main-action"></button>
 </div>
 </section>
 <footer><span>GITVERSE · ESTUDIO DE ESCENARIOS 01</span><a href="interfaz.html">Probar el último compás →</a><a id="full">Abrir imagen ↗</a></footer>
 </main>
-<script>
-'use strict';
-const el=id=>document.getElementById(id);
-const scenes=[
- ['umbral','Umbral · El encuentro','#c5afff','Bit y los dos ecos ante la puerta en el observatorio.'],
- ['rebobina','Rebobina · El eco ámbar','#ffcb55','Sala arcade con una estrella y una luna arriba, una nota y un rayo abajo.'],
- ['altacielo','Altacielo · El eco cian','#70f4d5','Quince losetas entre las nubes. Une el centro inferior con el centro superior.']
-];
-const labels=['Estrella','Luna','Nota','Rayo'], score=[0,2,3,1,0];
-const pads=[[670,454],[1004,454],[660,633],[1014,633]];
-const sky=[343,471,611].flatMap((y,r)=>Array.from({length:5},(_,c)=>[836+(c-2)*[172,184,197][r],y]));
-const nav=[...document.querySelectorAll('nav button')];
-const mission=Number(new URLSearchParams(location.search).get('mision'));
-const embedded=window.parent!==window&&(mission===1||mission===2);
-if(embedded){
- document.querySelector('header').hidden=true;
- document.querySelector('footer').hidden=true;
-}
-let scene=0,clean=false,beat=0,path=[],hint=false,timer=0;
-const solved=()=>scene===1?beat===score.length:scene===2&&path.length===15&&path.at(-1)===2;
-function target([x,y],w,h,name,fn){
- const b=document.createElement('button');
- b.style.cssText='left:'+x/16.72+'%;top:'+y/9.41+'%;width:'+w/16.72+'%;height:'+h/9.41+'%';
- b.setAttribute('aria-label',name); b.title=name; b.onclick=fn;
- el('hotspots').append(b);return b
-}
-function openScene(index){
- scene=index; hint=scene===1&&beat===0; clearTimeout(timer);
- const [file,title,accent,alt]=scenes[index];
- document.documentElement.style.setProperty('--accent',accent);
- nav.forEach((b,i)=>b.setAttribute('aria-current',String(i===scene)));
- el('art').src=file+'-v1.png';el('art').alt=alt;el('full').href=file+'-v1.png';
- el('title').textContent=title;el('hotspots').replaceChildren();
- if(scene===0){
-   target([394,212],290,278,'Entrar en Rebobina',()=>openScene(1)).className='portal';
-   target([1273,211],302,280,'Entrar en Altacielo',()=>openScene(2)).className='portal';
- }else if(scene===1){
-   pads.forEach((point,i)=>target(point,192,118,labels[i],()=>play(i)))
- }else{
-   sky.forEach((point,i)=>target(point,150,92,'Fila '+(1+Math.floor(i/5))+' columna '+(i%5+1),()=>step(i)))
- }
- draw()
-}
-function draw(note=''){
- const buttons=[...el('hotspots').children],won=solved();
- el('hotspots').hidden=clean;el('trail').setAttribute('points','');
- el('back').hidden=clean||won;el('redo').hidden=clean||!scene;el('go').hidden=clean;
- el('count').textContent='';el('back').disabled=false;
- if(clean){el('message').textContent=scenes[scene][3];return}
- if(scene===0){
-   el('message').textContent='Escena final de referencia. Entra por un arco lateral para probar su puzle.';
-   el('back').textContent='Ir al pasado';el('go').textContent='Ir al futuro';
-   return
- }
- el('go').textContent=won?(embedded?'Llevar eco a Umbral':scene===1?'Probar Altacielo':'Probar Rebobina'):'Volver a Umbral';
- let message;
- if(scene===1){
-   el('back').textContent=hint?'Ocultar pista':'Ver secuencia';
-   el('count').textContent=beat+' / '+score.length;
-   message=won?'La cinta está completa. El eco ámbar llega en el primer tiempo.':
-     hint?'Pisa las placas en orden. '+score.map((id,n)=>n===beat?'['+labels[id]+']':labels[id]).join(' → '):
-     'Pulsa las placas de memoria. Empieza por la estrella. Usa «Ver secuencia» para consultar la cinta.';
-   buttons.forEach((b,i)=>b.classList.toggle('lit',won||(hint&&score[beat]===i)));
- }else{
-   el('back').textContent='Deshacer';el('back').disabled=path.length===0;
-   el('count').textContent=path.length+' / 15';
-   message=won?'Puente completo. El eco cian llega en el tercer tiempo.':
-     'Empieza en la loseta verde de abajo. Pisa las 15 una vez, sin diagonales, y termina bajo el cristal.';
-   el('trail').setAttribute('points',path.map(i=>sky[i].join(',')).join(' '));
-   buttons.forEach((b,i)=>{
-     const n=path.indexOf(i);
-     b.textContent=n<0?'':n+1;
-     b.classList.toggle('taken',n>=0);b.classList.toggle('last',i===path.at(-1));
-     b.setAttribute('aria-pressed',String(n>=0));
-   })
-   if(!won&&path.length&&!sky.some((_,i)=>legal(i)&&(i!==2||path.length===14)))message='El camino se cerró. Deshaz uno o varios pasos para explorar otra ruta.';
- }
- el('message').textContent=note||message;
-}
-function legal(i){
- if(!path.length)return i===12;
- const last=path.at(-1);
- return !path.includes(i)&&Math.abs(i%5-last%5)+Math.abs(Math.floor(i/5)-Math.floor(last/5))===1
-}
-function step(i){
- if(solved())return;
- if(!legal(i))return draw(!path.length?'Empieza en el rombo verde del centro inferior.':'Prueba con una loseta vecina sin número, en vertical u horizontal.');
- if(i===2&&path.length<14)return draw('Reserva la loseta bajo el cristal para el paso 15.');
- path.push(i);draw()
-}
-function play(i){
- if(solved())return;
- clearTimeout(timer);
- if(score[beat]!==i)return draw('Esa nota no encaja. Conservas los aciertos. Puedes consultar la cinta.');
- beat++;draw();
- const b=el('hotspots').children[i];b.classList.add('lit');
- timer=setTimeout(()=>b.classList.toggle('lit',solved()||(hint&&score[beat]===i)),250)
-}
-nav.forEach((b,i)=>b.onclick=()=>openScene(i));
-el('clean').onclick=()=>{
- clean=!clean; el('clean').textContent=clean?'Explorar':'Solo arte';
- el('clean').setAttribute('aria-pressed',String(clean)); draw()
-};
-el('go').onclick=()=>{
- if(embedded){
-   const steps=solved()?(scene===1?score:path):null;
-   window.parent.postMessage({event:'gitverse-eco',steps},'*');
- }else openScene(!scene?2:solved()?3-scene:0);
-};
-el('back').onclick=()=>{
- if(!scene)return openScene(1);
- if(scene===1)hint=!hint;
- else path.pop();
- draw()
-};
-el('redo').onclick=()=>{clearTimeout(timer);if(scene===1)beat=0;else path=[];hint=scene===1;draw()};
-openScene(embedded?mission:0);
-</script>
+<script src="recorrido.js"></script>
+<script src="escenarios.js"></script>
 </html>

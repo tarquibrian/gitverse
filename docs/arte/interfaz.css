@@ -202,7 +202,7 @@ dialog p{white-space:pre-line;overflow-wrap:anywhere;margin:10px 0 19px}
 #exit span{background:#ffda84;color:#352441;border-color:#ffefbc;font-weight:750}
 #arcade{left:23.5%}
 #city{left:76%;color:var(--teal)}
-#puzzle{padding:0;width:min(96vw,1100px);max-width:none;background:#100e21}
+#puzzle{padding:0;width:min(96vw,1100px,max(580px,calc((92svh - 135px)*1.77)));max-width:none;max-height:94svh;background:#100e21}
 #puzzle iframe{border:0;display:block;width:100%;height:min(87svh,calc(55vw + 178px),815px)}
 h2{font-size:20px;margin:4px 0}
 [hidden]{display:none!important}

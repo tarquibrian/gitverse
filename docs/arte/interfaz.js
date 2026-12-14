@@ -69,8 +69,11 @@ function visit(i){
    return;
  }
  epoch=i;
- frame.src='escenarios.html?mision='+(i+1);
+ const url=new URL(frame.dataset.src,location.href);
+ url.searchParams.set('mision',i+1);
+ frame.src=url.href;
  puzzle.showModal();
+ frame.focus();
 }
 function nombreAccion(lugar){
  if(lugar==='center')return git.canMix?'Abrir compás':'Ver mapa';
@@ -95,10 +98,15 @@ function interactuar(lugar){
    'Entra en '+mundo+' y graba un eco para que ocupe mi lugar.';
  modal('Placa '+voz,'Cuando me alejo, mi luz se apaga. Para volver a casa necesito que las dos placas sigan encendidas mientras cruzo la puerta.\n\n'+estado);
 }
-puzzle.onclose=()=>{frame.removeAttribute('src')};
+puzzle.onclose=()=>{frame.removeAttribute('src');frame.style.removeProperty('height')};
 window.addEventListener('message',e=>{
  const sameOrigin=e.origin===location.origin||(location.protocol==='file:'&&e.origin==='null');
- if(!puzzle.open||e.source!==frame.contentWindow||!sameOrigin||e.data?.event!=='gitverse-eco')return;
+ if(!puzzle.open||e.source!==frame.contentWindow||!sameOrigin)return;
+ if(e.data?.event==='gitverse-alto'&&Number.isFinite(e.data.height)){
+   frame.style.height=Math.max(180,Math.min(e.data.height,1200))+'px';
+   return;
+ }
+ if(e.data?.event!=='gitverse-eco')return;
  puzzle.close();
  if(e.data.steps)take(epoch,e.data.steps);
 });

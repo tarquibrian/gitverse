@@ -23,6 +23,9 @@ ASSETS = (
     "partida.js",
     "verificacion.js",
     "escenarios.html",
+    "escenarios.css",
+    "escenarios.js",
+    "recorrido.js",
     "umbral-v1.png",
     "umbral-fondo-v1.png",
     "rebobina-v1.png",
@@ -36,16 +39,19 @@ def panel_assets(api):
     directory = Path("docs/arte")
     versioned = {}
     generated = {}
-    # Procesar primero la ilustración permite que cambiarla invalide también el CSS.
-    for name in ("cartas.svg", "bit-pasos.svg", "interfaz.css", *(f for f in ASSETS if f.endswith(".js"))):
-        data = (ROOT / directory / name).read_bytes()
-        if name == "interfaz.css":
-            for image, url in versioned.items():
-                data = data.replace(f"url({image})".encode(), f"url({url})".encode())
-        generated[directory / name] = data
-        versioned[name] = f"{name}?v={sha256(data).hexdigest()[:12]}"
+    # Resolver las dependencias de cada página antes de calcular su versión.
+    for suffix in (".svg", ".js", ".css"):
+        for name in ASSETS:
+            if not name.endswith(suffix):
+                continue
+            data = (ROOT / directory / name).read_bytes()
+            if suffix == ".css":
+                for image, url in versioned.items():
+                    data = data.replace(f"url({image})".encode(), f"url({url})".encode())
+            generated[directory / name] = data
+            versioned[name] = f"{name}?v={sha256(data).hexdigest()[:12]}"
 
-    for page in (Path("index.html"), directory / "interfaz.html"):
+    for page in (directory / "escenarios.html", directory / "interfaz.html", Path("index.html")):
         text = (ROOT / page).read_text(encoding="utf-8")
         if page.name == "interfaz.html" and api:
             marker = 'name="gitverse-api" content=""'
@@ -56,6 +62,8 @@ def panel_assets(api):
         for name, url in versioned.items():
             text = text.replace(f'"{prefix}{name}"', f'"{prefix}{url}"')
         generated[page] = text.encode("utf-8")
+        if page.name == "escenarios.html":
+            versioned[page.name] = f"{page.name}?v={sha256(generated[page]).hexdigest()[:12]}"
     return generated
 
 
