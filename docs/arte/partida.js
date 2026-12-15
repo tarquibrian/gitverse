@@ -34,15 +34,43 @@ function reproducir(partida, observar) {
   return git;
 }
 
-function clavePartida(libre) {
-  if (libre === 'aventura') return 'gitverse:aventura';
+function clavePartida(libre, numero = 1) {
+  if (libre === 'aventura') {
+    if (!Number.isSafeInteger(numero) || numero < 1) throw Error('Número de aventura inválido');
+    // El primer espacio conserva los guardados anteriores al selector.
+    return numero === 1 ? 'gitverse:aventura' : 'gitverse:aventura:' + numero;
+  }
   return libre ? 'gitverse:libre' : 'gitverse:practica';
 }
 
+function siguienteAventura(local) {
+  let numero = 1;
+  while (local.getItem(clavePartida('aventura', numero)) !== null) numero++;
+  return numero;
+}
+
+function aventurasGuardadas(local) {
+  const partidas = [];
+  for (let i = 0; i < local.length; i++) {
+    const coincidencia = /^gitverse:aventura(?::([1-9]\d*))?$/.exec(local.key(i));
+    if (!coincidencia) continue;
+    const numero = Number(coincidencia[1] || 1);
+    if (!Number.isSafeInteger(numero) || coincidencia[1] === '1') continue;
+    const partida = new Partida('aventura', () => local, numero);
+    if (partida.aviso || !partida.anterior) continue;
+    const {git} = partida;
+    const etapa = git.ready ? 'Puerta final' : git.busy ? 'Fusión en curso' :
+      git.base === null ? 'Patio del castillo' : 'Umbral';
+    partidas.push({numero, etapa, rama:git.name, commit:git.head, fecha:partida.fecha});
+  }
+  return partidas.sort((a,b) => b.fecha - a.fecha || b.numero - a.numero);
+}
+
 class Partida {
-  constructor(libre, almacenamiento = () => localStorage) {
+  constructor(libre, almacenamiento = () => localStorage, numero = 1) {
     const modo = libre === 'aventura' ? 'aventura' : libre ? 'libre' : 'practica';
-    this.clave = clavePartida(libre);
+    this.clave = clavePartida(libre, numero);
+    this.fecha = 0;
     this.datos = {version: 1, modo, id: Array.from(crypto.getRandomValues(new Uint8Array(16)),
       n => n.toString(16).padStart(2,'0')).join(''), acciones: []};
     this.git = new MotorGit({libre: modo === 'libre', aventura: modo === 'aventura'});
@@ -58,12 +86,13 @@ class Partida {
     }
     if (this.anterior === null) return;
     try {
-      const {datos, ensayo, salidas} = JSON.parse(this.anterior);
+      const {datos, ensayo, salidas, fecha} = JSON.parse(this.anterior);
       if (datos.modo !== modo) throw Error();
       const git = reproducir(datos);
       if (ensayo !== null && (!git.canMix || !esCompas(ensayo))) throw Error();
       this.git = git;
       this.datos = datos;
+      this.fecha = Number.isFinite(fecha) ? fecha : 0;
       this.ensayo = ensayo;
       if (git.aventura && salidas && typeof salidas === 'object') {
         for (const [rama,p] of Object.entries(salidas)) {
@@ -110,8 +139,10 @@ class Partida {
       }
       // Las coordenadas quedan fuera de datos.acciones y de la verificación.
       const salidas = this.git.aventura ? Object.fromEntries(this.salidas) : undefined;
-      const texto = JSON.stringify({datos: this.datos, ensayo: this.ensayo, salidas});
+      const fecha = Date.now();
+      const texto = JSON.stringify({datos: this.datos, ensayo: this.ensayo, salidas, fecha});
       this.local.setItem(this.clave, texto);
+      this.fecha = fecha;
       this.anterior = texto;
       this.aviso = '';
     } catch {
@@ -135,4 +166,4 @@ class Partida {
   }
 }
 
-if (typeof module !== 'undefined') module.exports = {Partida, reproducir, clavePartida};
+if (typeof module !== 'undefined') module.exports = {Partida, reproducir, clavePartida, siguienteAventura, aventurasGuardadas};

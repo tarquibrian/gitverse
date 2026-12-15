@@ -28,7 +28,7 @@ Aventura de puzles en pixel art para una persona, en español y en navegador de 
 
 La [demo pública en AWS Amplify](https://gitverse.amplify.app/) permite completar la misión y practicar el conflicto sin iniciar sesión. Ambos modos guardan su progreso por separado y verifican la solución en AWS al cruzar el portal. Quedan pendientes las pruebas con jugadores y el video de entrega.
 
-**Prueba local.** Desde el [inicio](index.html) puedes abrir tres partidas con guardados independientes.
+**Prueba local.** Desde el [inicio](index.html) puedes abrir tres modos con guardados independientes. «Nueva partida» usa un espacio libre de Aventura. «Continuar» elige entre los guardados de este navegador y conserva la partida anterior como Aventura 1. Las partidas se guardan desde la primera acción del mundo, al crear la llave.
 
 | Modo | Objetivo |
 | --- | --- |
@@ -325,7 +325,7 @@ flowchart LR
 ```
 
 1. **Distribución activa.** La aplicación `gitverse` de AWS Amplify sirve el [paquete estático](README.md#preparar-la-demo). El ZIP incluye `index.html` en la raíz y todos los recursos de la partida. La publicación es manual e independiente de GitHub.
-2. **Continuidad local.** [Partida](docs/arte/partida.js) guarda por modo una secuencia versionada de acciones válidas y el ensayo del compás por separado. Al abrir, reproduce las acciones desde el estado inicial. Se recupera la última toma llevada a Umbral. Si la partida está dañada o el navegador bloquea el almacenamiento, el juego avisa y permite seguir. Al detectar cambios desde otra pestaña, pide recargar para proteger el avance más reciente.
+2. **Continuidad local.** [Partida](docs/arte/partida.js) guarda por modo y número de aventura una secuencia versionada de acciones válidas y el ensayo del compás por separado. Al abrir, reproduce las acciones desde el estado inicial. Se recupera la última toma llevada a Umbral. Si la partida está dañada o el navegador bloquea el almacenamiento, el juego avisa y permite seguir. Al detectar cambios desde otra pestaña, pide recargar para proteger el avance más reciente.
 3. **Verificación del aprendizaje.** En el [paquete con API](README.md#publicar-con-validación-en-aws), al cruzar se envían a [API Gateway y Lambda](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html) la versión, modo, identificador aleatorio y acciones de la partida. El [cliente](docs/arte/verificacion.js) sustituye nombres libres por etiquetas y mensajes de commit por texto fijo. Excluye borradores, consultas y entradas inválidas. La [función](api/validar.cjs) valida formato y tamaño, reconstruye las rutas, las operaciones de Git y la partitura, y exige `ready`. Nunca ejecuta una shell. Devuelve si la solución es válida, qué tipo de integración llegó a `main` y qué conceptos se practicaron. Esto comprueba la coherencia del recorrido, sin identificar al jugador ni medir su comprensión.
 4. **Fallo de red.** El juego conserva el resumen local, indica «Validación pendiente» y permite reintentar con el mismo identificador. Una secuencia rechazada se distingue de un servicio inaccesible. Solo una respuesta válida para esa partida recibe el estado «Verificada».
 5. **Ampliación si sobra tiempo.** DynamoDB guardaría únicamente el identificador y el resumen de un resultado verificado, con [escritura condicional](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html) para evitar duplicados. La recuperación de la partida queda en el navegador.

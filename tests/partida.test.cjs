@@ -1,10 +1,12 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const {Partida} = require('../docs/arte/partida.js');
+const {Partida, siguienteAventura, aventurasGuardadas} = require('../docs/arte/partida.js');
 
 function navegador() {
   const memoria = new Map();
   const local = {
+    get length(){return memoria.size},
+    key: i => [...memoria.keys()][i],
     getItem: k => memoria.get(k) ?? null,
     setItem: (k,v) => memoria.set(k,v),
     removeItem: k => memoria.delete(k)
@@ -133,4 +135,43 @@ test('permite jugar sin almacenamiento o sin cuota', () => {
     p.ejecutar(['git','git merge main']);
     assert.ok(p.git.busy && p.aviso);
   }
+});
+
+test('Nueva partida conserva el guardado original y continuar identifica cada aventura', () => {
+  const {local, abrir} = navegador();
+  assert.equal(siguienteAventura(local), 1);
+  const anterior = abrir('aventura');
+  anterior.ejecutar(['nucleo']);
+  anterior.ejecutar(['git','git add .']);
+  anterior.ejecutar(['git','git commit -m Llave']);
+  anterior.ejecutar(['git','git switch -c onda']);
+  const antiguo = JSON.parse(local.getItem('gitverse:aventura'));
+  delete antiguo.fecha;
+  local.setItem('gitverse:aventura', JSON.stringify(antiguo));
+  const numero = siguienteAventura(local);
+  assert.equal(numero, 2);
+  const nueva = new Partida('aventura', () => local, numero);
+  assert.equal(nueva.git.base, null);
+  nueva.ejecutar(['nucleo']);
+  assert.ok(nueva.fecha > 0);
+  assert.equal(nueva.datos.fecha, undefined);
+  assert.deepEqual(aventurasGuardadas(local), [
+    {numero:2, rama:'main', commit:0, etapa:'Patio del castillo', fecha:nueva.fecha},
+    {numero:1, rama:'onda', commit:1, etapa:'Umbral', fecha:0}
+  ]);
+  assert.deepEqual(new Partida('aventura', () => local, 2).git, nueva.git);
+  assert.ok(nueva.reiniciar());
+  assert.equal(siguienteAventura(local), 2);
+  assert.deepEqual(abrir('aventura').git, anterior.git);
+});
+
+test('El selector ignora otros modos y reserva los espacios dañados sin sobrescribirlos', () => {
+  const {local, abrir} = navegador();
+  abrir(true).ejecutar(['git','git branch otra']);
+  local.setItem('gitverse:aventura','{');
+  local.setItem('gitverse:tutorial:aventura:2','git');
+  local.setItem('gitverse:aventura:3',local.getItem('gitverse:libre'));
+  assert.deepEqual(aventurasGuardadas(local), []);
+  assert.equal(siguienteAventura(local), 2);
+  assert.equal(local.getItem('gitverse:aventura'), '{');
 });

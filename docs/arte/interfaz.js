@@ -3,16 +3,30 @@ const $=id=>document.getElementById(id);
 const parametros=new URLSearchParams(location.search);
 const aventura=parametros.has('aventura');
 const libre=aventura||parametros.has('libre');
-const partida = new Partida(aventura?'aventura':libre);
+function elegirAventura(){
+ if(!aventura)return 1;
+ if(!parametros.has('nueva')){
+   const n=Number(parametros.get('partida'));
+   return Number.isSafeInteger(n)&&n>0?n:1;
+ }
+ let numero;
+ try{numero=siguienteAventura(localStorage)}catch{return 1}
+ // Al recargar se reanuda este espacio en vez de pedir otro.
+ const destino='?aventura&partida='+numero;
+ try{history.replaceState(null,'',destino)}catch{location.replace(destino)}
+ return numero;
+}
+const numeroAventura=elegirAventura();
+const partida = new Partida(aventura?'aventura':libre,undefined,numeroAventura);
 const git = partida.git;
 // El commit de entrada es el punto de reanudación dentro del castillo.
 let patio=aventura&&git.base===null;
 const acceso=()=>accesoSuelo(git,patio,paseo.zona);
 const sonido=controlSonido($('sound'));
-const claveGuia=aventura?'gitverse:tutorial:aventura':'gitverse:tutorial:v1';
+const claveGuia=aventura?partida.clave.replace('gitverse:','gitverse:tutorial:'):'gitverse:tutorial:v1';
 let fase=null;
 if(libre){
- try{fase=localStorage.getItem(claveGuia)}catch{ /* Guía disponible durante la sesión. */ }
+ try{if(!aventura||partida.anterior)fase=localStorage.getItem(claveGuia)}catch{ /* Guía disponible durante la sesión. */ }
  if(!['placa','git','libre'].includes(fase))fase=partida.datos.acciones.length?'libre':'inicio';
  if(fase==='placa'&&partida.datos.acciones.length)fase='git';
 }
@@ -79,11 +93,13 @@ function modal(title,body,accept='',fn,resumen=null){
 $('accept').onclick=()=>{$('dialog').close();onAccept?.()};
 $('close').onclick=()=>$('dialog').close();
 function estadoGuardado(){
- $('saved').textContent=partida.aviso||(partida.anterior?'✓ Guardado en este navegador':'Guardado automático');
+ $('saved').textContent=partida.aviso||((aventura?'Aventura '+numeroAventura+' · ':'')+
+   (partida.anterior?'✓ Guardado en este navegador':'Guardado automático'));
  $('saved').classList.toggle('warning',!!partida.aviso);
 }
 function reiniciar(){
- const detalle='Se borrará solo esta partida. Los otros modos conservarán sus avances.';
+ const detalle=aventura?'Se borrará solo la aventura '+numeroAventura+'. Las demás partidas se conservarán.':
+   'Se borrará solo esta partida. Los otros modos conservarán sus avances.';
  modal('¿Reiniciar la partida?',detalle,'Reiniciar',()=>{
    if(partida.reiniciar()){
      if(libre)guardarFase(null);
