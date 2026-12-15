@@ -59,6 +59,8 @@ La [versión local](index.html) ofrece tres partidas independientes. La [demo p�
 
 **Nueva partida** empieza en el patio sin borrar aventuras anteriores. La primera vez que creas la llave se guarda la aventura en este navegador. **Continuar** abre la única aventura guardada o permite elegir una por su número, escenario, rama y commit. El guardado de versiones anteriores aparece como Aventura 1. El botón ↻ pide confirmación y reinicia solo la partida abierta.
 
+**Historia de Bit.** En «Aprender con Bit», las viñetas cuentan por qué necesita la llave y cómo dos ramas pueden reunir la canción que lo guía a casa. Elige «Saltar» o pulsa Esc para pasar a la acción. Puedes releer una escena desde **? → Historia de Bit**. «Jugar sin guía» omite las viñetas automáticas después del patio.
+
 ### Tu primera partida
 
 1. **Abre el castillo.** En el patio, toca «Resolver cerradura» o acércate a la puerta y pulsa **E**. Gira las tres piezas hasta iluminar los dos sellos. Pulsa «Crear llave». En la plataforma dorada, ejecuta «Preparar» y «Anclar» para guardar la llave (`nucleo.txt`) en `main`. Elige «Entrar al castillo».

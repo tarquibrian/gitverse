@@ -6,6 +6,7 @@ const pista = require('../docs/arte/guia.js');
 const resumen = require('../docs/arte/desenlace.js');
 const {paraVerificar} = require('../docs/arte/verificacion.js');
 const {handler} = require('../api/validar.cjs');
+const {capitulosDisponibles} = require('../docs/arte/relato.js');
 const {accesoSuelo,zonaDeJuego,lugares,suelo} = require('../docs/arte/paseo.js');
 
 const rutas = ['ambar.ruta','cian.ruta'];
@@ -211,4 +212,24 @@ test('Git admite confirmar en main, la misión pide grabaciones de dos líneas i
   cmd('switch main');cmd('merge copia');
   if(g.busy){hacer('compas',[1,1]);guardar()}
   assert.ok(g.ready);
+});
+
+for(const primera of [0,1])test('La historia respeta el orden de las salas y los avances guardados · '+rutas[primera],()=>{
+  const {inicio,cmd,grabar,abrir,g,hacer,guardar,p}=aventura();
+  const episodios=()=>capitulosDisponibles(abrir().git,[]);
+  assert.deepEqual(capitulosDisponibles(g,[]),['patio']);
+  inicio();
+  assert.deepEqual(episodios(),['patio','umbral']);
+  cmd('switch -c una');grabar(primera);
+  assert.deepEqual(episodios(),['patio','umbral',primera?'city':'arcade']);
+  cmd('switch -c otra main');grabar(1-primera);
+  assert.deepEqual(episodios(),['patio','umbral','arcade','city']);
+  cmd('merge una');
+  assert.equal(episodios().at(-1),'mezcla');
+  hacer('compas',[2,2]);guardar();
+  assert.equal(episodios().at(-1),'mezcla');
+  cmd('switch main');cmd('merge otra');
+  const antes=JSON.stringify(p.datos);
+  assert.deepEqual(capitulosDisponibles(g,['patio','city','ajeno']),['patio','umbral','arcade','city','mezcla','casa']);
+  assert.equal(JSON.stringify(p.datos),antes);
 });

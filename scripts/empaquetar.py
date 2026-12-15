@@ -19,6 +19,7 @@ ASSETS = (
     "bit-pasos.svg",
     "guia.js",
     "tutorial.js",
+    "relato.js",
     "desenlace.js",
     "sonido.js",
     "paseo.js",

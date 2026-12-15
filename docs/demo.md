@@ -14,7 +14,7 @@ node --test --test-reporter=spec tests/demo.test.cjs
 
 ## 0:00–0:22 · La puerta
 
-**En pantalla** — Elige «Empezar aventura» y «Aprender con Bit». Toca «Resolver cerradura» en el patio. Pulsa **2 · 2 · 1 · 3 · 3** para conectar las dos salidas. Pulsa «Crear llave» y, en la plataforma dorada, confirma `nucleo.txt` con «Preparar» y «Anclar». Elige «Entrar al castillo».
+**En pantalla** — Elige «Nueva partida» y «Aprender con Bit». Toca «Resolver cerradura» en el patio. Pulsa **2 · 2 · 1 · 3 · 3** para conectar las dos salidas. Pulsa «Crear llave» y, en la plataforma dorada, confirma `nucleo.txt` con «Preparar» y «Anclar». Elige «Entrar al castillo». Avanza con «Siguiente» para mostrar el poder de Bit. Usa «Saltar» en las viñetas posteriores para mantener el ritmo de la demo.
 
 > ¿Alguna vez cambiaron de rama y pensaron que habían perdido su trabajo? Soy Brian. Creé GitVerse para que quienes empiezan con Git puedan ver dónde quedó. Bit tiene el poder de crear líneas paralelas. El primer commit abre el castillo y será el punto de partida de las dos ramas.
 

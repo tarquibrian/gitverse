@@ -1,6 +1,6 @@
 # GitVerse
 
-**Especificación local v1.2 · El castillo y las plataformas · 14 de diciembre de 2026**
+**Especificación local v1.3 · Las aventuras de Bit · 14 de diciembre de 2026**
 
 Aventura de puzles en pixel art para una persona, en español y en navegador de escritorio. Duración objetivo de 8 a 12 minutos. El jugador aprende las reglas de Git al explorar las consecuencias de sus decisiones. Puede empezar y terminar con cartas, usar la terminal desde la primera plataforma o combinar ambas a su ritmo.
 
@@ -68,9 +68,13 @@ Bit es una pequeña estrella con bufanda naranja. Tras abrir el castillo, Bit de
 
 **Líneas paralelas.** La carta «Abrir línea» sugiere un nombre editable y activa «Viajar al crear». Al entrar en una rama nueva, Bit conserva su posición. Al moverse revela la silueta de la rama que dejó. Puedes entrar en cualquiera de las dos salas. Cuando vuelves con una toma, «Dejar mi eco» te lleva a la placa y aplica la grabación. También puedes llegar caminando y pulsar E.
 
+**Historia de Bit.** La canción que guía a Bit a casa se interrumpe en el patio. Cada [escena](docs/arte/relato.js) muestra qué observa y qué se le ocurre probar. En Umbral descubre que puede crear líneas paralelas desde la llave. Rebobina y Altacielo admiten ambos órdenes. Si surge un conflicto real, Bit relaciona las versiones de `pulso.txt` con el problema musical. Al sincronizar ambos ecos en `main`, reconoce la canción y puede cruzar.
+
+Las viñetas se muestran al descubrir cada escena con la guía activa. Se puede avanzar, retroceder o saltar. «? → Historia de Bit» permite repasar las escenas descubiertas incluso sin guía. Leer no mueve a Bit, no resuelve puzles y no genera comandos. El registro de lectura pertenece a cada aventura y se guarda fuera del historial de acciones.
+
 **Acompañamiento opcional.** La [guía](docs/arte/tutorial.js) usa los archivos y los ancestros de cada rama para sugerir el siguiente paso. «Ver misión» muestra qué grabaste, qué puedes colocar y qué conservan otras ramas. «Pista» explica la acción. «Ver cartas y terminal» mantiene las dos formas de practicar Git. En el modo libre, el tutorial enseña primero a pisar una placa y regresar al círculo.
 
-El navegador guarda la preferencia del tutorial aparte de las tres partidas. Las respuestas, las pistas y las pisadas quedan fuera del historial que valida el servidor. Reiniciar la aventura vuelve a ofrecer la introducción.
+El navegador guarda la preferencia del tutorial por separado para cada aventura y el modo libre. Las respuestas, las pistas y las pisadas quedan fuera del historial que valida el servidor. Reiniciar la aventura vuelve a ofrecer la introducción.
 
 Los objetivos en pantalla hablan de Bit y su mundo, por ejemplo «Deja un eco en la placa ámbar». Los nombres de Git se ven en las cartas y la terminal. Las instrucciones técnicas de este documento sirven para diseñar y comprobar la misión. La partida evita exigir al jugador que reproduzca una lista de comandos.
 

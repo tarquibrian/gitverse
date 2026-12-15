@@ -725,8 +725,6 @@ h2{font-size:20px;margin:4px 0}
 .adventure .plate.unlocked{opacity:1;fill-opacity:.1}
 .adventure .plate.stepped{fill-opacity:.38;stroke-width:7}
 .adventure #circleLesson.stepped{color:#ffe4a1;fill-opacity:.13;stroke-width:4}
-#story.adventure .story-scene{background-image:linear-gradient(transparent 75%,#1e1939),url(patio-v1.png)}
-#story.adventure .story-scene :is(.memory,span){display:none}
 #walking{display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding:14px calc(var(--pad) + 3px);min-height:66px}
 #walking span{flex:1 1 240px;color:var(--soft);font-size:14px}
 #walkTo{color:var(--teal);border-color:#548790}
@@ -739,3 +737,82 @@ h2{font-size:20px;margin:4px 0}
  #marker[data-place=entrada]{bottom:70%}
 }
 @media(prefers-reduced-motion:reduce){#world.unsealed #castleLight{transition:none}}
+
+/* Una viñeta usa el mismo decorado y el mismo Bit que la escena jugable. */
+#story.adventure{
+ --scene:url(umbral-fondo-v2.png);--accent:var(--lilac);
+ width:min(94%,584px);padding:14px;background:#191430;border-radius:14px;
+}
+#story[data-scene=patio]{--scene:url(patio-v1.png);--accent:var(--gold)}
+#story[data-scene=arcade]{--scene:url(rebobina-v1.png);--accent:var(--gold)}
+#story[data-scene=city]{--scene:url(altacielo-v1.png);--accent:var(--teal)}
+#story[data-scene=casa]{--accent:var(--teal)}
+#story.adventure .story-scene{
+ background:var(--scene) center 34% / cover;aspect-ratio:2.26;
+ border:2px solid #09061a;border-radius:6px;outline:1px solid #605487;
+}
+#story.adventure .story-scene :is(.memory,span),
+#story.adventure .story-copy>small{display:none}
+#story.adventure .story-scene .hero{top:95%;width:20%}
+.duet i{
+ position:absolute;width:11%;height:15%;top:63%;left:18%;
+ color:var(--gold);border:2px solid currentColor;background:#301d4c;
+ filter:drop-shadow(0 0 5px currentColor)
+}
+.duet i:before{margin:-20% auto 0;width:67%;height:auto;aspect-ratio:1}
+.duet i+i{left:71%;color:var(--teal)}
+#story[data-scene=casa] .duet:before{
+ content:"";position:absolute;left:44.8%;width:10.4%;bottom:58%;height:34%;border-radius:50% 50% 0 0;
+ background:linear-gradient(#fce6a7c7,#fff4ca);box-shadow:0 0 16px var(--gold)
+}
+@media(prefers-reduced-motion:no-preference){
+ .duet i{animation:cantar 1.32s ease-in-out infinite}
+ #story[data-scene=mezcla] .duet i+i{animation-delay:-.66s}
+ @keyframes cantar{0%,100%{opacity:1}50%{opacity:.48}}
+}
+#story[data-page="1"]:not([data-scene=casa],[data-scene=mezcla]) .story-scene{background-size:125%;background-position:center 48%}
+#story[data-page="1"] .story-scene .hero{width:24%}
+#story.adventure .story-copy{position:relative;padding:0 3px}
+#story.adventure h2{
+ position:absolute;bottom:100%;left:5px;font:700 clamp(13px,3vw,17px)/1.25 monospace;
+ background:#140f2df5;border:1px solid var(--accent);color:var(--accent);
+ padding:6px 10px;border-radius:4px;margin:0 0 23px;max-width:40%
+}
+#story.adventure .balloon{
+ position:relative;color:#251936;background:#fff3d8;padding:16px 19px;
+ border-radius:9px;border:2px solid #180f2b;box-shadow:0 0 0 2px #cfb797,0 4px 0 #080819;
+ min-height:112px;display:grid;align-content:center;gap:7px;margin-top:16px
+}
+#story.adventure .balloon:before{
+ content:"";position:absolute;top:-15px;left:calc(50% - 14px);width:28px;height:16px;background:#fff3d8;
+ clip-path:polygon(0 100%,0 75%,14% 75%,14% 50%,28% 50%,28% 25%,42% 25%,42% 0,58% 0,58% 25%,72% 25%,72% 50%,86% 50%,86% 75%,100% 75%,100% 100%)
+}
+#story.adventure p{color:inherit;font-size:clamp(15px,2vw,17px);margin:0;line-height:1.4;font-weight:550}
+#story.adventure #storyText:before{
+ content:"BIT";display:inline-block;margin-right:8px;padding:3px 7px;color:#fff3cf;
+ background:#57306a;font:800 13px monospace;letter-spacing:1.5px;border-radius:4px;vertical-align:2px
+}
+.comic-top,#pageButtons{display:flex;align-items:center;gap:10px}
+.comic-top{margin:0 2px 10px;justify-content:space-between;min-height:34px}
+.comic-top small{color:var(--accent);text-transform:uppercase}
+.comic-top select{min-width:0;font-size:14px;border-color:var(--accent);padding:5px 9px}
+#skipPages{font-size:14px;min-height:32px;padding:4px 10px}
+#pageButtons{margin:16px 0 3px;color:var(--soft);font:700 14px monospace}
+#prevPage{font-size:19px;line-height:1}
+#prevPage:disabled{opacity:.35;cursor:default}
+#nextPage{margin-left:auto;font:700 15px system-ui;min-height:40px}
+@media(max-width:580px){
+ #story.adventure{padding:10px}
+ #story.adventure .story-copy{padding:0 2px}
+ #story.adventure .balloon{padding:13px;min-height:152px}
+ #story.adventure h2{left:0;padding:4px 6px;font-size:12px;margin-bottom:21px}
+ #story.adventure:is([data-scene=mezcla],[data-scene=casa]) h2{bottom:100%;margin-bottom:clamp(90px,30vw,168px);max-width:70%}
+ .comic-top:has(select:not([hidden])) small{display:none}
+ #pageButtons{gap:6px}
+ #nextPage{padding:6px 9px;font-size:14px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #story.adventure[open] .hero{animation:idle 2s steps(16) infinite}
+ #pageButtons button,#skipPages{transition:scale 150ms ease-out}
+ #pageButtons button:enabled:active,#skipPages:active{scale:.96}
+}

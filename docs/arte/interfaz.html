@@ -224,17 +224,30 @@
 </dialog>
 <dialog id="puzzle" aria-label="Grabar un eco"><iframe data-src="escenarios.html" title="Puzle de la sala"></iframe></dialog>
 <dialog id="story" aria-labelledby="storyTitle" aria-describedby="storyText">
+ <div class="comic-top" hidden id="comicTop">
+  <small>✦ El último compás</small>
+  <select id="chapters" aria-label="Volver a leer una escena" hidden></select>
+  <button id="skipPages" hidden>Saltar</button>
+ </div>
  <div class="story-scene" aria-hidden="true">
   <div class="sprite memory amber"></div><div class="sprite memory cyan"></div>
   <div class="sprite hero"></div>
+  <div class="duet" hidden><i class="recording"></i><i class="recording"></i></div>
   <span class="arcade">Rebobina</span><span class="home">Casa</span><span class="city">Altacielo</span>
  </div>
  <div class="story-copy">
   <small>✦ &nbsp; UMBRAL &nbsp; / &nbsp; EL ÚLTIMO COMPÁS</small>
   <h2 id="storyTitle">¿Me ayudas a volver a casa?</h2>
-  <p id="storyText">Soy Bit. Para abrir la puerta del centro tengo que pisar <strong>las dos placas a la vez</strong>. ¡Pero se apagan cuando me alejo!</p>
-  <p id="storyPower">Cada portal abre un puzle. Resuélvelo para grabar un <strong>eco</strong>, una copia de mí que pisará una placa. Usa las cartas de Git para reunir los dos ecos.</p>
-  <div class="story-actions">
+  <div class="balloon" aria-live="polite" aria-atomic="true">
+   <p id="storyText">Soy Bit. Para abrir la puerta del centro tengo que pisar <strong>las dos placas a la vez</strong>. ¡Pero se apagan cuando me alejo!</p>
+   <p id="storyPower">Cada portal abre un puzle. Resuélvelo para grabar un <strong>eco</strong>, una copia de mí que pisará una placa. Usa las cartas de Git para reunir los dos ecos.</p>
+  </div>
+  <div id="pageButtons" hidden>
+   <button id="prevPage" aria-label="Viñeta anterior">←</button>
+   <span id="pageCount"></span>
+   <button id="nextPage" class="primary">Siguiente →</button>
+  </div>
+  <div id="storyModes" class="story-actions">
    <button id="learn" class="primary" autofocus>Aprender con Bit <span aria-hidden="true">→</span></button>
    <button id="skip">Jugar sin guía</button>
   </div>
@@ -297,6 +310,7 @@
 <script src="verificacion.js"></script>
 <script src="guia.js"></script>
 <script src="tutorial.js"></script>
+<script src="relato.js"></script>
 <script src="desenlace.js"></script>
 <script src="sonido.js"></script>
 <script src="paseo.js"></script>

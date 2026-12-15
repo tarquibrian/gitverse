@@ -48,8 +48,7 @@ if(aventura){
   }
   $('world').classList.add('adventure');
   $('story').classList.add('adventure');
-  $('storyText').innerHTML='Soy Bit. Mi camino a casa está dentro del <strong>castillo de Umbral</strong>. Primero, ayúdame a abrir la cerradura y guardar la llave en <strong>main</strong>.';
-  $('storyPower').innerHTML='Dentro puedo crear <strong>dos líneas paralelas</strong>. Cada puzle revela una plataforma. Allí usarás Git para guardar cada eco y reunirlos en la puerta final.';
+  $('comicTop').hidden=false;
   $('mode').textContent='Modo libre →';
   $('mode').href='?libre';
   $('roomPlan').querySelector('li:last-child span').textContent='Reúne ambas líneas en main y sincroniza las placas.';
@@ -59,6 +58,7 @@ if(aventura){
   document.querySelector('footer span').textContent='GITVERSE ✦ SILENCIO';
 }
 
+const relato=aventura?iniciarRelato(partida,aprendiendo,()=>paseo.parar()):null;
 const tabs=[...document.querySelectorAll('[data-tab]')];
 function compasActual(){
  const otra=git.busy&&!git.applied?git.nodes[git.refs.get(git.incoming)].beat:[];
@@ -128,8 +128,8 @@ $('help').onclick=()=>{
  $('practiceCore').hidden=!aventura;
  if(libre){
    $('accept').hidden=false;
-   $('accept').textContent='Historia y tutorial';
-   onAccept=presentacion;
+   $('accept').textContent=aventura?'Historia de Bit':'Historia y tutorial';
+   onAccept=aventura?relato.releer:presentacion;
  }
 };
 function presentacion(){
@@ -137,6 +137,7 @@ function presentacion(){
  $('storyNote').textContent=partida.datos.acciones.length?
    'La guía se adapta a tu partida. Conservarás tus avances.':
    'Muévete con las flechas, WASD o tocando el suelo. Puedes jugar solo con las cartas, sin escribir comandos.';
+ if(aventura)return relato.inicio(()=>guardarFase('libre'));
  $('story').showModal();
 }
 function elegirGuia(activar){
@@ -158,7 +159,10 @@ function elegirGuia(activar){
 $('learn').onclick=()=>elegirGuia(true);
 $('skip').onclick=()=>elegirGuia(false);
 $('story').oncancel=()=>{if(fase==='inicio')guardarFase('libre')};
-$('stopLesson').onclick=()=>aprendiendo()?elegirGuia(false):presentacion();
+$('stopLesson').onclick=()=>{
+ if(aventura||aprendiendo())elegirGuia(!aprendiendo());
+ else presentacion();
+};
 
 function preguntarPorEco(){
  const nombre=git.name;
@@ -234,6 +238,10 @@ function visit(i){
    modal('Recuperar una grabación','Ya encontraste este eco en otra historia. Puedes volver a grabar la misma toma en '+git.name+' o traer la historia con Reunir ecos.','Recuperar toma',()=>take(i,git.takes[i].split(',').map(Number)));
    return;
  }
+ if(aventura)return relato.visitar(i?'city':'arcade',()=>abrirSala(i));
+ abrirSala(i);
+}
+function abrirSala(i){
  epoch=i;
  sonido.tocar('entrar',epoch);
  puzzle.dataset.sala=i?'city':'arcade';
@@ -269,6 +277,7 @@ function interactuar(lugar){
      selected=suggest();
      show('cards');
      transicion($('room'),0,false);
+     relato.visitar('umbral');
      return;
    }
    if(acceso().panel)return show('cards');
@@ -702,6 +711,10 @@ function act(cmd) {
  else if(next!=='term')reportar(cmd,result);
  if(!error&&git.nodes.length===(aventura?3:2)&&/^git\s+commit\s/.test(cmd)&&guia().predecir)preguntarPorEco();
  if(view==='term')$('shell').scrollTop=$('shell').scrollHeight;
+ if(aventura&&!error&&!hayDialogo()){
+   if(conflict&&git.canMix)relato.visitar('mezcla');
+   else if(!abierta&&git.ready)relato.visitar('casa');
+ }
 }
 function cardValid(){
  if(selected==='commit'&&!$('arg').firstChild.value.trim()){
@@ -1151,6 +1164,10 @@ if(aventura||partida.datos.acciones.length)selected=suggest();
 show(partida.ensayo||(git.busy&&!git.applied&&git.canMix)?'beat':'cards');
 if(aprendiendo()&&guia().lugar)mostrarPlan(true);
 if(fase==='inicio')presentacion();
+else if(aventura&&!patio&&git.head===git.base&&git.refs.size===1&&git.nodes.length===2){
+ // También se puede recargar después de confirmar la llave y antes de cruzar.
+ relato.visitar('umbral');
+}
 function comprobarGuardado(){
  try{
    if(!partida.vigente()){
