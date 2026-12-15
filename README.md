@@ -8,11 +8,11 @@ GitVerse convierte esa duda en una aventura de pixel art para quienes empiezan c
 
 Proyecto individual para la hackathon **AWS desde Cero** de Código Facilito. Se juega en español desde un navegador de escritorio, sin cuenta ni instalación.
 
-![Inicio de GitVerse con Bit y sus dos ecos entre los portales de Umbral](docs/arte/inicio-v1.png)
+![Inicio de GitVerse con Bit y sus dos ecos entre los portales de Umbral](docs/arte/inicio-v2.png)
 
 ## Qué puedes descubrir jugando
 
-- **El origen de una rama importa.** En la [misión completa](https://gitverse.amplify.app/docs/arte/interfaz.html?libre), elige «Aprender con Bit». Tras tu primer commit en una rama propia, Bit te pide predecir qué heredará una rama creada desde `main`. Comprueba tu respuesta al cambiar de rama y busca el eco en el mapa.
+- **El origen de una rama importa.** En la [misión completa](https://gitverse.amplify.app/), elige «Nueva partida» y «Aprender con Bit». Tras tu primer commit en una rama propia, Bit te pide predecir qué heredará una rama creada desde `main`. Comprueba tu respuesta al cambiar de rama y busca el eco en el mapa.
 - **Una fusión puede ser válida y dejar la puerta cerrada.** En la [práctica de conflictos](https://gitverse.amplify.app/docs/arte/interfaz.html), las rutas ocupan archivos distintos, pero ambas ramas editaron la misma línea de `pulso.txt`. Puedes confirmar una mezcla desfasada. Para abrir la puerta tendrás que corregir el ritmo y guardar el cambio, sin repetir la fusión.
 
 ## Cómo funciona
@@ -51,19 +51,19 @@ La validación demuestra que la secuencia funciona. Para evaluar si alguien pued
 
 ## Jugar
 
-La [versión local](index.html) ofrece tres partidas independientes. La [demo pública](https://gitverse.amplify.app/) conserva la versión anterior con el recorrido libre y la práctica. El nuevo flujo todavía no está publicado.
+La [demo pública](https://gitverse.amplify.app/) tiene tres modos con guardados independientes. Si es tu primera vez, elige **Nueva partida** y luego **Aprender con Bit**.
 
-- **[Aventura](docs/arte/interfaz.html?aventura)**. Abre el castillo y crea dos líneas paralelas desde el commit de entrada.
-- **[Modo libre](docs/arte/interfaz.html?libre)**. Conserva las partidas de la aventura anterior. Permite completar todo en `main`.
-- **[Practicar un conflicto](docs/arte/interfaz.html)**. Empiezas con dos ramas divergentes. Usa «Reunir ecos» o `git merge main` y sincroniza las voces.
+- **[Aventura](https://gitverse.amplify.app/docs/arte/interfaz.html?aventura&nueva)**. Abre el castillo y crea dos líneas paralelas desde el commit de entrada.
+- **[Modo libre](https://gitverse.amplify.app/docs/arte/interfaz.html?libre)**. Conserva las partidas de la aventura anterior. Permite completar todo en `main`.
+- **[Practicar un conflicto](https://gitverse.amplify.app/docs/arte/interfaz.html)**. Empiezas con dos ramas divergentes. Usa «Reunir ecos» o `git merge main` y sincroniza las voces.
 
 **Nueva partida** empieza en el patio sin borrar aventuras anteriores. La primera vez que creas la llave se guarda la aventura en este navegador. **Continuar** abre la única aventura guardada o permite elegir una por su número, escenario, rama y commit. El guardado de versiones anteriores aparece como Aventura 1. El botón ↻ pide confirmación y reinicia solo la partida abierta.
 
 **Historia de Bit.** En «Aprender con Bit», las viñetas cuentan por qué necesita la llave y cómo dos ramas pueden reunir la canción que lo guía a casa. Elige «Saltar» o pulsa Esc para pasar a la acción. Puedes releer una escena desde **? → Historia de Bit**. «Jugar sin guía» omite las viñetas automáticas después del patio.
 
-**Diálogos en la versión local.** Bit parpadea y mueve la boca al ritmo de pequeños sonidos musicales. Para leer de inmediato, toca el texto o elige «Ver texto». Con el foco en la acción principal también puedes pulsar Enter o espacio. La página queda abierta hasta que decidas avanzar. Elige «Repetir» para volver a escucharla. Si al entrar todavía no se oye a Bit, ese toque permite al navegador iniciar el audio. El altavoz de la viñeta y **V** controlan el sonido de todo el juego. Con movimiento reducido, el texto aparece completo y Bit se queda en silencio.
+**Diálogos.** Bit parpadea y mueve la boca al ritmo de pequeños sonidos musicales. Para leer de inmediato, toca el texto o elige «Ver texto». Con el foco en la acción principal también puedes pulsar Enter o espacio. La página queda abierta hasta que decidas avanzar. Elige «Repetir» para volver a escucharla. Si al entrar todavía no se oye a Bit, ese toque permite al navegador iniciar el audio. El altavoz de la viñeta y **V** controlan el sonido de todo el juego. Con movimiento reducido, el texto aparece completo y Bit se queda en silencio.
 
-**Interfaz local.** La llave inicia una aventura y el diario abre las guardadas. El retrato de Bit cambia según la escena y las palabras resaltadas dan pistas. La tipografía de píxeles Umbral se incluye en el juego para leer las viñetas sin conexión. La terminal y los comandos usan letra monoespaciada. Para editar los glifos y regenerar las dos fuentes, consulta [el generador de Umbral](scripts/tipografia.py).
+**Interfaz.** La llave inicia una aventura y el diario abre las guardadas. El retrato de Bit cambia según la escena y las palabras resaltadas dan pistas. La tipografía de píxeles Umbral se incluye en el juego para leer las viñetas sin conexión. La terminal y los comandos usan letra monoespaciada. Para editar los glifos y regenerar las dos fuentes, consulta [el generador de Umbral](scripts/tipografia.py).
 
 ### Tu primera partida
 
@@ -91,7 +91,7 @@ Para volver a jugar el circuito sin modificar tu partida, abre **? → Practicar
 
 **Recorre Umbral.** Mueve a Bit con las flechas o WASD. También puedes tocar el suelo o elegir un arco para que camine hasta él y entre. Prueba a pisar una placa y alejarte. Tu luz se apaga al salir y necesitas un eco que la mantenga encendida. Pulsa **E** cerca de un objeto para interactuar.
 
-Visitar una sala conserva la rama en la que estás. En local, `git switch` conserva las ediciones compatibles y lo preparado. Si el viaje sobrescribiría tu trabajo, el juego señala el archivo y te quedas en tu rama.
+Visitar una sala conserva la rama en la que estás. El comando `git switch` conserva las ediciones compatibles y lo preparado. Si el viaje sobrescribiría tu trabajo, el juego señala el archivo y te quedas en tu rama.
 
 **Graba los ecos.** En cada puzle, toca un destino o pulsa **↑** o **W** para entrar desde el arco. Cada pulsación de las flechas o WASD mueve a Bit un paso.
 
@@ -130,7 +130,7 @@ La puerta se abre cuando las dos grabaciones suenan al mismo tiempo en la versi�
 
 **Lee el mapa.** Cada punto numerado representa un commit. En Aventura, «#0 Inicio» es la versión inicial y «#1 Llave» es el primer cambio que confirmaste en `main`. Toca un punto o selecciónalo con Tab y Enter para consultar su contenido sin cambiar de rama. El círculo blanco sigue marcando tu posición.
 
-**Explora el desenlace.** Cuando Bit vuelve a casa, elige un punto de la historia o usa las flechas del resumen para repasar los commits que llegaron a `main`, incluido «Silencio». Puedes ver en qué rama se creó cada uno y por qué Git pudo avanzar, combinar los cambios o pedirte una decisión. Recorrer el gráfico deja intacta tu partida. Si completaste la aventura sin resolver un conflicto, el cierre ofrece un enlace a la práctica.
+**Explora el desenlace.** Cuando Bit vuelve a casa, elige un punto de la historia o usa las flechas del resumen para repasar los commits que llegaron a `main`, desde «Inicio» en la aventura o «Silencio» en los otros modos. Puedes ver en qué rama se creó cada uno y por qué Git pudo avanzar, combinar los cambios o pedirte una decisión. Recorrer el gráfico deja intacta tu partida. Si completaste la aventura sin resolver un conflicto, el cierre ofrece un enlace a la práctica.
 
 **Continuar una partida.** La aventura, el modo libre y la práctica se guardan por separado en este navegador. Para conservar un eco, termina el puzle y llévalo a Umbral. Puedes cerrar la pestaña incluso durante un conflicto y retomar la mezcla desde el inicio. Si el navegador bloquea el guardado, aparece un aviso y puedes seguir jugando durante la sesión.
 
@@ -164,7 +164,11 @@ El script genera `dist/gitverse.zip` con `index.html` en la raíz y los recursos
 
 El 13 de diciembre de 2026 se publicó la [primera demo](https://github.com/tarquibrian/gitverse/commit/c07f349f65532731d24e58a8a8a4eec555d72c7b). Ese mismo día, el despliegue `0my6wo929c` incorporó el [guardado](https://github.com/tarquibrian/gitverse/commit/545565a) y la [validación](https://github.com/tarquibrian/gitverse/commit/e177f58). La aplicación `gitverse` usa un [ZIP precompilado](https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/deploy.html). Hacer push a GitHub solo actualiza el repositorio.
 
+El despliegue `2fj7d3vin6` del 15 de diciembre publica [la aventura del castillo con los diálogos de Bit](https://github.com/tarquibrian/gitverse/commit/a8425fc). Comprobamos en el sitio público que la aventura y la práctica terminan con «Verificada · Conflicto resuelto» y que una partida lineal en modo libre termina con «Verificada · Historia lineal».
+
 ### Publicar con validación en AWS
+
+> **Pendiente antes de la próxima actualización.** CloudFormation revirtió el cambio de `gitverse-validacion` al recibir un error de credencial temporal. Actualizamos directamente el código de Lambda con el verificador generado por la misma plantilla. La pila conserva la definición anterior. Antes de modificar la infraestructura, revisa la sesión de despliegue y sincroniza la pila con la plantilla generada para la versión activa.
 
 1. Revisa el plan, el saldo de créditos y los [avisos de uso](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/tracking-free-tier-usage.html). La API pública consume recursos. Los [límites de solicitudes](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-throttling.html) son aproximados y no fijan un presupuesto.
 2. Ejecuta `node api/infraestructura.cjs`. En CloudFormation, en Ohio (`us-east-2`), crea o actualiza la pila `gitverse-validacion` con `dist/gitverse-api.json`. Revisa los siete recursos y el rol de ejecución de Lambda sin políticas asociadas. Solo la ruta `POST /v1/partidas` de esta API obtiene permiso para invocar la función. Se usa Node.js 24, 128 MB y 3 segundos de tiempo máximo.

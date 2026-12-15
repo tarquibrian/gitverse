@@ -4,7 +4,7 @@
 
 ## Antes de grabar
 
-- Para el flujo de líneas paralelas abre la [versión local](../index.html) en una ventana privada. La demo pública sigue en el flujo anterior. El ZIP local funciona sin conexión y muestra el desenlace sin solicitar la validación remota.
+- Abre [GitVerse en Amplify](https://gitverse.amplify.app/) en una ventana privada para empezar sin partidas previas. Para ensayar sin conexión puedes abrir [index.html](../index.html) en tu copia local. La insignia de verificación requiere la demo pública.
 
 - Deja listo el [diagrama de arquitectura](arquitectura.svg) a pantalla completa. Reserva la terminal del equipo para la [prueba local](../README.md#una-misión-tres-desenlaces). Desde la raíz del repositorio, ejecuta el siguiente comando y encuadra los tres resultados con letra grande. Oculta rutas personales, notificaciones y credenciales.
 
@@ -14,7 +14,7 @@ node --test --test-reporter=spec tests/demo.test.cjs
 
 ## 0:00–0:22 · La puerta
 
-**En pantalla** — Elige «Nueva partida» y «Aprender con Bit». Toca «Resolver cerradura» en el patio. Pulsa **2 · 2 · 1 · 3 · 3** para conectar las dos salidas. Pulsa «Crear llave» y, en la plataforma dorada, confirma `nucleo.txt` con «Preparar» y «Anclar». Elige «Entrar al castillo». Avanza con «Siguiente» para mostrar el poder de Bit. Usa «Saltar» en las viñetas posteriores para mantener el ritmo de la demo.
+**En pantalla** — Elige «Nueva partida» y «Aprender con Bit». Toca «Resolver cerradura» en el patio. Pulsa **2 · 2 · 1 · 3 · 3** para conectar las dos salidas. Pulsa «Crear llave» y, en la plataforma dorada, confirma `nucleo.txt` con «Preparar» y «Anclar». Elige «Entrar al castillo». Si Bit está hablando, toca «Ver texto». Avanza con «Siguiente» para mostrar su poder. Usa «Saltar» en las viñetas posteriores para mantener el ritmo de la demo.
 
 > ¿Alguna vez cambiaron de rama y pensaron que habían perdido su trabajo? Soy Brian. Creé GitVerse para que quienes empiezan con Git puedan ver dónde quedó. Bit tiene el poder de crear líneas paralelas. El primer commit abre el castillo y será el punto de partida de las dos ramas.
 
@@ -56,7 +56,7 @@ node --test --test-reporter=spec tests/demo.test.cjs
 
 ## 3:15–3:52 · Qué comprueba AWS
 
-**En pantalla** — Muestra el desenlace local. La insignia «Verificada» corresponde a una partida del sitio publicado con la API activa. Pasa al [diagrama](arquitectura.svg). Sigue con el cursor las flechas de ida y la respuesta.
+**En pantalla** — Espera a que termine «Comprobando el recorrido…» y señala «Verificada · Conflicto resuelto» en el desenlace. Pasa al [diagrama](arquitectura.svg). Sigue con el cursor las flechas de ida y la respuesta.
 
 > ¿Cómo comprueba GitVerse que resolví el conflicto? AWS Amplify sirve el juego. El navegador guarda mi progreso y ejecuta los comandos en memoria. Al cruzar, sustituye los nombres de mis ramas y los mensajes de commit. Envía las acciones en una sola petición a API Gateway.
 >

@@ -1,6 +1,6 @@
 # GitVerse
 
-**Especificación local v1.3 · Las aventuras de Bit · 14 de diciembre de 2026**
+**Especificación v1.3 · Las aventuras de Bit · 15 de diciembre de 2026**
 
 Aventura de puzles en pixel art para una persona, en español y en navegador de escritorio. Duración objetivo de 8 a 12 minutos. El jugador aprende las reglas de Git al explorar las consecuencias de sus decisiones. Puede empezar y terminar con cartas, usar la terminal desde la primera plataforma o combinar ambas a su ritmo.
 
@@ -26,17 +26,17 @@ Aventura de puzles en pixel art para una persona, en español y en navegador de 
 
 ### Estado actual
 
-La [demo pública en AWS Amplify](https://gitverse.amplify.app/) permite completar la misión y practicar el conflicto sin iniciar sesión. Ambos modos guardan su progreso por separado y verifican la solución en AWS al cruzar el portal. Quedan pendientes las pruebas con jugadores y el video de entrega.
+La [demo pública en AWS Amplify](https://gitverse.amplify.app/) permite jugar los tres modos sin iniciar sesión. El navegador guarda el progreso por separado y solicita la verificación en AWS al cruzar el portal. Quedan pendientes las pruebas con jugadores y el video de entrega.
 
-**Prueba local.** Desde el [inicio](index.html) puedes abrir tres modos con guardados independientes. «Nueva partida» usa un espacio libre de Aventura. «Continuar» elige entre los guardados de este navegador y conserva la partida anterior como Aventura 1. Las partidas se guardan desde la primera acción del mundo, al crear la llave.
+«Nueva partida» usa un espacio libre de Aventura. «Continuar» elige entre los guardados de este navegador y conserva la partida anterior como Aventura 1. Las partidas se guardan desde la primera acción del mundo, al crear la llave.
 
 | Modo | Objetivo |
 | --- | --- |
-| [Aventura](docs/arte/interfaz.html?aventura) | Abre el castillo en `main`, crea dos líneas desde ese commit, deja un eco en cada una e integra ambas historias. |
-| [Libre](docs/arte/interfaz.html?libre) | Conserva las partidas del recorrido original. Permite ganar sin ramas y graba el eco al volver del puzle. |
-| [Practicar un conflicto](docs/arte/interfaz.html) | Empieza con dos grabaciones en ramas divergentes y la fusión pendiente de iniciar. |
+| [Aventura](https://gitverse.amplify.app/docs/arte/interfaz.html?aventura&nueva) | Abre el castillo en `main`, crea dos líneas desde ese commit, deja un eco en cada una e integra ambas historias. |
+| [Libre](https://gitverse.amplify.app/docs/arte/interfaz.html?libre) | Conserva las partidas del recorrido original. Permite ganar sin ramas y graba el eco al volver del puzle. |
+| [Practicar un conflicto](https://gitverse.amplify.app/docs/arte/interfaz.html) | Empieza con dos grabaciones en ramas divergentes y la fusión pendiente de iniciar. |
 
-La versión pública conserva el flujo anterior. El patio, las plataformas y las siluetas se prueban en local. La [galería de escenarios](docs/arte/escenarios.html) sigue disponible por separado.
+Para jugar sin verificación remota abre [index.html](index.html) en tu copia local. La [galería de escenarios](docs/arte/escenarios.html) sigue disponible por separado.
 
 El panel de Umbral evolucionó desde el [primer diseño](docs/arte/interfaz-v1.png) hasta las [cartas ilustradas](docs/arte/cartas.svg) y las pistas de Bit.
 
@@ -48,7 +48,7 @@ El panel de Umbral evolucionó desde el [primer diseño](docs/arte/interfaz-v1.p
 | Por calibrar jugando | Duración, cantidad de cartas visibles y momento de ofrecer una pista. Los 8 a 12 minutos son un objetivo de diseño. |
 | Referencia visual disponible | [Bit y sus ecos](docs/arte/bit-v1.md), con lámina de personaje, paleta, gestos y hoja de sprites de reposo frontal. |
 | Escenarios | [Dirección artística de los tres mundos](docs/arte/escenarios-v1.md) y [maqueta interactiva de los puzles](docs/arte/escenarios.html). Las fichas de arte también contienen ideas para versiones posteriores. |
-| Interfaz en prueba | [Cartas, terminal, mapa y compás](docs/arte/interfaz.html) con ramas propias, puzles enlazados, fusiones y desenlace según el historial. |
+| Interfaz publicada | [Cartas, terminal, mapa y compás](https://gitverse.amplify.app/) con ramas propias, puzles enlazados, fusiones y desenlace según el historial. |
 | Publicado | [Repositorio en GitHub](https://github.com/tarquibrian/gitverse) y [demo en Amplify](https://gitverse.amplify.app/). |
 | Pendiente de entrega | Probar con principiantes y personas con experiencia, grabar el video y enviar los enlaces. |
 
@@ -332,7 +332,7 @@ flowchart LR
 
 1. **Distribución activa.** La aplicación `gitverse` de AWS Amplify sirve el [paquete estático](README.md#preparar-la-demo). El ZIP incluye `index.html` en la raíz y todos los recursos de la partida. La publicación es manual e independiente de GitHub.
 2. **Continuidad local.** [Partida](docs/arte/partida.js) guarda por modo y número de aventura una secuencia versionada de acciones válidas y el ensayo del compás por separado. Al abrir, reproduce las acciones desde el estado inicial. Se recupera la última toma llevada a Umbral. Si la partida está dañada o el navegador bloquea el almacenamiento, el juego avisa y permite seguir. Al detectar cambios desde otra pestaña, pide recargar para proteger el avance más reciente.
-3. **Verificación del aprendizaje.** En el [paquete con API](README.md#publicar-con-validación-en-aws), al cruzar se envían a [API Gateway y Lambda](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html) la versión, modo, identificador aleatorio y acciones de la partida. El [cliente](docs/arte/verificacion.js) sustituye nombres libres por etiquetas y mensajes de commit por texto fijo. Excluye borradores, consultas y entradas inválidas. La [función](api/validar.cjs) valida formato y tamaño, reconstruye las rutas, las operaciones de Git y la partitura, y exige `ready`. Nunca ejecuta una shell. Devuelve si la solución es válida, qué tipo de integración llegó a `main` y qué conceptos se practicaron. Esto comprueba la coherencia del recorrido, sin identificar al jugador ni medir su comprensión.
+3. **Verificación del recorrido.** En el [paquete con API](README.md#publicar-con-validación-en-aws), al cruzar se envían a [API Gateway y Lambda](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html) la versión, modo, identificador aleatorio y acciones de la partida. El [cliente](docs/arte/verificacion.js) sustituye nombres libres por etiquetas y mensajes de commit por texto fijo. Excluye borradores, consultas y entradas inválidas. La [función](api/validar.cjs) valida formato y tamaño, reconstruye las rutas, las operaciones de Git y la partitura, y exige `ready`. Nunca ejecuta una shell. Devuelve si la solución es válida, qué tipo de integración llegó a `main` y qué conceptos se practicaron. Esto comprueba la coherencia del recorrido, sin identificar al jugador ni medir su comprensión.
 4. **Fallo de red.** El juego conserva el resumen local, indica «Validación pendiente» y permite reintentar con el mismo identificador. Una secuencia rechazada se distingue de un servicio inaccesible. Solo una respuesta válida para esa partida recibe el estado «Verificada».
 5. **Ampliación si sobra tiempo.** DynamoDB guardaría únicamente el identificador y el resumen de un resultado verificado, con [escritura condicional](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html) para evitar duplicados. La recuperación de la partida queda en el navegador.
 
@@ -359,7 +359,8 @@ La [prueba de interfaz](docs/arte/interfaz.html) usa una [simulación en JavaScr
 | 2. Enlace de prueba | El 13 de diciembre se completaron las dos modalidades en Amplify desde un navegador separado de la consola de AWS. Se verificaron el recorrido lineal y el conflicto resuelto en el tercer tiempo. |
 | 3. Guardado y reproducción | Se verificó en el navegador la recuperación de una toma, el ensayo de un conflicto, el índice preparado y la victoria. Reiniciar la práctica conservó la aventura. |
 | 4. Validación | En el despliegue `0my6wo929c` se completaron ambos modos y aparecieron «Verificada · Historia lineal» y «Verificada · Conflicto resuelto». La API devolvió 200 para ambas soluciones, 422 para una partida vacía y 400 para una ruta imposible. En local, una respuesta 503 simulada conservó el resumen y permitió reintentar con la misma partida. |
-| 5. Entrega | Probar el enlace final con alguien ajeno al desarrollo. Verificar las rutas del README, grabar la demo y entregar los tres enlaces. |
+| 5. Aventura publicada | El 15 de diciembre se completaron los tres modos en el despliegue `2fj7d3vin6`. En la aventura se recuperó la partida durante la fusión y se verificó la resolución del conflicto en AWS. La [nota de despliegue](README.md#publicar-con-validación-en-aws) detalla el estado de CloudFormation. |
+| 6. Entrega | Probar el enlace final con alguien ajeno al desarrollo. Verificar las rutas del README, grabar la demo y entregar los tres enlaces. |
 
 ### Prueba con una persona que está aprendiendo Git
 
@@ -374,4 +375,4 @@ La [prueba de interfaz](docs/arte/interfaz.html) usa una [simulación en JavaScr
 
 - Verificar que la demo pública permite iniciar, completar, reiniciar y volver a jugar sin credenciales.
 - Publicar el repositorio con README, instrucciones, créditos de recursos, arquitectura y límites de la simulación.
-- Grabar un video de hasta cinco minutos con objetivo educativo, demostración funcional y explicación de AWS. El [guion de 4 min 30 s](docs/demo.md) sigue una partida verificada en producción con las ramas `onda` y `futuro`.
+- Grabar un video de hasta cinco minutos con objetivo educativo, demostración funcional y explicación de AWS. El [guion de 4 min 30 s](docs/demo.md) propone jugar en producción con las ramas `onda` y `luz`.
