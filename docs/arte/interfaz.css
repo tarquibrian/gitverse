@@ -215,6 +215,29 @@ p{margin:5px 0;color:var(--soft)}
 #score button{font-size:20px;min-height:42px;padding:0}
 #score button[aria-pressed=true]{background:var(--tone);color:var(--ink);box-shadow:inset 0 0 0 2px #ffffff4a,0 3px #0f0b23}
 #score .now{color:white;box-shadow:0 2px var(--gold)}
+#score span.now{background:#594365;border-radius:4px}
+#score span.rest{color:var(--teal)}
+#sequencer{min-width:0}
+#challenge{
+ display:flex;gap:10px;align-items:center;margin-top:10px;min-height:40px;
+ font-size:13px;line-height:1.25;color:#d8d0ec
+}
+#listen{flex:none;min-width:105px;font-weight:700;color:var(--lilac);border-color:#826daa}
+#challenge.won,#challenge.won button{color:var(--teal)}
+#versions{width:min(94%,580px);padding:clamp(14px,4vw,24px)}
+#versions h2{margin-top:9px;font-size:23px}
+#versions p{color:#e4def7;line-height:1.45}
+#versions table{width:100%;table-layout:fixed;border-spacing:4px;font:600 14px/1.4 monospace}
+#versions th:first-child{width:46%;text-align:left;font:600 14px/1.4 system-ui}
+#versions td{padding:8px 0;text-align:center;background:#2e2949;border-radius:4px;color:#ada6c7}
+#versions td[data-nota=A]{color:var(--gold);background:#523745}
+#versions td[data-nota=C]{color:var(--teal);background:#17454c}
+#versions td[data-nota=AC]{color:var(--ink);background:var(--teal)}
+#versions tbody tr:last-child th{color:var(--lilac)}
+#versions tbody tr:last-child td{box-shadow:inset 0 0 0 1px var(--lilac)}
+#versions .key{display:flex;gap:12px;flex-wrap:wrap;font-size:13px}
+#versions .key b:first-child{color:var(--gold)}
+#versions .key b:nth-child(2){color:var(--teal)}
 footer{justify-content:space-between;flex-wrap:wrap;color:#afa4cc;font-size:11px;letter-spacing:1px;padding:10px 3px}
 #saved{letter-spacing:0;color:var(--teal)}
 #saved.warning{color:var(--gold);flex-basis:100%;font-size:13px;order:-1;text-align:center}
@@ -533,7 +556,7 @@ h2{font-size:20px;margin:4px 0}
  .card i{margin-bottom:0;width:36px;height:36px}
  .card i:after{display:none}
  .card span{min-height:0;overflow-wrap:anywhere;max-width:100%}
- #score{order:-1}
+ #sequencer{order:-1}
  nav{gap:0;justify-content:space-between}
  nav button{padding:9px 7px;font-size:13px;gap:5px}
  footer{letter-spacing:0;font-size:11px;justify-content:center}

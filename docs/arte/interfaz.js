@@ -352,7 +352,7 @@ function actualizarLeccion(){
  }else if(panel==='beat'){
    if(view!=='beat')document.querySelector('[data-tab=beat]').classList.add('teaching');
    else if(mix[0]===mix[1])$('apply').classList.add('teaching');
-   else $('score').querySelectorAll('button')[mix[1]-1].classList.add('teaching');
+   else if(pasoReto===0)$('score').querySelectorAll('button')[mix[1]-1].classList.add('teaching');
  }else if(view==='cards'){
    const control=selected===carta?$('fire'):$('deck').querySelector('[data-action="'+carta+'"]');
    control?.classList.add('teaching');
@@ -648,12 +648,43 @@ $('line').onkeydown=e=>{
  historyPos=Math.max(0,Math.min(historyList.length,historyPos+(e.key==='ArrowUp'?-1:1)));
  $('line').value=historyList[historyPos]??draft
 };
+const ritmo=ritmoDeBit(partida.datos.id);
+let pasoReto=0;
+const escuchando=()=>pasoReto>0&&pasoReto<=4;
+function pintarReto(){
+ const terminado=pasoReto===5;
+ $('listen').textContent=escuchando()?'■ Detener':terminado?'↻ Repetir':'▶ Reto de Bit';
+ $('rhythmHint').textContent=terminado?resultadoReto(ritmo,mix):
+   escuchando()?'Tiempo '+pasoReto+' de 4 · '+(ritmo[pasoReto-1]?'Golpe':'Silencio'):
+   'Opcional · Encuentra el silencio entre cuatro tiempos.';
+ $('challenge').classList.toggle('won',terminado&&mix[0]===mix[1]&&!ritmo[mix[0]-1]);
+ for(let i=1;i<=4;i++){
+   const h=$('score').children[i],conocido=i<=pasoReto;
+   h.textContent=i+(conocido?(ritmo[i-1]?' ●':' ○'):'');
+   h.classList.toggle('rest',conocido&&!ritmo[i-1]);
+   h.setAttribute('aria-label','Tiempo '+i+(conocido?(ritmo[i-1]?' con golpe':' sin golpe'):''));
+ }
+}
+$('listen').onclick=()=>{
+ if(escuchando()){
+   pasoReto=0;
+   pintarReto();
+ }else{
+   // Empezar en el primer tiempo y dar a cada pulso sus 660 ms completos.
+   clearInterval(reloj);
+   pasoReto=0;
+   tick=3;
+   avanzarPulso(true);
+   reloj=setInterval(avanzarPulso,660);
+ }
+ actualizarLeccion();
+};
 function renderBeat(){
  const juntas=mix[0]===mix[1];
- $('mixContext').textContent=git.unresolved?'CONFLICTO · PULSO.TXT':'ENSAYO · PULSO.TXT';
+ $('mixContext').textContent=git.unresolved?'CONFLICTO · PULSO.TXT':git.busy?'FUSIÓN · PULSO.TXT':'ENSAYO · PULSO.TXT';
  $('mixTitle').textContent=juntas?'¡Al unísono!':'Sincroniza los ecos';
  $('mixDesc').textContent=juntas?'Los dos ecos coinciden en el tiempo '+mix[0]+'. Aplica la mezcla para editar pulso.txt.':
-   'Ámbar llega en el tiempo '+mix[0]+' y Cian en el '+mix[1]+'. Pon las dos notas en una misma columna.';
+   'Ámbar llega en el tiempo '+mix[0]+' y Cian en el '+mix[1]+'. Pon las notas en una misma columna o prueba el reto de Bit.';
  const board=$('score');board.replaceChildren();
  for(const name of ['','1','2','3','4']){
    const h=document.createElement('span');h.textContent=name;board.append(h)
@@ -669,17 +700,34 @@ function renderBeat(){
      button.onclick=()=>{
        mix[i]=j;partida.ensayar(mix);estadoGuardado();renderBeat();
        board.children[5+i*5+j].focus({preventScroll:true});light();actualizarLeccion();
-       message(mix[0]===mix[1]?'¡Eso es! Aplica la mezcla para conservar este ritmo.':'Todavía llegan por separado. Prueba a mover una de las notas.');
+       message(mix[0]===mix[1]?'Ya coinciden. Aplica la mezcla para editar pulso.txt.':'Todavía llegan por separado. Prueba a mover una de las notas.');
      };
      board.append(button)
    }
  }
+ pintarReto();
 }
 $('compare').onclick=()=>{
- const format=beats=>[1,2,3,4].map(n=>((beats[0]===n?'A':'')+(beats[1]===n?'C':''))||'-').join('|');
- const alt=git.busy?'\n'+git.incoming+'    '+format(git.nodes[git.refs.get(git.incoming)].beat):'';
- modal('Partitura · pulso.txt',git.name+'    '+format(git.beat)+alt+'\nEnsayo    '+format(mix)+'\n\nA es ámbar y C es cian. Busca el modo de iluminar ambas placas en el mismo tiempo.')
+ paseo.parar();
+ $('versionsWhy').textContent=git.busy?
+   'Las dos ramas editaron la misma línea de pulso.txt desde la base común. Git pudo reunir las rutas y te pide decidir el ritmo.':
+   'Compara el último commit con los cambios locales y prueba otro ritmo.';
+ const filas=$('versionRows');
+ filas.replaceChildren();
+ for(const {nombre,tiempos} of versionesPulso(git,mix)){
+   const fila=filas.insertRow(),titulo=document.createElement('th');
+   titulo.scope='row';titulo.textContent=nombre;fila.append(titulo);
+   for(const nota of tiempos){
+     const celda=fila.insertCell();
+     celda.textContent=nota;celda.dataset.nota=nota;
+   }
+ }
+ $('versionsNext').textContent='El ensayo es una vista previa. «Aplicar mezcla» edita el archivo. '+
+   (git.unresolved?'Después, git add pulso.txt marca la resolución y git commit finaliza la fusión.':
+   'Prepara los cambios que quieras incluir en el próximo commit.');
+ $('versions').showModal();
 };
+$('backToBeat').onclick=()=>$('versions').close();
 $('apply').onclick=()=>{
  try{partida.ejecutar(['compas',[...mix]]);selected=suggest();show('cards');message(git.together?'Los dos ecos llegan juntos. '+guia().mensaje:'Se oyen en tiempos distintos. Puedes volver a editar el compás.')}
  catch(e){message(e.message,true)}
@@ -725,21 +773,31 @@ function light(){
  const [a,c]=view==='beat'?mix:git.track;
  const blocked=view!=='beat'&&git.busy&&!git.applied;
  for(const [id,time] of [['amber',a],['cyan',c]]){
-   const on=!blocked&&time&&(time===tick+1 || (git.ready&&view!=='beat'));
+   const on=!escuchando()&&!blocked&&time&&(time===tick+1 || (git.ready&&view!=='beat'));
    $(id).style.opacity=blocked ? .36 : !time ? ($(id+'Name').hidden?0:.48) : on ? 1 : .78;
    $(id+'Glow').style.opacity=on?1:0
  }
- $('stem').style.opacity=!blocked&&a&&a===c&&((git.ready&&view!=='beat')||a===tick+1)?1:0;
+ $('stem').style.opacity=escuchando()?Number(ritmo[tick]):!blocked&&a&&a===c&&((git.ready&&view!=='beat')||a===tick+1)?1:0;
  if(view==='beat')for(let i=1;i<=4;i++)$('score').children[i].classList.toggle('now',i===tick+1);
 }
-setInterval(()=>{
+function avanzarPulso(iniciar=false){
  tick=(tick+1)%4;
+ if(iniciar||escuchando()){
+   if(view!=='beat'||hayDialogo()||document.hidden||!$('plan').hidden)pasoReto=0;
+   else pasoReto++;
+   pintarReto();
+ }
  light();
- if(view==='beat'&&!hayDialogo()){
+ if(view==='beat'&&!hayDialogo()&&$('plan').hidden){
+   if(escuchando()){
+     if(ritmo[tick])sonido.tocar('golpe');
+     return;
+   }
    const voces=(mix[0]===tick+1?1:0)+(mix[1]===tick+1?2:0);
    if(voces)sonido.tocar('pulso',voces);
  }
-},660);
+}
+let reloj=setInterval(avanzarPulso,660);
 // La vista final conserva los identificadores aunque falten ramas laterales.
 function trazarHistoria(nodos,final=false){
  const depth=[],counts=[];
@@ -829,6 +887,7 @@ function show(id){
  if(aventura)dibujarEcos();
  if(id==='beat'&&!canEdit)return message('El compás se abre con los dos ecos en la misma rama. '+guia().mensaje);
  mostrarPlan(false);
+ if(id!=='beat')pasoReto=0;
  view=id;
  tabs.forEach(b=>{
    const here=b.dataset.tab===id;

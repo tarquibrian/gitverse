@@ -69,6 +69,17 @@ test('Las dos épocas tienen timbres distintos y el eco conserva su nota a menor
   }
 });
 
+test('el golpe del reto termina antes del siguiente pulso y respeta el silencio',()=>{
+  const {audio,voces}=instrumento();
+  audio.iniciar();
+  audio.tocar('golpe');
+  assert.equal(voces.length,1);
+  assert.ok(voces[0].cierre-voces[0].inicio<.66);
+  audio.activo=false;
+  audio.tocar('golpe');
+  assert.equal(voces.length,1);
+});
+
 test('Al coincidir los pulsos las dos voces empiezan en el mismo instante', () => {
   const {audio, voces} = instrumento();
   audio.iniciar();

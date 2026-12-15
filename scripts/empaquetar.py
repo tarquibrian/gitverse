@@ -23,6 +23,7 @@ ASSETS = (
     "sonido.js",
     "paseo.js",
     "nucleo.js",
+    "compas.js",
     "umbral-git.js",
     "partida.js",
     "verificacion.js",

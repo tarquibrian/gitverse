@@ -90,6 +90,10 @@ Al terminar, **Repetir eco** te muestra el recorrido. Puedes detener la reproduc
 
 **Escucha los ecos.** Las placas de Rebobina suenan a recreativa y las losetas de Altacielo, a cristal. Abre **Compás** para escuchar ambas voces al ritmo de las luces. Cuando las notas coinciden, suenan juntas. La puerta central se ilumina y suena un acorde al quedar lista en `main`.
 
+**Reto de Bit.** En Compás pulsa **▶ Reto de Bit**. Verás cuatro tiempos con tres golpes (●) y un silencio (○). Coloca las dos voces en el silencio para ganar la estrella del ensayo. Puedes repetir la señal y jugar sin sonido. El reto es opcional. Cualquier columna en la que suenen juntas sirve para la puerta.
+
+**Ver las versiones** compara la base común, tu rama y la entrante durante una fusión. El ensayo es una vista previa. **Aplicar mezcla** edita `pulso.txt`, **Preparar** marca el conflicto como resuelto y **Anclar** termina la fusión. Git también permite confirmar una mezcla desfasada. Puedes corregirla después en otro commit.
+
 El altavoz o la tecla **V** activan o silencian los efectos en los tres escenarios. El sonido comienza tras interactuar con el juego. El navegador recuerda tu elección si permite almacenamiento local. Puedes completar la aventura guiándote por las pistas visuales. La opción de movimiento reducido del sistema desactiva los barridos y los destellos animados de los arcos.
 
 En el panel inferior, **Pista** abre la explicación de Bit y te permite ir a la acción sugerida. Pulsa el indicador de los ecos ámbar y cian para ver qué hay en tu rama y consultar `git status`.

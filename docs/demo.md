@@ -30,7 +30,7 @@ node --test --test-reporter=spec tests/demo.test.cjs
 
 ## 1:03–1:50 · ¿Dónde quedó mi eco?
 
-**En pantalla** — Deja dos segundos para leer la pregunta de Bit. Selecciona «Solo en onda» y «Continuar». En «Abrir línea», escribe `luz`, comprueba «Desde → main» y «Viajar al crear». Pulsa «Llevar a terminal», muestra `git switch -c luz main` y presiona Enter. Sal del campo de la terminal y camina fuera del cuadrado. Señala ambas siluetas, la nota tenue en el cuadrado y cómo el contador pasa de un eco a cero.
+**En pantalla** — Deja dos segundos para leer la pregunta de Bit. Selecciona «Solo en onda» y «Continuar». En «Abrir línea», escribe `luz`, comprueba «Desde → main» y «Viajar al crear». Pulsa «Llevar a terminal», muestra `git switch -c luz main` y presiona Enter. Sal del campo de la terminal y camina fuera del cuadrado. Toca el nombre del fantasma de `onda`. Señala el pulso ámbar de su último commit y el espacio vacío en `luz`. Cierra la ficha.
 
 > Bit me pide una predicción. Si abro otra rama desde main, ¿veré el eco? Voy a comprobarlo en la terminal. La carta y la terminal usan el mismo simulador. Al moverme veo a main en el círculo y a «onda» en el cuadrado apagado. La grabación sigue en «onda» y main aún apunta al núcleo. Si hubiera partido de «onda», lo habría heredado.
 
@@ -40,13 +40,13 @@ node --test --test-reporter=spec tests/demo.test.cjs
 
 ## 1:50–2:45 · El conflicto se escucha
 
-**En pantalla** — Con `luz` activa, abre «Terminal» y ejecuta `git merge onda`. En «Compás», pulsa «Ver las versiones». Señala las filas de `luz` y `onda` en `pulso.txt` y cierra el diálogo.
+**En pantalla** — Con `luz` activa, abre «Terminal» y ejecuta `git merge onda`. En «Compás», pulsa «Ver las versiones». Señala la base común del núcleo y las filas de `luz` y `onda` en `pulso.txt`. Vuelve al Compás.
 
 > Las rutas se guardaron en archivos distintos y Git puede reunirlas. Pero ambas ramas cambiaron la misma línea de la partitura. «Onda» puso la nota ámbar en el primer tiempo. «Luz» puso la cian en el tercero. ¿Cómo deben sonar juntas?
 
-**En pantalla** — Deja sonar un compás completo. Mueve Ámbar al tiempo 3. Guarda silencio un instante para que se oiga el acorde. Pulsa «Aplicar mezcla», ejecuta «Preparar» y confirma «Anclar» con «Unir los ecos».
+**En pantalla** — Pulsa «Reto de Bit». Deja sonar un compás completo. Lleva las dos notas a la columna del silencio (○). Guarda silencio un instante para que se oiga el acorde. Pulsa «Aplicar mezcla», ejecuta «Preparar» y confirma «Anclar» con «Unir los ecos».
 
-> Podría confirmar una mezcla con las notas separadas. Git aceptaría el commit y la puerta seguiría cerrada. Para que Bit vuelva a casa, ambas voces tienen que llegar al mismo tiempo. Las junto en el tercero, marco el conflicto como resuelto con git add y confirmo la fusión.
+> Podría confirmar una mezcla con las notas separadas. Git aceptaría el commit y la puerta seguiría cerrada. Para que Bit vuelva a casa, ambas voces tienen que llegar al mismo tiempo. Elijo el silencio de la señal de Bit. Aplico mi versión, marco el conflicto como resuelto con git add y confirmo la fusión.
 
 ## 2:45–3:15 · Qué llegó a main
 

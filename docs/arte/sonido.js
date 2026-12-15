@@ -65,6 +65,7 @@ class SonidoBit {
       nota(n+19,t,.26,.026);
     };
     switch(efecto){
+      case 'golpe': nota(7,0,.15,.115,'triangle',-7); break;
       case 'placa': if(Number.isInteger(valor)&&notasArcade[valor]!==undefined)ambar(notasArcade[valor]); break;
       case 'loseta': if(Number.isInteger(valor)&&notasCiudad[valor]!==undefined)cristal(notasCiudad[valor]+12); break;
       case 'pulso':

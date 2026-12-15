@@ -138,12 +138,30 @@
   <section><small id="mixContext">PULSO.TXT</small><h2 id="mixTitle">Sincroniza los ecos</h2>
   <p id="mixDesc"></p>
   <div class="row"><button id="compare">Ver las versiones</button><button class="primary" id="apply">Aplicar mezcla</button></div></section>
-  <div id="score"></div>
+  <section id="sequencer" aria-label="Partitura de cuatro tiempos">
+   <div id="score"></div>
+   <div id="challenge">
+    <button id="listen">▶ Reto de Bit</button>
+    <span id="rhythmHint" role="status"></span>
+   </div>
+  </section>
  </div>
  </div>
 </section>
 <footer><span>GITVERSE &nbsp; ✦ &nbsp; EL ÚLTIMO COMPÁS</span><span id="saved" role="status"></span><a href="../../index.html">Volver al inicio</a><a id="mode" href="?aventura">Ir a la aventura →</a></footer>
 </main>
+<dialog id="versions" aria-labelledby="versionsTitle">
+ <small>PULSO.TXT · UNA LÍNEA</small>
+ <h2 id="versionsTitle">Compara los ritmos</h2>
+ <p id="versionsWhy"></p>
+ <table>
+  <thead><tr><th>Versión</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+  <tbody id="versionRows"></tbody>
+ </table>
+ <p class="key"><b>■ A · Ámbar</b> <b>◆ C · Cian</b> <b>AC · Juntos</b></p>
+ <p id="versionsNext"></p>
+ <button id="backToBeat" autofocus>Volver al Compás</button>
+</dialog>
 <dialog id="ghost" aria-labelledby="ghostTitle">
  <small>FANTASMA · SOLO LECTURA</small>
  <h2 id="ghostTitle"></h2>
@@ -261,5 +279,6 @@
 <script src="sonido.js"></script>
 <script src="paseo.js"></script>
 <script src="nucleo.js"></script>
+<script src="compas.js"></script>
 <script src="interfaz.js"></script>
 </html>

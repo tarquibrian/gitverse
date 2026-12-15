@@ -230,7 +230,11 @@ La incorporación de `ambar.ruta` es automática. `cian.ruta` sigue presente. La
 
 **El jugador edita una tercera versión.** Puede comparar los dos lados y seleccionar una casilla por nota. Si conserva los dos tiempos originales, las placas se iluminan por turnos. Al superponer las notas, los ecos coinciden y las dos mitades del símbolo se iluminan. El juego acepta cualquier casilla común y representa las notas superpuestas en orden canónico `AC`.
 
-«Ver las versiones» permite comparar los pulsos. Este es el conflicto equivalente en Git real.
+**Reto de Bit.** Una señal opcional dura cuatro tiempos de 660 ms. Tres golpes dejan un silencio en el segundo o cuarto tiempo para que el jugador mueva las dos notas de su posición inicial. Los símbolos ● y ○ y el texto hacen visible la señal sin sonido. La posición del silencio es estable para la partida. Al terminar la señal se reanuda el ensayo. La estrella es una recompensa visual para ese ensayo. No forma parte de la validación, del índice ni de los commits.
+
+«Ver las versiones» compara la línea de `pulso.txt` en cada commit relevante. Durante una fusión muestra la base común calculada por el simulador, la versión actual y la entrante. Cuando corresponde distingue la versión preparada, el área de trabajo y el ensayo. Fuera de una fusión se omiten la base y la entrante. Consultar, escuchar y repetir son acciones de lectura.
+
+Este es el conflicto equivalente en Git real.
 
   ```text
   <<<<<<< HEAD

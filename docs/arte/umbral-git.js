@@ -152,16 +152,19 @@ class UmbralGit {
     return [...seen].sort((a,b)=>b-a);
   }
 
+  basesComunes(target,ours=this.history(),theirs=new Set(this.history(target))){
+    // Los ancestros comunes máximos importan, no el orden de creación.
+    const common=ours.filter(n=>theirs.has(n));
+    const older=new Set(common.flatMap(n=>this.nodes[n].parents));
+    return common.filter(n=>!older.has(n));
+  }
   plan(name){
     if(!this.refs.has(name)) throw Error('Esa línea no existe. Consulta el mapa.');
     const target=this.refs.get(name), ours=this.history();
     if(ours.includes(target)) return {type:'same'};
     const theirs=new Set(this.history(target));
     if(theirs.has(this.head)) return {type:'advance',target};
-    // Los ancestros comunes máximos importan, no el orden de creación.
-    const common=ours.filter(n=>theirs.has(n));
-    const older=new Set(common.flatMap(n=>this.nodes[n].parents));
-    const bases=common.filter(n=>!older.has(n)).map(n=>this.nodes[n].files);
+    const bases=this.basesComunes(target,ours,theirs).map(n=>this.nodes[n].files);
     const left=this.nodes[this.head].files, right=this.nodes[target].files;
     const files={...left};
     let type='combine';
