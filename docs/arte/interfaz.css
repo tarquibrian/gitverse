@@ -203,6 +203,13 @@ p{margin:5px 0;color:var(--soft)}
 #map{grid-template-columns:minmax(0,1fr) 30%}
 #graph{scrollbar-color:#8b7ba5 #17152d;min-width:0;max-height:164px;background-image:radial-gradient(#44395e 1px,transparent 1px);background-size:16px 16px}
 #graph svg{margin:auto;display:block}
+.map-history{min-width:0}
+#graph g{cursor:pointer}
+#graph g:hover rect,#graph g[aria-pressed=true] rect{fill:#b99af51a}
+#graph g:focus-visible{outline:none}
+#graph g:focus-visible rect{stroke:var(--teal);stroke-width:2}
+#mapInfo{margin-top:7px;font-size:13px;color:#ddd6ef;overflow-wrap:anywhere}
+#mapInfo strong{display:block;color:var(--teal);font:600 13px/1.5 monospace}
 #branches{max-height:124px}
 #branches button{display:block;width:calc(100% - 4px);text-align:left;font:14px monospace;margin:4px 2px;overflow-wrap:anywhere}
 #branches .here{color:var(--teal);border-color:var(--teal)}

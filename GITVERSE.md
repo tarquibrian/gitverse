@@ -211,7 +211,7 @@ git commit -m "Activar la placa ámbar"
 git switch -c feat/cian main
 ```
 
-Bit permanece en el cuadrado al crear la rama. Al alejarse, ve la silueta de `main` en el círculo y la de `feat/ambar` en el cuadrado. La rama de salida es `feat/ambar`. La referencia que da origen a `feat/cian` es `main`. Desde una plataforma, el mapa (M) muestra esa referencia y el commit de partida registrados por el juego. Elige Altacielo, cruza la pasarela y deja el eco sobre el rombo. Las salas se pueden resolver en orden inverso y los nombres de las líneas son libres.
+Bit permanece en el cuadrado al crear la rama. Al alejarse, ve la silueta de `main` en el círculo y la de `feat/ambar` en el cuadrado. La rama de salida es `feat/ambar`. La referencia que da origen a `feat/cian` es `main`. Desde una plataforma, el mapa (M) muestra esa referencia y el commit de partida registrados por el juego. En Aventura, «Inicio» representa el commit inicial sin ecos y «Llave» el commit compartido de entrada. Seleccionar un punto explica su contenido sin mover la rama activa. Elige Altacielo, cruza la pasarela y deja el eco sobre el rombo. Las salas se pueden resolver en orden inverso y los nombres de las líneas son libres.
 
 ```bash
 git add cian.ruta pulso.txt

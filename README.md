@@ -122,6 +122,8 @@ Cada carta muestra el comando y su efecto. **Ejecutar** lo aplica a la partida. 
 
 La puerta se abre cuando las dos grabaciones suenan al mismo tiempo en la versión confirmada de `main` y no quedan cambios pendientes. En aventura ambas líneas independientes deben haberse integrado en `main`.
 
+**Lee el mapa.** Cada punto numerado representa un commit. En Aventura, «#0 Inicio» es la versión inicial y «#1 Llave» es el primer cambio que confirmaste en `main`. Toca un punto o selecciónalo con Tab y Enter para consultar su contenido sin cambiar de rama. El círculo blanco sigue marcando tu posición.
+
 **Explora el desenlace.** Cuando Bit vuelve a casa, elige un punto de la historia o usa las flechas del resumen para repasar los commits que llegaron a `main`, incluido «Silencio». Puedes ver en qué rama se creó cada uno y por qué Git pudo avanzar, combinar los cambios o pedirte una decisión. Recorrer el gráfico deja intacta tu partida. Si completaste la aventura sin resolver un conflicto, el cierre ofrece un enlace a la práctica.
 
 **Continuar una partida.** La aventura, el modo libre y la práctica se guardan por separado en este navegador. Para conservar un eco, termina el puzle y llévalo a Umbral. Puedes cerrar la pestaña incluso durante un conflicto y retomar la mezcla desde el inicio. Si el navegador bloquea el guardado, aparece un aviso y puedes seguir jugando durante la sesión.

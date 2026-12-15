@@ -1,5 +1,15 @@
 'use strict';
 
+// Los rótulos describen el contenido. El mensaje original se conserva en git log.
+function nombreDelCommit(repo,id){
+  if(!id)return repo.aventura?'Inicio':'Silencio';
+  if(repo.aventura&&id===repo.base)return 'Llave';
+  const {files,beat}=repo.nodes[id];
+  const a=files['ambar.ruta'],c=files['cian.ruta'];
+  if(a&&c)return beat[0]&&beat[0]===beat[1]?'Dueto':'Dos ecos';
+  return a?'Ámbar':c?'Cian':'Compás';
+}
+
 // La rama que creó un commit puede apuntar a otro lugar al cruzar la puerta.
 // Recuperamos ese dato de las acciones locales, sin cambiar el guardado.
 function resumenDeBit(datos) {
@@ -27,7 +37,7 @@ function resumenDeBit(datos) {
     const nodo = repo.nodes[id];
     const [a,c] = rutas.map(f => nodo.files[f]);
     const dueto = nodo.beat[0] && nodo.beat[0] === nodo.beat[1];
-    const nombre = !id ? 'Silencio' : repo.aventura && id===repo.base ? 'Entrada' : dueto ? 'Dueto' : a && c ? 'Dos ecos' : a ? 'Ámbar' : c ? 'Cian' : 'Compás';
+    const nombre = nombreDelCommit(repo,id);
     const inicial = !origen.has(id);
     const {rama,entrante} = origen.get(id) || {};
     let detalle;

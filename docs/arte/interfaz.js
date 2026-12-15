@@ -553,7 +553,7 @@ function detail(){
  $('branchOptions').hidden=key!=='branch';
  if(key==='branch'){
    $('origin').replaceChildren(...[git.name,...choices()].map(n=>new Option(n+' · #'+git.refs.get(n),n)));
-   if(aventura&&git.origenBase!=='main')$('origin').add(new Option('Entrada · #'+git.base,git.origenBase));
+   if(aventura&&git.origenBase!=='main')$('origin').add(new Option('Llave · #'+git.base,git.origenBase));
    const origen=guia().origen;
    if(origen)$('origin').value=origen;
    $('enterBranch').checked=!!origen;
@@ -928,13 +928,30 @@ function renderMap(){
  const {positions,svg,shape}=trazarHistoria(git.nodes.map((n,id)=>({id,padres:n.parents})));
  git.nodes.forEach((node,n)=>{
    const [x,y]=positions[n],[a,c]=RUTAS.map(f=>node.files[f]);
-   const label=aventura&&n===git.base?'Entrada':a&&c?(node.beat[0]&&node.beat[0]===node.beat[1]?'Dueto':'Dos ecos'):a?'Ámbar':c?'Cian':n?'Compás':'Silencio';
+   const label=nombreDelCommit(git,n);
    const color=a&&c?'#ffebcc':a?'#ffcf78':c?'#70f4d5':'#cec1ff';
-   if(git.head===n)shape('circle',{cx:x,cy:y,r:15,fill:'none',stroke:'white','stroke-width':2});
-   shape('circle',{cx:x,cy:y,r:9,fill:color});
-   const caption=shape('text',{x,y:y+28,fill:color,'text-anchor':'middle','font-family':'monospace','font-size':13},'#'+n+' '+label);
-   const title=document.createElementNS(svg.namespaceURI,'title');
-   title.textContent=node.msg;caption.append(title);
+   const grupo=shape('g',{role:'button',tabindex:0,'aria-label':'Commit #'+n+' · '+label,
+     'aria-pressed':n===git.head});
+   grupo.append(shape('rect',{x:x-61,y:y-21,width:122,height:58,rx:6,fill:'transparent'}));
+   if(git.head===n)grupo.append(shape('circle',{cx:x,cy:y,r:15,fill:'none',stroke:'white','stroke-width':2}));
+   grupo.append(shape('circle',{cx:x,cy:y,r:9,fill:color}));
+   grupo.append(shape('text',{x,y:y+28,fill:color,'text-anchor':'middle','font-family':'monospace','font-size':13},'#'+n+' '+label));
+   const detalle=()=>{
+     const info=$('mapInfo');
+     const titulo=document.createElement('strong');
+     titulo.textContent='Commit #'+n+' · '+label+(git.head===n?' · Estás aquí':'');
+     const texto=!n?'Versión inicial del juego, sin ecos.':
+       aventura&&n===git.base?'Aquí se guardó la llave del castillo en main. Desde este commit puedes crear las dos ramas.':
+       'En '+node.rama+' · '+node.msg;
+     info.replaceChildren(titulo,document.createTextNode(texto));
+     svg.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false');
+     grupo.setAttribute('aria-pressed','true');
+   };
+   grupo.onclick=detalle;
+   grupo.onkeydown=e=>{
+     if(e.key==='Enter'||e.key===' '){e.preventDefault();detalle()}
+   };
+   if(n===git.head)detalle();
  });
  graph.replaceChildren(svg);
  graph.scrollLeft=positions[git.head][0]-graph.clientWidth/2;

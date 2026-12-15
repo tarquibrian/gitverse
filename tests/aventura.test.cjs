@@ -178,7 +178,7 @@ for(const i of [0,1])test('Dos líneas desde la entrada, primero '+rutas[i],asyn
   cmd('merge luz');
   assert.equal(guia().lugar,'exit');
   assert.ok(abrir().git.ready);
-  assert.equal(resumen(p.datos).commits[1].nombre,'Entrada');
+  assert.deepEqual(resumen(p.datos).commits.slice(0,2).map(c=>c.nombre),['Inicio','Llave']);
   const anonima=paraVerificar(p.datos);
   assert.ok(reproducir(anonima).ready);
   const respuesta=await handler({routeKey:'POST /partidas',headers:{'content-type':'application/json'},body:JSON.stringify(anonima)});

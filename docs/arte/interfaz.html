@@ -150,7 +150,10 @@
   </form>
  </div>
  <div class="page" id="map" hidden>
-  <div id="graph"></div>
+  <div class="map-history">
+   <div id="graph" role="group" aria-label="Selecciona un commit para ver su contenido"></div>
+   <div id="mapInfo" role="status"></div>
+  </div>
   <div class="map-side"><input id="filter" type="search" placeholder="Buscar rama" aria-label="Buscar rama"><div id="branches"></div></div>
  </div>
  <div class="page" id="beat" hidden>
