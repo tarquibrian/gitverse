@@ -479,7 +479,7 @@ h2{font:700 24px/1.18 var(--letra);margin:4px 0}
  #exit:hover span{background:#ffe6a5}
  button:hover{border-color:#fff3bb;background-color:#453b68}
  .card:hover{color:#fff;border-color:var(--tint)}
- #hint:hover,#transfer:hover{border-color:var(--gold);background-color:#241e40}
+ #transfer:hover{border-color:var(--gold);background-color:#241e40}
  #signal:hover,nav button:hover{background-color:#43385e}
 }
 @media(prefers-reduced-motion:no-preference){

@@ -9,19 +9,19 @@
   calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,
   6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px))
 }
-/* Dos niveles de relieve. El borde de foco queda dentro de las esquinas recortadas. */
+/* El marco rodea las cuatro caras. El relieve se dibuja dentro para no tapar el borde inferior. */
 :is(.inicio nav>*,#selector :where(a,button),button.primary,#story :where(button),#coreHint,
     #lessonAction,#hint,#close,#compare,#walkTo,#returnMain,#continueStory,#ghostClose,
     #backToBeat,#retry,#practiceCore,.tools button:where(:not(#sound)),.answers button){
  --borde:#9278c4;--luz:#624b95;--cara:#392c63;--base:#312452;--sombra:#211636;
  position:relative;isolation:isolate;clip-path:var(--escalones);
  color:#fff3df;font:700 19px/1.15 var(--letra);text-shadow:0 2px #190f35;
- background:linear-gradient(var(--borde) calc(100% - 5px),var(--sombra) 0);
+ background:var(--borde);
  border:0;border-radius:0;box-shadow:none;padding:9px 15px 13px;
  &::before{
-  content:"";position:absolute;inset:2px 2px 5px;clip-path:inherit;z-index:-1;
-  background:linear-gradient(var(--cara) 52%,var(--base) 52%);
-  box-shadow:inset 0 3px var(--luz),inset 0 -3px var(--sombra),inset 2px 0 var(--luz),inset -2px 0 var(--sombra)
+  content:"";position:absolute;inset:2px;clip-path:inherit;z-index:-1;
+  background:linear-gradient(var(--cara) 50%,var(--base) 50%);
+  box-shadow:inset 0 3px var(--luz),inset 0 -5px var(--sombra),inset 2px 0 var(--luz),inset -2px 0 var(--sombra)
  }
  &:where(.extra){
   padding:7px 12px 11px;font-size:20px;
@@ -41,9 +41,9 @@
   --borde:#665d89;--luz:#443d63;--cara:#2a2546;--base:#26213e;--sombra:#181328;
   opacity:1;cursor:default;color:#b9b3d2;text-shadow:none
  }
- &:focus-visible{outline:3px solid transparent;outline-offset:-3px;background:#fff}
+ &:focus-visible{outline:3px solid transparent;outline-offset:-3px;--borde:#fff}
  &:focus-visible::before{
-  inset:3px 3px 5px;box-shadow:inset 0 0 0 2px #1c0e36,inset 0 -5px var(--sombra),inset 0 5px var(--luz)
+  inset:3px;box-shadow:inset 0 0 0 2px #1c0e36,inset 0 -6px var(--sombra),inset 0 4px var(--luz)
  }
  @media(hover:hover){&:not(:disabled):hover{filter:brightness(1.13);--borde:white}}
  @media(prefers-reduced-motion:no-preference){
