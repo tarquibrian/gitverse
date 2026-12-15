@@ -12,7 +12,7 @@ Aventura de puzles en pixel art para una persona, en español y en navegador de 
 
 | Incluido en el MVP | Cómo comprobarlo |
 | --- | --- |
-| Entrada en español, para una persona, desde un enlace público | En una ventana privada se entiende el objetivo y se puede comenzar desde «Silencio» o practicar una fusión. Sin cuenta ni instalación. |
+| Entrada en español, para una persona, desde un enlace público | En una ventana privada se puede empezar desde el patio del castillo, jugar en modo libre o practicar una fusión. Sin cuenta ni instalación. |
 | Patio, Umbral, Rebobina y Altacielo | Se completan la secuencia de cinco símbolos y el camino de quince losetas en cualquier orden. En aventura cada grabación se convierte en una edición local al colocarla en su placa. |
 | Cartas, terminal, ayuda contextual y mapa | Se puede crear una rama con nombre propio, inspeccionar el efecto de una carta, pasarla a la terminal y seguir con cartas sin duplicar la acción. |
 | Integración y recuperación | El jugador puede cancelar un conflicto, reintentarlo y corregir una mezcla desfasada después del commit. El modo libre admite una historia lineal. |
@@ -327,6 +327,10 @@ flowchart LR
     B -->|POST /v1/partidas al cruzar| D["API Gateway"]
     D --> E["AWS Lambda"]
     E -->|Resumen validado| D
+    B -->|Solo por invitación| F["API del piloto"]
+    F --> G["Lambda del piloto"]
+    G --> H["DynamoDB"]
+    I["Informe local con perfil AWS"] -->|Consulta por código| H
     D -->|Resultado| B
 ```
 
@@ -334,7 +338,7 @@ flowchart LR
 2. **Continuidad local.** [Partida](docs/arte/partida.js) guarda por modo y número de aventura una secuencia versionada de acciones válidas y el ensayo del compás por separado. Al abrir, reproduce las acciones desde el estado inicial. Se recupera la última toma llevada a Umbral. Si la partida está dañada o el navegador bloquea el almacenamiento, el juego avisa y permite seguir. Al detectar cambios desde otra pestaña, pide recargar para proteger el avance más reciente.
 3. **Verificación del recorrido.** En el [paquete con API](README.md#publicar-con-validación-en-aws), al cruzar se envían a [API Gateway y Lambda](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html) la versión, modo, identificador aleatorio y acciones de la partida. El [cliente](docs/arte/verificacion.js) sustituye nombres libres por etiquetas y mensajes de commit por texto fijo. Excluye borradores, consultas y entradas inválidas. La [función](api/validar.cjs) valida formato y tamaño, reconstruye las rutas, las operaciones de Git y la partitura, y exige `ready`. Nunca ejecuta una shell. Devuelve si la solución es válida, qué tipo de integración llegó a `main` y qué conceptos se practicaron. Esto comprueba la coherencia del recorrido, sin identificar al jugador ni medir su comprensión.
 4. **Fallo de red.** El juego conserva el resumen local, indica «Validación pendiente» y permite reintentar con el mismo identificador. Una secuencia rechazada se distingue de un servicio inaccesible. Solo una respuesta válida para esa partida recibe el estado «Verificada».
-5. **Ampliación si sobra tiempo.** DynamoDB guardaría únicamente el identificador y el resumen de un resultado verificado, con [escritura condicional](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html) para evitar duplicados. La recuperación de la partida queda en el navegador.
+5. **Piloto activo.** Solo la [aventura por invitación](docs/piloto.md) utiliza la API del piloto. Al aceptar, la persona puede responder dos rondas y jugar en un espacio de guardado independiente. Al cruzar, la función del piloto usa el mismo verificador y conserva el tipo de integración. DynamoDB registra las elecciones por código con escritura condicional y caducidad. La recuperación de la partida queda en el navegador.
 
 **Operación.** La [plantilla](api/infraestructura.cjs) configura una tasa objetivo de dos solicitudes por segundo y ráfagas de cinco. Lambda acepta hasta 64 KiB y 512 acciones por verificación. Estos límites se aplican a la validación remota. La partida local puede continuar. Revisar el consumo de créditos y los avisos de gasto mientras la API esté activa.
 
@@ -363,6 +367,8 @@ La [prueba de interfaz](docs/arte/interfaz.html) usa una [simulación en JavaScr
 | 6. Entrega | Probar el enlace final con alguien ajeno al desarrollo. Verificar las rutas del README, grabar la demo y entregar los tres enlaces. |
 
 ### Prueba con una persona que está aprendiendo Git
+
+Para las sesiones autónomas, sigue el [protocolo del piloto](docs/piloto.md). El informe solo compara rondas completas. Las siguientes preguntas también sirven para una sesión observada.
 
 - ¿Entiende por qué Bit necesita dos ecos y qué debe hacer primero?
 - ¿Puede consultar una carta, editar su comando en la terminal y volver a las cartas sin perder el hilo?

@@ -47,7 +47,13 @@ node --test --test-reporter=spec tests/demo.test.cjs
 
 Las dos últimas partidas tienen el mismo tamaño. **Solo cambia el ritmo** y el verificador detecta la diferencia al reconstruir `main`. El juego solo permite cruzar con una solución válida. La prueba envía también los intentos fallidos, una vez por caso. Las cifras excluyen cabeceras y archivos del juego.
 
-La validación demuestra que la secuencia funciona. Para evaluar si alguien puede aplicar lo aprendido a otro problema, proponemos una [prueba con jugadores](GITVERSE.md#prueba-con-una-persona-que-está-aprendiendo-git).
+La validación demuestra que la secuencia funciona. Para evaluar si alguien puede aplicar lo aprendido a otro problema, el piloto propone casos nuevos antes y después de jugar.
+
+## Piloto autónomo por invitación
+
+Cada participante recibe un enlace individual. Tras aceptar, responde tres preguntas, juega la aventura del castillo con un guardado independiente y responde tres casos nuevos. Puede pasar al cierre aunque se atasque. El informe privado separa las victorias verificadas de los aciertos en ramas, preparación y conflictos.
+
+El [piloto](docs/piloto.md) está activo en Amplify. Usa una API y una Lambda independientes en Ohio. DynamoDB conserva las elecciones por código y el tipo de integración verificado. Los códigos caducan a los 30 días. El juego normal sigue sin guardar resultados en la tabla. El [informe privado](scripts/piloto.py) se genera en el equipo del organizador con su perfil de AWS. Las invitaciones y las respuestas quedan fuera del sitio y del repositorio.
 
 ## Jugar
 
@@ -181,11 +187,13 @@ Con AWS CLI v2, una sesión autorizada y el perfil local `gitverse`, estos coman
 export AWS_PROFILE=gitverse AWS_REGION=us-east-2
 API_URL=$(aws cloudformation describe-stacks --stack-name gitverse-validacion \
   --query 'Stacks[0].Outputs[?OutputKey==`URL`].OutputValue | [0]' --output text)
-python3 scripts/empaquetar.py --api "${API_URL:?Falta la URL de la pila}"
+PILOTO=$(aws apigatewayv2 get-apis \
+  --query "Items[?Name=='gitverse-piloto'].ApiEndpoint | [0]" --output text)
+python3 scripts/empaquetar.py --api "${API_URL:?Falta la URL de la pila}" --piloto "$PILOTO/v1/piloto"
 python3 -m zipfile -l dist/gitverse.zip
 ```
 
-Tras revisar el contenido del ZIP y el destino, este comando actualiza la demo pública.
+El despliegue `6q41qhm1gg` añadió el piloto. Conserva `--piloto` mientras haya invitaciones activas. Revisa el [estado de los recursos del piloto](docs/piloto.md#despliegue-y-mantenimiento) antes de cambiar el motor o la infraestructura. Tras revisar el contenido del ZIP y el destino, este comando actualiza la demo pública.
 
 ```sh
 aws amplifygen3 deploy --app gitverse --env production --prebuilt dist/gitverse.zip

@@ -1,0 +1,20 @@
+rule invitaciones {
+  Resources.Invitaciones.Properties {
+    BillingMode == "PAY_PER_REQUEST"
+    TimeToLiveSpecification.Enabled == true
+    TimeToLiveSpecification.AttributeName == "vence"
+    SSESpecification.SSEEnabled == true
+  }
+}
+rule acceso {
+  Resources.Rol.Properties.ManagedPolicyArns !exists
+  Resources.Rol.Properties.Policies[*].PolicyDocument.Statement[*] {
+    Effect == "Allow"
+    Action[*] IN ["dynamodb:GetItem", "dynamodb:UpdateItem"]
+    Resource.'Fn::GetAtt'[0] == "Invitaciones"
+  }
+  Resources.Api.Properties.CorsConfiguration.AllowOrigins[*] == "https://gitverse.amplify.app"
+  Resources.Partidas.Properties.RouteKey == "POST /piloto"
+  Resources.Permiso.Properties.SourceArn.'Fn::Sub' == /\/v1\/POST\/piloto$/
+  Resources.Etapa.Properties.DefaultRouteSettings.ThrottlingRateLimit <= 2
+}

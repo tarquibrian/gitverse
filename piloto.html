@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="gitverse-piloto" content="">
+<title>GitVerse · Piloto de El último compás</title>
+<link rel="stylesheet" href="docs/arte/estilo.css">
+<link rel="stylesheet" href="docs/piloto/piloto.css">
+</head>
+<body>
+<header><strong>✦ GitVerse</strong><span>Prueba piloto</span></header>
+<main>
+ <ol aria-label="Tu recorrido"><li>Antes</li><li>Partida</li><li>Después</li></ol>
+ <section id="panel"><h1>Abriendo invitación…</h1></section>
+ <p id="aviso" role="alert"></p>
+</main>
+<div id="juego" hidden>
+ <div class="barra"><strong>✦ Piloto</strong><span id="resultado" role="status">Puedes responder aunque no termines.</span><button class="primary" id="fin">Terminar y responder →</button></div>
+ <div id="sala"></div>
+</div>
+<noscript>Activa JavaScript para participar.</noscript>
+<script src="docs/arte/verificacion.js"></script>
+<script src="docs/piloto/piloto.js" data-preguntas="docs/piloto/preguntas.json"></script>
+</body>
+</html>

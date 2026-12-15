@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>GitVerse · Piloto privado</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--menta:#8ef5e1;--oro:#ffda84;--lila:#c9bce8;--borde:#54457c}
+body{margin:0;background:#100d22;color:#faf4ff;font:16px/1.5 system-ui,sans-serif}
+main{width:min(960px,94%);margin:28px auto}
+h1,h2,h3,p{margin:0 0 12px}
+h1{font-size:clamp(26px,5vw,36px)}
+h2{font-size:21px}
+h3{font-size:17px;color:var(--oro)}
+p,small{color:var(--lila)}
+header,.linea,summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding:12px 0 26px;color:var(--oro);font:bold 15px monospace;letter-spacing:1.4px;justify-content:space-between}
+header span{color:var(--menta)}
+section,details,article{background:#201938;border:1px solid var(--borde);border-radius:10px;padding:20px;margin:14px 0}
+summary,button{cursor:pointer}
+summary strong,.linea strong{font:700 18px monospace;color:var(--oro)}
+summary::before{content:"+"}details[open] summary::before{content:"−"}
+summary span:last-child{margin-left:auto;color:var(--menta)}
+details[open] summary{margin-bottom:16px}
+button{border:0;border-radius:5px;background:var(--menta);color:#151529;font:inherit;font-weight:bold;padding:9px 14px}
+input{min-width:120px;flex:1;color:white;background:#0f0b25;border:1px solid #7463a8;padding:10px;border-radius:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+article{margin:8px 0}
+article b{display:block;color:var(--menta);font:700 32px/1.3 monospace}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+td,th{padding:9px;text-align:left;border-bottom:1px solid var(--borde)}
+td{color:var(--menta);font-variant-numeric:tabular-nums}
+th{color:var(--oro)}
+.scroll{overflow:auto}
+@media(max-width:540px){.grid{grid-template-columns:1fr 1fr}section,details,article{padding:12px}.linea button{width:100%}summary span:last-child{margin-left:0}}
+@media print{body,article,section{background:white}*{color:black!important}button,details{display:none}}
+</style>
+<main>
+<header>✦ GITVERSE <span>PILOTO · PRIVADO</span></header>
+<h1 id="titulo"></h1>
+<p id="fecha"></p>
+<div id="contenido"></div>
+</main>
+<script>
+'use strict';
+const datos=/*DATOS*/null;
+const raiz=document.getElementById('contenido');
+function agregar(padre,tag,texto,clase){
+ const e=document.createElement(tag);
+ if(texto!==undefined)e.textContent=texto;
+ if(clase)e.className=clase;
+ padre.append(e);
+ return e;
+}
+const fecha=valor=>new Date(valor).toLocaleString('es-BO',{dateStyle:'medium',timeStyle:'short'});
+document.getElementById('fecha').textContent='Generado el '+fecha(datos.fecha)+' · Enlaces válidos hasta el '+fecha(datos.vence*1000);
+function invitaciones(){
+ document.getElementById('titulo').textContent='Enlaces individuales';
+ agregar(raiz,'p','Comparte únicamente un enlace por persona. Mantén este archivo privado. La primera ronda registrada vincula el código a ese navegador.');
+ datos.enlaces.forEach((url,i)=>{
+   const fila=agregar(raiz,'section','','linea');
+   const codigo='P'+String(i+1).padStart(2,'0');
+   agregar(fila,'strong',codigo);
+   const enlace=agregar(fila,'input');
+   enlace.value=url;enlace.readOnly=true;enlace.setAttribute('aria-label','Invitación '+codigo);
+   enlace.onclick=()=>enlace.select();
+   const copiar=agregar(fila,'button','Copiar enlace');
+   copiar.onclick=async()=>{
+     enlace.select();
+     try{await navigator.clipboard.writeText(url);copiar.textContent='✓ Copiado'}
+     catch{copiar.textContent='Usa ⌘C o Ctrl+C'}
+     setTimeout(()=>copiar.textContent='Copiar enlace',3000);
+   };
+ });
+ agregar(raiz,'h2','Mensaje sugerido');
+ agregar(raiz,'p','¿Te animas a probar GitVerse? Es una aventura para aprender Git. Necesitas unos 15 minutos y una computadora. Abre tu enlace en un navegador normal y vuelve al mismo si haces una pausa. Puedes responder al final aunque no hayas terminado la misión. Gracias por probarlo.');
+}
+function informe(){
+ const {banco,filas}=datos;
+ const pares=filas.filter(f=>f.antes&&f.despues);
+ const temas=banco.temas;
+ const bien=(f,i,r)=>f[r?'despues':'antes'][i]===banco.preguntas[r][i][2];
+ const puntaje=(f,r)=>temas.filter((_,i)=>bien(f,i,r)).length+'/3';
+ document.getElementById('titulo').textContent='¿Qué cambió tras jugar?';
+ agregar(raiz,'p','Esta es una captura del piloto. Ejecuta «Actualizar informe» para consultar las respuestas nuevas.');
+ const grid=agregar(raiz,'div','','grid');
+ for(const [etiqueta,n] of [['Invitaciones',filas.length],['Iniciaron',filas.filter(f=>f.antes).length],['Misión verificada',filas.filter(f=>f.integracion).length],['Ambas rondas',pares.length]]){
+   agregar(agregar(grid,'article',etiqueta),'b',n);
+ }
+ const panel=agregar(raiz,'section');
+ agregar(panel,'h2','Aciertos por concepto');
+ agregar(panel,'p','Solo se comparan quienes respondieron ambas rondas. Las respuestas pendientes quedan fuera del cálculo.');
+ if(!pares.length)agregar(panel,'h3','Todavía no hay comparaciones completas.');
+ else{
+   const tabla=agregar(agregar(panel,'div','','scroll'),'table');
+   const cabecera=agregar(tabla,'tr');
+   for(const t of ['Concepto','Antes','Después','Mejoran','Bajan'])agregar(cabecera,'th',t);
+   temas.forEach((tema,i)=>{
+     const tr=agregar(tabla,'tr');
+     agregar(tr,'th',tema);
+     for(const filtro of [f=>bien(f,i,0),f=>bien(f,i,1),f=>!bien(f,i,0)&&bien(f,i,1),f=>bien(f,i,0)&&!bien(f,i,1)])
+       agregar(tr,'td',pares.filter(filtro).length+'/'+pares.length);
+   });
+   agregar(panel,'h3','Dificultades declaradas');
+   banco.dificultad.forEach((motivo,i)=>{
+     const n=pares.filter(f=>f.dificultad===i).length;
+     if(n)agregar(panel,'p',motivo+' · '+n);
+   });
+   agregar(panel,'small','Una muestra pequeña describe desempeño inmediato. No permite deducir cuánto durará el aprendizaje.');
+ }
+ agregar(raiz,'h2','Recorridos individuales');
+ const tipos={conflicto:'Conflicto resuelto',automatica:'Fusión automática',avance:'Avance rápido',lineal:'Historia lineal'};
+ for(const f of filas){
+   const item=agregar(raiz,'details'),resumen=agregar(item,'summary');
+   agregar(resumen,'strong',f.id);
+   agregar(resumen,'span',!f.antes?'Sin iniciar':f.despues?'Completó las preguntas':'Cierre pendiente');
+   agregar(resumen,'span',f.antes?puntaje(f,0)+' → '+(f.despues?puntaje(f,1):'…'):'—');
+   if(!f.antes){agregar(item,'p','Sin respuestas recibidas.');continue}
+   agregar(item,'h3',tipos[f.integracion]||'Sin victoria verificada');
+   if(f.despues)agregar(item,'p',banco.ayuda[f.ayuda]+' · '+banco.dificultad[f.dificultad]);
+   temas.forEach((tema,i)=>{
+     agregar(item,'h3',tema);
+     for(const r of [0,1]){
+       const respuestas=r?f.despues:f.antes;
+       if(!respuestas)continue;
+       const q=banco.preguntas[r][i];
+       agregar(item,'div',(r?'Después':'Antes')+' · '+q[0]);
+       agregar(item,'p',(bien(f,i,r)?'✓ ':'✗ ')+(q[1][respuestas[i]]||'Aún no lo sé'));
+     }
+   });
+ }
+ const boton=agregar(raiz,'button','Imprimir resumen');
+ boton.onclick=()=>window.print();
+}
+if(datos.enlaces)invitaciones();else informe();
+</script>
+</html>

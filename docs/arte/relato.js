@@ -186,7 +186,7 @@ function iniciarRelato(partida,conGuia,detener,voz){
  const vistos=new Set();
  // Este marcador de lectura no forma parte de los comandos ni de la validación.
  try{
-   const memoria=JSON.parse(localStorage.getItem(clave));
+   const memoria=JSON.parse(partida.local.getItem(clave));
    if(memoria?.id===partida.datos.id)for(const nombre of memoria.vistos)vistos.add(nombre);
  }catch{ /* La sesión sigue funcionando sin almacenamiento. */ }
 
@@ -245,7 +245,7 @@ function iniciarRelato(partida,conGuia,detener,voz){
      if(vistos.has(nombre))return alCerrar?.();
      vistos.add(nombre);
      try{
-       localStorage.setItem(clave,JSON.stringify({id:partida.datos.id,vistos:[...vistos]}));
+       partida.local.setItem(clave,JSON.stringify({id:partida.datos.id,vistos:[...vistos]}));
      }catch{ /* Solo se recuerda durante esta sesión. */ }
      if(!conGuia())return alCerrar?.();
      abrir(nombre,{alCerrar});

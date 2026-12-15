@@ -81,11 +81,39 @@ def panel_assets(api):
     return generated
 
 
-def build(api=""):
+def pilot_assets(url):
+    if not re.fullmatch(r"https://[a-z0-9]+\.execute-api\.us-east-2\.amazonaws\.com/v1/piloto", url):
+        raise ValueError("Se esperaba la URL de /v1/piloto de API Gateway en Ohio")
+    page = Path("piloto.html")
+    html = (ROOT / page).read_text(encoding="utf-8")
+    marker = 'name="gitverse-piloto" content=""'
+    if html.count(marker) != 1:
+        raise ValueError("Falta el campo de configuración del piloto")
+    html = html.replace(marker, f'name="gitverse-piloto" content="{url}"')
+    assets = {}
+    for name in ("piloto.js", "piloto.css", "preguntas.json"):
+        path = Path("docs/piloto") / name
+        assets[path] = (ROOT / path).read_bytes()
+        version = sha256(assets[path]).hexdigest()[:12]
+        html = html.replace(f'"{path}"', f'"{path}?v={version}"')
+    assets[page] = html.encode("utf-8")
+    return assets
+
+
+def build(api="", piloto=""):
     if api and not re.fullmatch(r"https://[a-z0-9]+\.execute-api\.[a-z0-9-]+\.amazonaws\.com/v1/partidas", api):
         raise ValueError("Se esperaba la URL de /v1/partidas de API Gateway")
     files = [Path("index.html"), *(Path("docs/arte") / name for name in ASSETS)]
     generated = panel_assets(api)
+    if piloto:
+        extra = pilot_assets(piloto)
+        for name in ("estilo.css", "verificacion.js"):
+            path = Path("docs/arte") / name
+            version = sha256(generated[path]).hexdigest()[:12]
+            page = Path("piloto.html")
+            extra[page] = extra[page].replace(f'"{path}"'.encode(), f'"{path}?v={version}"'.encode())
+        files.extend(extra)
+        generated.update(extra)
     OUTPUT.parent.mkdir(exist_ok=True)
     with TemporaryDirectory(dir=OUTPUT.parent) as temp:
         archive = Path(temp) / OUTPUT.name
@@ -106,4 +134,6 @@ def build(api=""):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--api", default="", help="Dirección del verificador que devuelve CloudFormation")
-    build(parser.parse_args().api)
+    parser.add_argument("--piloto", default="", help="Dirección de la API de invitaciones")
+    args = parser.parse_args()
+    build(args.api, args.piloto)

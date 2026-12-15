@@ -3,6 +3,9 @@ const $=id=>document.getElementById(id);
 const parametros=new URLSearchParams(location.search);
 const aventura=parametros.has('aventura');
 const libre=aventura||parametros.has('libre');
+// El contenedor del piloto es del mismo origen. El iframe solo recibe su
+// espacio de guardado y dos acciones, nunca el código en la dirección del juego.
+const piloto=aventura&&parametros.has('piloto')&&parent!==window?parent.piloto:null;
 function elegirAventura(){
  if(!aventura)return 1;
  if(!parametros.has('nueva')){
@@ -17,7 +20,7 @@ function elegirAventura(){
  return numero;
 }
 const numeroAventura=elegirAventura();
-const partida = new Partida(aventura?'aventura':libre,undefined,numeroAventura);
+const partida = new Partida(aventura?'aventura':libre,piloto?()=>piloto.almacen:undefined,numeroAventura);
 const git = partida.git;
 // El commit de entrada es el punto de reanudación dentro del castillo.
 let patio=aventura&&git.base===null;
@@ -27,7 +30,7 @@ const voz=iniciarDialogos(sonido);
 const claveGuia=aventura?partida.clave.replace('gitverse:','gitverse:tutorial:'):'gitverse:tutorial:v1';
 let fase=null;
 if(libre){
- try{if(!aventura||partida.anterior)fase=localStorage.getItem(claveGuia)}catch{ /* Guía disponible durante la sesión. */ }
+ try{if(!aventura||partida.anterior)fase=partida.local.getItem(claveGuia)}catch{ /* Guía disponible durante la sesión. */ }
  if(!['placa','git','libre'].includes(fase))fase=partida.datos.acciones.length?'libre':'inicio';
  if(fase==='placa'&&partida.datos.acciones.length)fase='git';
 }
@@ -36,8 +39,8 @@ const hayDialogo=()=>!!document.querySelector('dialog[open]');
 function guardarFase(valor){
  fase=valor;
  try{
-   if(!valor)localStorage.removeItem(claveGuia);
-   else localStorage.setItem(claveGuia,valor==='volver'?'git':valor);
+   if(!valor)partida.local.removeItem(claveGuia);
+   else partida.local.setItem(claveGuia,valor==='volver'?'git':valor);
  }catch{ /* El progreso de Git se guarda por separado. */ }
 }
 if(aventura){
@@ -53,6 +56,7 @@ if(aventura){
   $('comicTop').hidden=false;
   $('mode').textContent='Modo libre →';
   $('mode').href='?libre';
+  if(piloto)document.querySelectorAll('footer a').forEach(a=>a.remove());
   $('roomPlan').querySelector('li:last-child span').textContent='Reúne ambas líneas en main y sincroniza las placas.';
 }else if(libre){
   $('mode').textContent='Probar solo el final →';
@@ -95,12 +99,13 @@ function modal(title,body,accept='',fn,resumen=null){
 $('accept').onclick=()=>{$('dialog').close();onAccept?.()};
 $('close').onclick=()=>$('dialog').close();
 function estadoGuardado(){
- $('saved').textContent=partida.aviso||((aventura?'Aventura '+numeroAventura+' · ':'')+
+ $('saved').textContent=partida.aviso||((piloto?'Piloto · ':aventura?'Aventura '+numeroAventura+' · ':'')+
    (partida.anterior?'✓ Guardado en este navegador':'Guardado automático'));
  $('saved').classList.toggle('warning',!!partida.aviso);
 }
 function reiniciar(){
- const detalle=aventura?'Se borrará solo la aventura '+numeroAventura+'. Las demás partidas se conservarán.':
+ const detalle=piloto?'Volverás al patio. Tus respuestas del piloto se conservan.':
+   aventura?'Se borrará solo la aventura '+numeroAventura+'. Las demás partidas se conservarán.':
    'Se borrará solo esta partida. Los otros modos conservarán sus avances.';
  modal('¿Reiniciar la partida?',detalle,'Reiniciar',()=>{
    if(partida.reiniciar()){
@@ -1076,7 +1081,7 @@ async function verificarFinal(){
  panel.dataset.estado='enviando';
  $('retry').hidden=true;
  $('result').textContent='Comprobando el recorrido…';
- const estado=await solicitarValidacion(apiPartidas,partida.datos);
+ const estado=piloto?await piloto.validar(partida.datos):await solicitarValidacion(apiPartidas,partida.datos);
  if(actual!==intento||panel.hidden||!$('dialog').open)return;
  panel.dataset.estado=estado;
  $('result').textContent=mensajesValidacion[estado];
@@ -1090,7 +1095,7 @@ function mostrarHistoria({commits,tipo,practica}){
  graph.style.width=width+'px';
  graph.replaceChildren(svg);
  $('historyCount').textContent='Historia de main · '+commits.length+' commits';
- $('practiceLink').hidden=practica||tipo==='conflicto';
+ $('practiceLink').hidden=!!piloto||practica||tipo==='conflicto';
  let actual;
  function elegir(i){
    const nodo=commits[i],[x,y]=positions[nodo.id];
@@ -1124,7 +1129,9 @@ function cruzar(){
  if(!git.ready)return;
  sonido.tocar('final');
  const resumen=resumenDeBit(partida.datos);
- modal('Bit vuelve a casa','¡Los dos ecos sonaron juntos! '+resumen.leccion,'Jugar de nuevo',reiniciar,resumen);
+ modal('Bit vuelve a casa','¡Los dos ecos sonaron juntos! '+resumen.leccion,
+   piloto?'Terminar y responder':'Jugar de nuevo',piloto?piloto.terminar:reiniciar,resumen);
+ if(piloto)return verificarFinal();
  if(apiPartidas&&location.protocol!=='file:'&&
     (location.origin==='https://gitverse.amplify.app'||apiPartidas==='/v1/partidas'))verificarFinal();
 }

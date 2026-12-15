@@ -1,0 +1,50 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--oro:#ffda83;--menta:#8df3df;--tinta:#191333;--nube:#d7cff2}
+body{margin:0;color:#fff4dd;font:16px/1.5 system-ui,sans-serif;min-height:100dvh;background:radial-gradient(ellipse at top,#34235e 0,transparent 70%),#0d0b21}
+button,a,input,label{cursor:pointer;touch-action:manipulation}
+button,a{font:inherit}
+button:not(.primary),a{border:0;background:none;color:var(--menta);text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--menta);outline-offset:3px}
+[hidden]{display:none!important}
+header,main{width:min(740px,94%);margin:auto}
+header,.barra,.acciones{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:24px 0 12px;color:var(--nube)}
+strong,h1,h2,legend,ol{font-family:var(--letra);font-weight:bold}
+strong{font-size:24px;color:var(--oro)}
+ol{padding:0;list-style:none;display:flex;gap:6px;margin:10px 0 24px;font-size:18px}
+li{flex:1;color:var(--nube);text-align:center;border-bottom:4px solid #504173;padding-bottom:6px}
+li[aria-current]{color:var(--oro);border-color:var(--oro)}
+li.hecho{border-color:var(--menta);color:var(--menta)}
+main{padding-bottom:32px}
+section{background:var(--tinta);border:2px solid #8268b7;box-shadow:0 0 0 3px #120c26,0 0 0 4px #503d78,0 10px 0 #100a22;padding:clamp(15px,4vw,30px);border-radius:7px}
+.patio{height:clamp(132px,25vh,230px);background:center 44%/cover url(../arte/patio-v1.png);display:flex;align-items:end;justify-content:center;border-radius:4px;border:2px solid #634a97}
+.patio::after{content:'';width:108px;aspect-ratio:48/40;background:url(../arte/bit-reposo-v1.png) 0 0/1600% 300%;image-rendering:pixelated;filter:drop-shadow(0 0 10px #ffba6e)}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.12;margin:0 0 14px}
+h1:focus{outline:none}
+.patio+h1{margin-top:22px}
+h2,legend{font-size:21px;line-height:1.25;color:var(--oro)}
+p{margin:10px 0;color:#e9e2fa}
+details,.nota{color:var(--nube);background:#261e47;padding:13px 16px;margin:18px 0;font-size:15px;border-left:4px solid #997dda}
+summary{color:var(--menta);cursor:pointer}
+fieldset{padding:0;margin:26px 0 20px;border:0;min-width:0}
+legend{margin-bottom:8px}
+label{display:flex;align-items:start;gap:11px;padding:10px 12px;margin:6px 0;border-radius:5px;border:1px solid #514272;background:#261e47}
+label:hover{border-color:var(--nube)}
+label:has(:checked){background:#183948;border-color:var(--menta);color:#cdfdf4}
+input{accent-color:var(--menta);flex:none;width:18px;height:18px;margin:3px 0 0}
+.acciones{margin-top:20px}
+#aviso:not(:empty){background:#56293e;color:#ffebe2;padding:14px;border:1px solid #ff9175}
+body.jugando>header,body.jugando main{display:none}
+#juego{height:100dvh;display:flex;flex-direction:column}
+.barra{background:var(--tinta);padding:6px 14px;border-bottom:2px solid #624984}
+.barra strong{font-size:20px}
+#resultado{color:var(--menta);font-size:14px}
+#sala{flex:1;min-height:0}
+iframe{display:block;border:0;width:100%;height:100%}
+@media(max-width:700px){
+ .barra{padding:5px 8px;gap:4px}
+ .barra button.primary{font-size:16px;padding:8px 9px 11px}
+ #resultado{order:3;flex-basis:100%;text-align:center;font-size:13px}
+ .acciones button{width:100%}
+ .barra strong{font-size:17px}
+}

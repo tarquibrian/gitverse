@@ -1,0 +1,83 @@
+{
+  "temas": [
+    "Ramas",
+    "Preparación",
+    "Conflictos"
+  ],
+  "preguntas": [
+    [
+      [
+        "Guardas un buscador en un commit de la rama menú. Creas perfil desde main, que no tiene el buscador. ¿Lo verás en perfil?",
+        [
+          "Sí, porque es el commit más reciente.",
+          "No, porque perfil parte de main y el cambio quedó en menú.",
+          "No, porque Git elimina los cambios al viajar."
+        ],
+        1
+      ],
+      [
+        "Preparas «Inicio» con git add. Lo cambias a «Portada» y haces git commit sin volver a prepararlo. ¿Qué se guarda?",
+        [
+          "«Inicio», porque es la versión preparada.",
+          "«Portada», porque es la última edición.",
+          "Las dos versiones en el mismo commit."
+        ],
+        0
+      ],
+      [
+        "Dos ramas cambian la misma línea de un botón y la fusión se detiene. ¿Qué harías?",
+        [
+          "Aceptaría la versión más nueva por su fecha.",
+          "Volvería a ejecutar la fusión sin modificar el archivo.",
+          "Combinaría los cambios necesarios, probaría el botón, prepararía el archivo y confirmaría la solución."
+        ],
+        2
+      ]
+    ],
+    [
+      [
+        "El mapa está confirmado en rutas. Abres fotos desde main, que no tiene el mapa. ¿Dónde lo buscarías?",
+        [
+          "En fotos, porque hereda el último cambio de cualquier rama.",
+          "En ninguna, porque desapareció al cambiar de rama.",
+          "En rutas, porque fotos parte de main."
+        ],
+        2
+      ],
+      [
+        "Preparas el color azul. Luego lo cambias a verde sin ejecutar otro git add. ¿Qué guardará git commit?",
+        [
+          "Verde, porque se editó al final.",
+          "Azul, porque fue el cambio preparado.",
+          "Ambos colores, porque están en el mismo archivo."
+        ],
+        1
+      ],
+      [
+        "Dos ramas modificaron la misma regla de descuentos y Git pide resolver un conflicto. ¿Qué harías?",
+        [
+          "Elegiría la regla correcta, probaría el cálculo, prepararía el archivo y confirmaría la solución.",
+          "Aceptaría cualquier versión que permita terminar el commit.",
+          "Repetiría la fusión hasta que Git decidiera."
+        ],
+        0
+      ]
+    ]
+  ],
+  "ayuda": [
+    "Solo usé el juego",
+    "Recibí ayuda externa",
+    "Prefiero no responder"
+  ],
+  "dificultad": [
+    "Saber qué hacer primero",
+    "Abrir el castillo",
+    "Activar las plataformas",
+    "Elegir la rama de origen",
+    "Usar la terminal",
+    "Resolver los puzles de los portales",
+    "Resolver el conflicto",
+    "Nada en particular",
+    "Otro motivo"
+  ]
+}
