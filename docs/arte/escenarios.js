@@ -100,8 +100,8 @@ function dibujar(aviso=''){
  if(clean){el('message').textContent=scenes[scene][3];return}
  if(!scene){
    el('message').textContent='Entra por un arco lateral para probar su puzle.';
-   el('back').textContent='Ir al pasado';
-   el('go').textContent='Ir al futuro';
+   el('back').textContent='Ir a Rebobina';
+   el('go').textContent='Ir a Altacielo';
    return;
  }
  const n=ruta.pasos.length;

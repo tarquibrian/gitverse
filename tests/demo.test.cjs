@@ -17,20 +17,20 @@ function eco(indice, teclas) {
 const git = cmd => ['git', 'git ' + cmd];
 function partida(compas, integrar) {
   const acciones = [
-    git('switch -c ayer'), eco(0, 'WSDWA'),
+    git('switch -c onda'), eco(0, 'WSDWA'),
     git('add ambar.ruta pulso.txt'), git('commit -m "Grabar el eco ámbar"'),
-    git('switch -c futuro main'), eco(1, 'WAAWWDSDDSDWWAA'),
+    git('switch -c luz main'), eco(1, 'WAAWWDSDDSDWWAA'),
     git('add cian.ruta pulso.txt'), git('commit -m "Grabar el eco cian"'),
-    git('merge ayer'), ['compas', compas],
+    git('merge onda'), ['compas', compas],
     git('add pulso.txt'), git('commit -m "Unir los ecos"'), git('switch main')
   ];
-  if (integrar) acciones.push(git('merge futuro'));
+  if (integrar) acciones.push(git('merge luz'));
   return {version:1, modo:'libre', id:'a'.repeat(32), acciones};
 }
 
 // Si cambia el formato, revisar también las medidas del README y del guion.
 const casos = [
-  ['Falta git merge futuro en main', partida([3,3], false), 422, 476],
+  ['Falta git merge luz en main', partida([3,3], false), 422, 476],
   ['Mezcla confirmada con tiempos distintos', partida([1,3], true), 422, 499],
   ['Dueto sincronizado en main', partida([3,3], true), 200, 499]
 ];

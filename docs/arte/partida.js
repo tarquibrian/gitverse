@@ -11,18 +11,21 @@ function ejecutarAccion(git, accion) {
   const [tipo, valor, pasos] = accion;
   if (tipo === 'git' && accion.length === 2 && typeof valor === 'string' &&
       valor === valor.trim() && !esConsulta(valor)) return git.run(valor);
-  if (tipo === 'eco' && accion.length === 3 && git.libre) return git.capture(valor, pasos);
+  if (tipo === 'nucleo' && accion.length === 1) return git.encender();
+  if (tipo === 'toma' && accion.length === 3) return git.resolver(valor, pasos);
+  if (tipo === 'colocar' && accion.length === 2) return git.colocar(valor);
+  if (tipo === 'eco' && accion.length === 3 && git.libre && !git.aventura) return git.capture(valor, pasos);
   if (tipo === 'compas' && accion.length === 2 && esCompas(valor)) return git.apply(valor);
   throw Error('Acción inválida');
 }
 
 function reproducir(partida, observar) {
   const {version, modo, id, acciones} = partida;
-  if (version !== 1 || !['libre','practica'].includes(modo) ||
+  if (version !== 1 || !['libre','practica','aventura'].includes(modo) ||
       typeof id !== 'string' || !/^[0-9a-f]{32}$/.test(id) || !Array.isArray(acciones)) {
     throw Error('Partida inválida');
   }
-  const git = new MotorGit({libre: modo === 'libre'});
+  const git = new MotorGit({libre: modo === 'libre', aventura: modo === 'aventura'});
   for (const accion of acciones) {
     const previo = {head:git.head, total:git.nodes.length};
     ejecutarAccion(git, accion);
@@ -32,16 +35,17 @@ function reproducir(partida, observar) {
 }
 
 function clavePartida(libre) {
+  if (libre === 'aventura') return 'gitverse:aventura';
   return libre ? 'gitverse:libre' : 'gitverse:practica';
 }
 
 class Partida {
   constructor(libre, almacenamiento = () => localStorage) {
-    const modo = libre ? 'libre' : 'practica';
+    const modo = libre === 'aventura' ? 'aventura' : libre ? 'libre' : 'practica';
     this.clave = clavePartida(libre);
     this.datos = {version: 1, modo, id: Array.from(crypto.getRandomValues(new Uint8Array(16)),
       n => n.toString(16).padStart(2,'0')).join(''), acciones: []};
-    this.git = new MotorGit({libre});
+    this.git = new MotorGit({libre: modo === 'libre', aventura: modo === 'aventura'});
     this.ensayo = null;
     this.aviso = '';
     try {
@@ -69,7 +73,7 @@ class Partida {
     if (accion[0] === 'git' && esConsulta(accion[1])) return this.git.run(accion[1]);
     const resultado = ejecutarAccion(this.git, accion);
     this.datos.acciones.push(accion);
-    if (accion[0] !== 'git' || this.git.clean || (this.git.busy && !this.git.applied && /^git\s+merge\s/.test(accion[1]))) {
+    if (accion[0] !== 'git' || !this.git.canMix || this.git.clean || (this.git.busy && !this.git.applied && /^git\s+merge\s/.test(accion[1]))) {
       this.ensayo = null;
     }
     this.guardar();
@@ -117,4 +121,4 @@ class Partida {
   }
 }
 
-if (typeof module !== 'undefined') module.exports = {Partida, reproducir};
+if (typeof module !== 'undefined') module.exports = {Partida, reproducir, clavePartida};

@@ -4,7 +4,7 @@
 
 **Hice un commit, cambié de rama y mi trabajo desapareció. ¿Dónde quedó?**
 
-GitVerse convierte esa duda en una aventura de pixel art para quienes empiezan con Git. Bit necesita mantener dos placas encendidas mientras cruza la puerta de casa. Graba un eco en el pasado y otro en el futuro, sigue sus historias en el mapa y reúne las dos voces en `main`.
+GitVerse convierte esa duda en una aventura de pixel art para quienes empiezan con Git. Bit necesita mantener dos placas encendidas mientras cruza la puerta de casa. Bit puede dividir su historia en líneas paralelas. Resuelve un puzle en cada una y reúne ambos ecos en `main`.
 
 Proyecto individual para la hackathon **AWS desde Cero** de Código Facilito. Se juega en español desde un navegador de escritorio, sin cuenta ni instalación.
 
@@ -17,9 +17,9 @@ Proyecto individual para la hackathon **AWS desde Cero** de Código Facilito. Se
 
 ## Cómo funciona
 
-Las cartas muestran el comando y su efecto antes de ejecutarlo. Con **Llevar a terminal** puedes editarlo y seguir jugando sobre el mismo historial. El [simulador](docs/arte/umbral-git.js) mantiene en memoria tres archivos, el índice, las ramas y los commits. La terminal solo opera sobre la partida.
+Las cartas muestran el comando y su efecto antes de ejecutarlo. Con **Llevar a terminal** puedes editarlo y seguir jugando sobre el mismo historial. El [simulador](docs/arte/umbral-git.js) mantiene en memoria los archivos de la misión, el índice, las ramas y los commits. La terminal solo opera sobre la partida.
 
-Puedes crear ramas con nombres propios, preparar archivos por separado o cancelar una fusión. También puedes ganar en una sola línea. El [desenlace](docs/arte/desenlace.js) recorre los commits que llegaron a `main` y explica las decisiones de tu partida. Las [pruebas con Git real](tests/test_flujo_git.py) reproducen casos equivalentes en repositorios temporales.
+Puedes crear ramas con nombres propios, preparar archivos por separado o cancelar una fusión. En modo libre también puedes ganar en una sola línea. El [desenlace](docs/arte/desenlace.js) recorre los commits que llegaron a `main` y explica las decisiones de tu partida. Las [pruebas con Git real](tests/test_flujo_git.py) reproducen casos equivalentes en repositorios temporales.
 
 ### Cómo se valida una partida en AWS
 
@@ -33,7 +33,7 @@ La [plantilla de AWS CloudFormation](api/infraestructura.cjs) define la API, la 
 
 ### Una misión, tres desenlaces
 
-Desde la raíz del repositorio, con Node.js, reproduce la [partida de la demo](docs/demo.md) y dos variantes. La [prueba](tests/demo.test.cjs) conecta el cliente al código de Lambda en local, sin red ni credenciales de AWS.
+Desde la raíz del repositorio, con Node.js, reproduce la partida del modo libre y dos variantes. La [prueba](tests/demo.test.cjs) conecta el cliente al código de Lambda en local, sin red ni credenciales de AWS.
 
 ```sh
 node --test --test-reporter=spec tests/demo.test.cjs
@@ -41,7 +41,7 @@ node --test --test-reporter=spec tests/demo.test.cjs
 
 | Qué cambia en el recorrido | Acciones | Cuerpo JSON | HTTP | Qué ocurre |
 | --- | ---: | ---: | ---: | --- |
-| Vuelves a `main` y omites `git merge futuro` | 13 | 476 bytes | 422 | El dueto sigue en `futuro` |
+| Vuelves a `main` y omites `git merge luz` | 13 | 476 bytes | 422 | El dueto sigue en `luz` |
 | Integras las voces en tiempos distintos | 14 | 499 bytes | 422 | Las placas se encienden por separado |
 | Integras las dos voces en el tercer tiempo | 14 | 499 bytes | 200 | Bit vuelve a casa |
 
@@ -51,18 +51,22 @@ La validación demuestra que la secuencia funciona. Para evaluar si alguien pued
 
 ## Jugar
 
-Elige un modo en la [pantalla de inicio](https://gitverse.amplify.app/).
+La [versión local](index.html) ofrece tres partidas independientes. La [demo pública](https://gitverse.amplify.app/) conserva la versión anterior con el recorrido libre y la práctica. El nuevo flujo todavía no está publicado.
 
-- **Empezar aventura.** Empieza en «Silencio», con las dos placas vacías. Si es tu primera partida, elige **Aprender con Bit**.
-- **Practicar un conflicto.** Empiezas con dos ramas divergentes. Elige «Reunir ecos» o escribe `git merge main` en la terminal. Ajusta las notas, prepara el resultado y crea un anclaje. Después lleva la mezcla a `main`.
+- **[Aventura](docs/arte/interfaz.html?aventura)**. El núcleo y las dos líneas paralelas enseñan a trabajar desde una base compartida.
+- **[Modo libre](docs/arte/interfaz.html?libre)**. Conserva las partidas de la aventura anterior. Permite completar todo en `main`.
+- **[Practicar un conflicto](docs/arte/interfaz.html)**. Empiezas con dos ramas divergentes. Usa «Reunir ecos» o `git merge main` y sincroniza las voces.
 
 ### Tu primera partida
 
-1. **Pisa el cuadrado ámbar y vuelve al círculo.** Toca las marcas del suelo o usa las flechas. La luz se apaga al alejarte. Necesitas dos ecos, copias de Bit que pisen las placas mientras tú cruzas.
-2. **Guarda el primer eco.** Una rama es una línea de tiempo. En «Abrir línea» puedes dejar el nombre sugerido y «Viajar al crear» activado. Pulsa «Ejecutar». Entra en Rebobina, repite la secuencia y pulsa «Llevar eco a Umbral». Ejecuta «Preparar» y «Anclar» para guardar tu grabación.
-3. **Crea la segunda rama desde `main`.** El primer eco queda en la rama anterior. En Altacielo, visita las 15 losetas y termina bajo el cristal. Lleva el eco a Umbral, prepáralo y ánclalo.
-4. **Reúne las dos historias.** En la segunda rama, trae la primera con «Reunir ecos». Si hay conflicto, pon las dos notas en la misma columna, aplica la mezcla, prepara y ancla.
-5. **Vuelve a casa.** Usa «Viajar» para volver a `main`, la línea principal. Desde allí, usa «Reunir ecos» para traer la rama con la mezcla y cruza la puerta central.
+1. **Enciende el núcleo.** Elige «Aprender con Bit» y toca el círculo central o pulsa E. Ejecuta «Preparar» y «Anclar» para confirmar `nucleo.txt` en `main`. Se encienden los portales.
+2. **Crea una línea.** Ejecuta «Abrir línea» con «Viajar al crear». Al separarse de su fantasma, Bit entra en una nueva rama. Los dos portales siguen disponibles. Cada portal lleva a un puzle y conserva la rama activa.
+3. **Deja tu primer eco.** Por ejemplo, entra en Rebobina, repite la cinta y pulsa «Llevar eco a Umbral». Toca «Dejar mi eco» sobre el cuadrado ámbar. Prepara y ancla la ruta y el ritmo.
+4. **Bifurca desde el mismo núcleo.** Crea otra línea desde `main`. Verás el fantasma del primer eco, pero su placa seguirá apagada. Completa Altacielo, vuelve y deja el eco en el rombo cian. Prepara y ancla. Puedes empezar por cualquiera de las salas.
+5. **Reúne las líneas.** En la segunda rama, trae la primera con «Reunir ecos». Ante un conflicto, pon ambas notas en la misma columna, aplica la mezcla, prepara y ancla.
+6. **Vuelve a casa.** Usa «Viajar» para regresar a `main`, integra la rama que contiene la mezcla y cruza la puerta central.
+
+Las ramas avanzan en paralelo desde un punto común. Juegas una por vez, sin cronómetro. Si resolviste un puzle en `main`, puedes abrir una línea y colocar allí la grabación.
 
 **Ver misión** muestra qué ecos tienes en la rama actual y qué falta para cruzar. **Pista** explica la sugerencia. Puedes usar **Ocultar guía** y **Ver guía** sin perder la partida. Si prefieres explorar, elige **Jugar sin guía**. Puedes empezar por cualquiera de los dos arcos.
 
@@ -71,14 +75,14 @@ Elige un modo en la [pantalla de inicio](https://gitverse.amplify.app/).
 
 **Recorre Umbral.** Mueve a Bit con las flechas o WASD. También puedes tocar el suelo o elegir un arco para que camine hasta él y entre. Prueba a pisar una placa y alejarte. Tu luz se apaga al salir y necesitas un eco que la mantenga encendida. Pulsa **E** cerca de un objeto para interactuar.
 
-Visitar una época conserva la rama en la que estás. En local, `git switch` conserva las ediciones compatibles y lo preparado. Si el viaje sobrescribiría tu trabajo, el juego señala el archivo y te quedas en tu rama.
+Visitar una sala conserva la rama en la que estás. En local, `git switch` conserva las ediciones compatibles y lo preparado. Si el viaje sobrescribiría tu trabajo, el juego señala el archivo y te quedas en tu rama.
 
 **Graba los ecos.** En cada puzle, toca un destino o pulsa **↑** o **W** para entrar desde el arco. Cada pulsación de las flechas o WASD mueve a Bit un paso.
 
 - En **Rebobina**, sigue los cinco símbolos de la cinta. Una nota equivocada conserva tus aciertos. Usa **Ocultar pista** para probar de memoria.
 - En **Altacielo**, salta por las quince losetas sin repetir ninguna. Guarda el cristal para el final. Con **Deshacer** o **Retroceso** puedes volver sobre tus pasos.
 
-Al terminar, **Repetir eco** te muestra el recorrido. Puedes detener la reproducción en cualquier momento. Pulsa **Llevar eco a Umbral** para incorporar la grabación a los cambios de tu rama. Aún falta prepararla y confirmarla con Git.
+Al terminar, **Repetir eco** te muestra el recorrido. Puedes detener la reproducción en cualquier momento. Pulsa **Llevar eco a Umbral**. En modo libre se edita la ruta al regresar. En aventura se edita al dejar el eco en la placa. Aún falta prepararla y confirmarla con Git.
 
 **Escucha los ecos.** Las placas de Rebobina suenan a recreativa y las losetas de Altacielo, a cristal. Abre **Compás** para escuchar ambas voces al ritmo de las luces. Cuando las notas coinciden, suenan juntas. La puerta central se ilumina y suena un acorde al quedar lista en `main`.
 
@@ -101,11 +105,11 @@ Cada carta muestra el comando y su efecto. **Ejecutar** lo aplica a la partida. 
 | Enter | Confirmar el nombre de la rama o el mensaje de anclaje, o enviar el comando en la terminal |
 | Esc | Cerrar un diálogo, salir del puzle sin llevar el eco, detener un desplazamiento o regresar a las cartas desde la terminal |
 
-La puerta se abre cuando las dos grabaciones suenan al mismo tiempo en la versión confirmada de `main` y no quedan cambios pendientes. Una solución sin conflictos también es válida.
+La puerta se abre cuando las dos grabaciones suenan al mismo tiempo en la versión confirmada de `main` y no quedan cambios pendientes. En aventura ambas líneas independientes deben haberse integrado en `main`.
 
 **Explora el desenlace.** Cuando Bit vuelve a casa, elige un punto de la historia o usa las flechas del resumen para repasar los commits que llegaron a `main`, incluido «Silencio». Puedes ver en qué rama se creó cada uno y por qué Git pudo avanzar, combinar los cambios o pedirte una decisión. Recorrer el gráfico deja intacta tu partida. Si completaste la aventura sin resolver un conflicto, el cierre ofrece un enlace a la práctica.
 
-**Continuar una partida.** La aventura y la práctica se guardan por separado en este navegador. Para conservar un eco, termina el puzle y llévalo a Umbral. Puedes cerrar la pestaña incluso durante un conflicto y retomar la mezcla desde el inicio. El botón ↻ pide confirmación y reinicia solo el modo abierto. Si el navegador bloquea el guardado, aparece un aviso y puedes seguir jugando durante la sesión.
+**Continuar una partida.** La aventura, el modo libre y la práctica se guardan por separado en este navegador. Para conservar un eco, termina el puzle y llévalo a Umbral. Puedes cerrar la pestaña incluso durante un conflicto y retomar la mezcla desde el inicio. El botón ↻ pide confirmación y reinicia solo el modo abierto. Si el navegador bloquea el guardado, aparece un aviso y puedes seguir jugando durante la sesión.
 
 </details>
 
@@ -142,7 +146,7 @@ El 13 de diciembre de 2026 se publicó la [primera demo](https://github.com/tarq
 1. Revisa el plan, el saldo de créditos y los [avisos de uso](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/tracking-free-tier-usage.html). La API pública consume recursos. Los [límites de solicitudes](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-throttling.html) son aproximados y no fijan un presupuesto.
 2. Ejecuta `node api/infraestructura.cjs`. En CloudFormation, en Ohio (`us-east-2`), crea o actualiza la pila `gitverse-validacion` con `dist/gitverse-api.json`. Revisa los siete recursos y el rol de ejecución de Lambda sin políticas asociadas. Solo la ruta `POST /v1/partidas` de esta API obtiene permiso para invocar la función. Se usa Node.js 24, 128 MB y 3 segundos de tiempo máximo.
 3. Con la pila activa, obtén su salida `URL` y genera el ZIP con `--api`. Sin esa opción el ZIP funciona de forma autónoma. El origen web configurado para la verificación es `https://gitverse.amplify.app`.
-4. Publica `dist/gitverse.zip` en Amplify. Completa la práctica y comprueba «Verificada · Conflicto resuelto». Repite desde Silencio en una sola rama y comprueba «Verificada · Historia lineal».
+4. Publica `dist/gitverse.zip` en Amplify. Completa la práctica y comprueba «Verificada · Conflicto resuelto». Comprueba la aventura con las dos líneas desde el núcleo. En modo libre, juega en una sola rama y comprueba «Verificada · Historia lineal».
 
 Con AWS CLI v2, una sesión autorizada y el perfil local `gitverse`, estos comandos preparan la actualización de la aplicación existente. Si cambia el motor, actualiza primero la pila para que Lambda y el navegador apliquen las mismas reglas.
 
@@ -166,4 +170,4 @@ Para retirar el verificador, publica el ZIP autónomo y elimina la pila de valid
 
 La [especificación](GITVERSE.md) documenta la misión, sus reglas y el alcance previsto. Las fichas de [Bit](docs/arte/bit-v1.md), [Umbral](docs/arte/umbral-v1.md) y [los escenarios](docs/arte/escenarios-v1.md) detallan el proceso artístico, incluidas las imágenes generadas con Codex y la hoja de animación dibujada por separado.
 
-El [diseño de los fantasmas](docs/fantasmas.md) propone la próxima interacción con las placas. Las pruebas en repositorios temporales documentan cuándo Git conserva el trabajo al cambiar de rama y cuándo bloquea el viaje. La mecánica visual sigue en diseño.
+Las [reglas de los fantasmas](docs/fantasmas.md) explican qué queda en cada línea al viajar. Las pruebas en repositorios temporales documentan cuándo Git conserva el trabajo al cambiar de rama y cuándo bloquea el viaje.

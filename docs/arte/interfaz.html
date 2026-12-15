@@ -41,6 +41,10 @@
   </svg>
   <i id="target" hidden></i>
   <div class="sprite" id="amber"></div><div class="sprite" id="cyan"></div>
+  <div class="sprite" id="shadow" hidden aria-hidden="true"></div>
+  <span id="shadowName" class="ghost-label" hidden></span>
+  <span id="amberName" class="ghost-label" hidden></span>
+  <span id="cyanName" class="ghost-label" hidden></span>
   <div class="sprite" id="bit" aria-hidden="true"></div>
   <div id="wave"></div>
   <button id="exit" class="portal" aria-label="Examinar la puerta"><span hidden>Cruzar el portal</span></button>
@@ -139,20 +143,20 @@
  </div>
  </div>
 </section>
-<footer><span>GITVERSE &nbsp; ✦ &nbsp; EL ÚLTIMO COMPÁS</span><span id="saved" role="status"></span><a href="../../index.html">Volver al inicio</a><a id="mode" href="?libre">Ir a la aventura →</a></footer>
+<footer><span>GITVERSE &nbsp; ✦ &nbsp; EL ÚLTIMO COMPÁS</span><span id="saved" role="status"></span><a href="../../index.html">Volver al inicio</a><a id="mode" href="?aventura">Ir a la aventura →</a></footer>
 </main>
-<dialog id="puzzle" aria-label="Grabar un eco"><iframe data-src="escenarios.html" title="Puzle de la época"></iframe></dialog>
+<dialog id="puzzle" aria-label="Grabar un eco"><iframe data-src="escenarios.html" title="Puzle de la sala"></iframe></dialog>
 <dialog id="story" aria-labelledby="storyTitle" aria-describedby="storyText">
  <div class="story-scene" aria-hidden="true">
   <div class="sprite memory amber"></div><div class="sprite memory cyan"></div>
   <div class="sprite hero"></div>
-  <span class="past">Pasado</span><span class="home">Casa</span><span class="future">Futuro</span>
+  <span class="arcade">Rebobina</span><span class="home">Casa</span><span class="city">Altacielo</span>
  </div>
  <div class="story-copy">
   <small>✦ &nbsp; UMBRAL &nbsp; / &nbsp; EL ÚLTIMO COMPÁS</small>
   <h2 id="storyTitle">¿Me ayudas a volver a casa?</h2>
   <p id="storyText">Soy Bit. Para abrir la puerta del centro tengo que pisar <strong>las dos placas a la vez</strong>. ¡Pero se apagan cuando me alejo!</p>
-  <p>Mi luz se partió entre el pasado y el futuro. En cada portal lateral puedes grabar un <strong>eco</strong>, una copia de mí que pisará una placa. Usa las cartas de Git para reunir los dos ecos.</p>
+  <p id="storyPower">Cada portal abre un puzle. Resuélvelo para grabar un <strong>eco</strong>, una copia de mí que pisará una placa. Usa las cartas de Git para reunir los dos ecos.</p>
   <div class="story-actions">
    <button id="learn" class="primary" autofocus>Aprender con Bit <span aria-hidden="true">→</span></button>
    <button id="skip">Jugar sin guía</button>

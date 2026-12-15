@@ -1,8 +1,10 @@
 # GitVerse
 
-**Especificación v1.0 · Alcance del MVP · 13 de diciembre de 2026**
+**Especificación local v1.1 · Líneas paralelas · 14 de diciembre de 2026**
 
 Aventura de puzles en pixel art para una persona, en español y en navegador de escritorio. Duración objetivo de 8 a 12 minutos. El jugador aprende las reglas de Git al explorar las consecuencias de sus decisiones. Puede empezar y terminar con cartas, usar la terminal desde el primer momento o combinar ambas a su ritmo.
+
+**Poder de Bit.** En el núcleo de Umbral, Bit puede dividir una historia en dos líneas de tiempo paralelas. Ambas empiezan con los mismos portales encendidos. Las salas son lugares, las ramas son versiones del mundo. Es posible visitar ambas salas desde una misma rama. El paralelismo describe cómo se bifurca la historia. Una sola persona juega por turnos, sin límite de tiempo.
 
 ### Alcance de la entrega
 
@@ -11,9 +13,9 @@ Aventura de puzles en pixel art para una persona, en español y en navegador de 
 | Incluido en el MVP | Cómo comprobarlo |
 | --- | --- |
 | Entrada en español, para una persona, desde un enlace público | En una ventana privada se entiende el objetivo y se puede comenzar desde «Silencio» o practicar una fusión. Sin cuenta ni instalación. |
-| Umbral, Rebobina y Altacielo | Se completan la secuencia de cinco símbolos y el camino de quince losetas en cualquier orden. Cada recorrido vuelve a la línea activa como edición local. |
+| Umbral, Rebobina y Altacielo | Se completan la secuencia de cinco símbolos y el camino de quince losetas en cualquier orden. En aventura cada grabación se convierte en una edición local al colocarla en su placa. |
 | Cartas, terminal, ayuda contextual y mapa | Se puede crear una rama con nombre propio, inspeccionar el efecto de una carta, pasarla a la terminal y seguir con cartas sin duplicar la acción. |
-| Integración y recuperación | El jugador puede cancelar un conflicto, reintentarlo y corregir una mezcla desfasada después del commit. La puerta también admite una historia lineal. |
+| Integración y recuperación | El jugador puede cancelar un conflicto, reintentarlo y corregir una mezcla desfasada después del commit. El modo libre admite una historia lineal. |
 | Continuar y reiniciar | Al recargar se recuperan los anclajes, la rama activa, las ediciones, lo preparado y una posible fusión pendiente. La práctica final se guarda aparte. Reiniciar pide confirmación. |
 | Desenlace y aprendizaje | Solo se cruza con ambas rutas sincronizadas y confirmadas en `main`, sin cambios pendientes. El resumen explica el historial real y permite volver a jugar. |
 | Demo en AWS | El enlace abre la misión y, al terminar, se solicita la validación del recorrido. Una interrupción del servicio deja disponible el desenlace local y permite reintentar. |
@@ -26,7 +28,15 @@ Aventura de puzles en pixel art para una persona, en español y en navegador de 
 
 La [demo pública en AWS Amplify](https://gitverse.amplify.app/) permite completar la misión y practicar el conflicto sin iniciar sesión. Ambos modos guardan su progreso por separado y verifican la solución en AWS al cruzar el portal. Quedan pendientes las pruebas con jugadores y el video de entrega.
 
-**Prueba local.** Abre la [pantalla de inicio](index.html) en el navegador. «Empezar aventura» inicia una [partida libre](docs/arte/interfaz.html?libre) en `main` con los dos arcos disponibles. «Practicar un conflicto» abre el [último compás](docs/arte/interfaz.html) con las grabaciones en ramas divergentes. El inicio ofrece continuar cada modo por separado. La [galería de escenarios](docs/arte/escenarios.html) sigue disponible por separado.
+**Prueba local.** Desde el [inicio](index.html) puedes abrir tres partidas con guardados independientes.
+
+| Modo | Objetivo |
+| --- | --- |
+| [Aventura](docs/arte/interfaz.html?aventura) | Enciende el núcleo en `main`, crea dos líneas desde él, deja un eco en cada una e integra ambas historias. |
+| [Libre](docs/arte/interfaz.html?libre) | Conserva las partidas del recorrido original. Permite ganar sin ramas y graba el eco al volver del puzle. |
+| [Practicar un conflicto](docs/arte/interfaz.html) | Empieza con dos grabaciones en ramas divergentes y la fusión pendiente de iniciar. |
+
+La versión pública conserva el flujo anterior. El núcleo y las siluetas se prueban en local. La [galería de escenarios](docs/arte/escenarios.html) sigue disponible por separado.
 
 El panel de Umbral evolucionó desde el [primer diseño](docs/arte/interfaz-v1.png) hasta las [cartas ilustradas](docs/arte/cartas.svg) y las pistas de Bit.
 
@@ -34,7 +44,7 @@ El panel de Umbral evolucionó desde el [primer diseño](docs/arte/interfaz-v1.p
 
 | Estado | Decisiones |
 | --- | --- |
-| Definido para el prototipo | Bit, Umbral, vista fija en tres cuartos, épocas retro y futura, puzles de ecos, una misión con desenlace, cartas y terminal intercambiables, ayuda contextual y reglas de Git coherentes. |
+| Definido para el prototipo | Bit, Umbral, vista fija en tres cuartos, salas de estética retro y futurista, puzles de ecos, una misión con desenlace, cartas y terminal intercambiables, ayuda contextual y reglas de Git coherentes. |
 | Por calibrar jugando | Duración, cantidad de cartas visibles y momento de ofrecer una pista. Los 8 a 12 minutos son un objetivo de diseño. |
 | Referencia visual disponible | [Bit y sus ecos](docs/arte/bit-v1.md), con lámina de personaje, paleta, gestos y hoja de sprites de reposo frontal. |
 | Escenarios | [Dirección artística de los tres mundos](docs/arte/escenarios-v1.md) y [maqueta interactiva de los puzles](docs/arte/escenarios.html). Las fichas de arte también contienen ideas para versiones posteriores. |
@@ -54,11 +64,11 @@ Bit es una pequeña estrella con bufanda naranja. En Umbral, un observatorio fue
 
 **Identidad de Bit.** La estrella marfil conserva su bufanda bermellón en todas las líneas temporales. Las dos puntas de la bufanda repiten la bifurcación de la puerta. Los ecos conservan su silueta y toman el color y la figura de su placa. La [guía de personaje](docs/arte/bit-v1.md) incluye la [prueba animada de reposo](docs/arte/bit-reposo-v1.gif) y la especificación de los fotogramas.
 
-**Primero se juega.** En la introducción, Bit cuenta que su luz se partió entre pasado y futuro. «Aprender con Bit» invita a pisar una placa y volver al círculo. «Pisa aquí» y «Vuelve aquí» señalan el suelo. Al alejarse se apaga la luz y aparece la primera carta. «Viajar al crear» viene marcado en las nuevas ramas sugeridas por la guía. El jugador puede cambiar esa elección y empezar por cualquiera de los dos arcos. «Jugar sin guía» omite el tutorial.
+**Primero se juega.** En aventura, Bit pide encender el círculo central con E o «Encender núcleo». El cambio aparece como `nucleo.txt`. Prepararlo y confirmarlo en `main` despierta los dos portales. La carta «Abrir línea» sugiere un nombre editable y activa «Viajar al crear». Al cambiar de rama se ve el fantasma de salida. Puedes entrar en cualquiera de las dos salas. Cuando vuelves con una toma, «Dejar mi eco» te lleva a la placa y aplica la grabación. También puedes llegar caminando y pulsar E.
 
-**Acompañamiento opcional.** La [guía interactiva](docs/arte/tutorial.js) lee las ramas, los archivos y el estado de la fusión para sugerir el siguiente paso. «Pista» explica el motivo. El jugador puede abrir la carta sugerida, llevarla a la terminal o tomar otra decisión. «Ver misión» resume los dos puzles y el estado de la puerta. Al empezar y cuando toca cruzar un portal, el resumen ocupa el lugar de las cartas en el recorrido guiado. «Ver cartas y terminal» o los atajos permiten abrir los controles en cualquier momento. «Ocultar guía» conserva los avances. «Ver guía» o «? → Historia y tutorial» permiten retomar la guía. La práctica de conflicto tiene acceso directo.
+**Acompañamiento opcional.** La [guía](docs/arte/tutorial.js) usa los archivos y los ancestros de cada rama para sugerir el siguiente paso. «Ver misión» muestra qué grabaste, qué puedes colocar y qué conservan otras ramas. «Pista» explica la acción. «Ver cartas y terminal» mantiene las dos formas de practicar Git. En el modo libre, el tutorial enseña primero a pisar una placa y regresar al círculo.
 
-El navegador guarda la preferencia del tutorial aparte de las dos partidas. Las respuestas, las pistas y las pisadas quedan fuera del historial que valida el servidor. Reiniciar la aventura vuelve a ofrecer la introducción.
+El navegador guarda la preferencia del tutorial aparte de las tres partidas. Las respuestas, las pistas y las pisadas quedan fuera del historial que valida el servidor. Reiniciar la aventura vuelve a ofrecer la introducción.
 
 Los objetivos en pantalla hablan de Bit y su mundo, por ejemplo «Deja un eco en la placa ámbar». Los nombres de Git se ven en las cartas y la terminal. Las instrucciones técnicas de este documento sirven para diseñar y comprobar la misión. La partida evita exigir al jugador que reproduzca una lista de comandos.
 
@@ -66,7 +76,7 @@ Los objetivos en pantalla hablan de Bit y su mundo, por ejemplo «Deja un eco en
 
 1. Una grabación válida del arcade activa el cuadrado ámbar. Otra de la ciudad activa el rombo cian.
 2. En un ciclo de cuatro tiempos, cada eco llega a su placa una vez y ambos coinciden en el mismo tiempo. Vale cualquiera de los cuatro. El propio juego reproduce el ciclo, sin exigir reflejos ni oído musical.
-3. La versión confirmada de `main` contiene ambas grabaciones y la partitura sincronizada. No quedan ediciones pendientes ni una fusión abierta.
+3. En aventura se exigen dos grabaciones independientes confirmadas en ramas distintas de `main` desde el núcleo. La versión confirmada de `main` contiene ambas grabaciones y la partitura sincronizada. No quedan ediciones pendientes ni una fusión abierta.
 4. El jugador elige «Cruzar el portal». Bit vuelve a casa y el resumen explica los pasos que condujeron al desenlace.
 
 **Historia al cruzar.** El [resumen interactivo](docs/arte/desenlace.js) reconstruye la partida en el navegador. El gráfico conserva los números originales y los padres de los commits alcanzables desde `main`. El total incluye «Silencio» y, en la práctica, las dos grabaciones iniciales. Cada punto revela la rama de creación y el mensaje de ese momento. Si `main` avanzó hasta un commit ya creado, el gráfico muestra el destino y la explicación distingue el avance de la creación. Las ramas que quedaron fuera de la integración siguen en el mapa general.
@@ -77,52 +87,52 @@ El desenlace conserva la misma prioridad que el verificador. Un conflicto resuel
 
 ## 2. Qué controla el jugador
 
-**Diseño de la próxima iteración.** Las [reglas de los fantasmas](docs/fantasmas.md) definen qué huella deja Bit al viajar, cómo se activa una placa y qué ocurre con los cambios sin confirmar. Incluyen los casos donde el simulador aún restringe viajes que Git permite. Las instrucciones de juego de esta página describen la versión actual.
+Las [reglas de los fantasmas](docs/fantasmas.md) explican qué ocurre al dejar una línea con trabajo pendiente y al volver a integrar ambas grabaciones.
 
 ### Una sala, dos tipos de viaje
 
 | Acción | Resultado observable | Equivalencia |
 | --- | --- | --- |
-| Atravesar el arco izquierdo o derecho | Bit viaja a una época para construir un recorrido. El nombre de la rama no cambia. | Trabajar en una parte del proyecto. |
+| Atravesar el arco izquierdo o derecho | Bit viaja a una sala para construir un recorrido. El nombre de la rama no cambia. | Trabajar en una parte del proyecto. |
 | Abrir una línea | Aparece un acceso con nombre en el anclaje de origen elegido. Hasta entrar, Bit sigue en la misma historia. | `git branch` |
-| Entrar en ese portal | La cámara y Bit conservan su posición en Umbral. Cambian los recorridos y la partitura disponibles. | `git switch` |
+| Cambiar de línea | En aventura la silueta permanece en el punto de salida. Cambian los recorridos y la partitura disponibles. | `git switch` |
 | Ensayar un recorrido | El eco reproduce el trazo. Se puede corregir antes de guardarlo. | Editar y probar localmente. |
 | Marcar una versión para conservarla | El mapa muestra lo que entraría en el siguiente anclaje. | `git add` |
 | Crear un anclaje | El mapa añade un punto con el mensaje elegido. Solo avanza la rama activa. | `git commit` |
 | Traer cambios de otra historia | La vista previa muestra origen, destino y qué se puede incorporar. | `git merge` |
 
-Cada época conserva su color y su arquitectura en todas las ramas. Los arcos disponibles para grabar un eco se distinguen por su etiqueta y sus luces. Crear dos ramas en el mismo punto deja las dos versiones idénticas. Solo se dibujan historias divergentes cuando los commits las separan.
+Cada sala conserva su color y su arquitectura en todas las ramas. Los arcos disponibles para grabar un eco se distinguen por su etiqueta y sus luces. Crear dos ramas en el mismo punto deja las dos versiones idénticas. Solo se dibujan historias divergentes cuando los commits las separan.
 
 ### Libertad para elegir las ramas
 
-El jugador decide qué quiere aislar. Puede abrir una rama por época, una por idea o una para ensayar el resultado sin tocar los originales. El juego sugiere dos líneas desde «Silencio» para descubrir el conflicto. La misión también acepta otra estrategia.
+Se pueden elegir los nombres, el orden y el lugar de la integración. La aventura pide que cada eco proceda de una línea independiente. El modo libre permite explorar otros flujos.
 
 | Decisión del jugador | Consecuencia en Umbral | Aprendizaje |
 | --- | --- | --- |
-| Llama a sus líneas `ayer` y `mañana` y crea varias copias antes de grabar. | Todas muestran el mismo número de anclaje. Al confirmar el primer recorrido solo avanza la activa. | Crear una rama añade un nombre al historial. |
-| Graba un eco en cada línea partiendo de «Silencio». | Al reunirlas, las rutas se incorporan y el jugador elige cómo reconciliar los dos cambios de `pulso.txt`. | La relación entre los cambios determina el conflicto. |
-| Crea `mezcla` desde `ayer` y allí integra `mañana`. | Puede experimentar, cancelar la fusión o confirmar. Las dos ramas de origen quedan intactas. Lleva el resultado a `main` cuando esté listo. | La rama activa recibe la integración. |
-| Abre la segunda línea después de confirmar el primer eco, partiendo de ese anclaje. | Hereda ese eco. Si `main` sigue siendo un ancestro, basta un avance rápido para recibir el resultado. | El punto de partida importa. |
-| Graba todo en `main` o evita la divergencia. | Aún tiene que resolver los dos puzles, ajustar el compás y confirmar el resultado. Puede ganar. | Sin ediciones incompatibles, la sincronización sigue siendo un puzle del mundo. |
+| Llama a sus líneas `onda` y `luz` y crea varias copias antes de grabar. | Todas muestran el mismo número de anclaje. Al confirmar el primer recorrido solo avanza la activa. | Crear una rama añade un nombre al historial. |
+| Graba un eco en cada línea partiendo del núcleo. | Al reunirlas, las rutas se incorporan y el jugador elige cómo reconciliar los dos cambios de `pulso.txt`. | La relación entre los cambios determina el conflicto. |
+| Crea `mezcla` desde `onda` y allí integra `luz`. | Puede experimentar, cancelar la fusión o confirmar. Las dos ramas de origen quedan intactas. Lleva el resultado a `main` cuando esté listo. | La rama activa recibe la integración. |
+| Abre la segunda línea después de confirmar el primer eco, partiendo de ese anclaje. | Hereda ese eco. En aventura, la guía propone abrir otra línea desde el núcleo. En modo libre puede continuar allí. | El punto de partida importa. |
+| En modo libre graba todo en `main` o evita la divergencia. | Aún tiene que resolver los dos puzles, ajustar el compás y confirmar el resultado. Puede ganar. | Sin ediciones incompatibles, la sincronización sigue siendo un puzle del mundo. |
 
 **Mapa y orientación.** El mapa dibuja un punto por anclaje y las conexiones con sus padres. La lista marca la rama activa y permite filtrar los nombres. No hay una cuota de ramas definida por la misión. Una rama extra sin integrar puede quedarse abierta al cruzar la puerta. «Abrir línea» muestra el anclaje de origen y los ecos que heredará. «Viajar al crear» permite entrar inmediatamente. Las ayudas se calculan desde el estado actual, sin exigir nombres concretos.
 
 ![Partida con dos recorridos y una tercera rama para integrarlos](docs/arte/mapa-ramas-v1.png)
 
-*En esta partida se crearon 16 ramas contando `main`. El mapa tiene solo cuatro anclajes. Las líneas `mi/ayer` y `mañana` siguen en sus grabaciones originales y `main` ya apunta al dueto.*
+*En esta partida se crearon 16 ramas contando `main`. El mapa tiene solo cuatro anclajes. Las ramas de trabajo siguen en sus grabaciones originales y `main` ya apunta al dueto.*
 
 **Cierre pedagógico.** Al cruzar, el resumen explica si la historia que llegó a `main` fue lineal, combinó cambios compatibles o incluyó un conflicto resuelto. Quien completó el objetivo sin resolver conflictos puede elegir «Probar solo el final» para practicar uno por separado.
 
 ### Espacios y controles
 
 - **Umbral.** Cámara fija desde arriba en tres cuartos. Las dos placas y la puerta siempre están a la vista. E en el círculo central abre el mapa temporal o el compás cuando están disponibles ambos ecos.
-- **Desplazamiento.** WASD, flechas o un toque en el suelo. E activa la acción que aparece al acercarse. Elegir un portal lleva a Bit hasta el arco y lo activa al llegar. Una nueva dirección o Esc cancelan ese viaje. Las pisadas iluminan las placas momentáneamente, sin modificar la partitura. Al recargar, Bit reaparece en el círculo. Los pasos por la sala quedan fuera del historial de Git y de la verificación en AWS.
-- **Rebobina · Pasado.** Entre recreativas y casetes, Bit repite una secuencia de cinco símbolos sobre cuatro placas. Puede consultar la cinta y conservar sus aciertos al equivocarse. El arcade marca el primer tiempo para ensayar la pista ámbar.
-- **Altacielo · Futuro.** Bit cruza una pasarela sobre las nubes. Tiene que pisar las quince losetas una vez cada una, desde el centro inferior hasta el cristal del centro superior. Puede deshacer pasos. La ciudad marca el tercer tiempo para ensayar la pista cian.
-- **Grabación.** En las dos épocas se empieza con ↑ o W desde el arco o tocando el primer destino. Cada pulsación mueve a Bit un paso. Los aciertos se registran al llegar. En Altacielo, Retroceso o «Deshacer» cancela el salto en curso o retira el último paso. «Repetir eco» reproduce una copia del recorrido completo. «Llevar eco a Umbral» lo incorpora a la rama activa como edición local.
+- **Desplazamiento.** WASD, flechas o un toque en el suelo. E activa la acción que aparece al acercarse. Elegir un portal lleva a Bit hasta el arco y lo activa al llegar. Una nueva dirección o Esc cancelan ese viaje. Las pisadas iluminan las placas momentáneamente, sin modificar la partitura. Al recargar, Bit reaparece en el círculo. Se recuperan las grabaciones y las ramas, mientras las posiciones de salida se recuerdan solo durante la sesión de la página. Los pasos por la sala quedan fuera del historial de Git y de la verificación en AWS.
+- **Rebobina · Arcade.** Entre recreativas y casetes, Bit repite una secuencia de cinco símbolos sobre cuatro placas. Puede consultar la cinta y conservar sus aciertos al equivocarse. El arcade marca el primer tiempo para ensayar la pista ámbar.
+- **Altacielo · Pasarela.** Bit cruza una pasarela sobre las nubes. Tiene que pisar las quince losetas una vez cada una, desde el centro inferior hasta el cristal del centro superior. Puede deshacer pasos. La ciudad marca el tercer tiempo para ensayar la pista cian.
+- **Grabación.** En las dos salas se empieza con ↑ o W desde el arco o tocando el primer destino. Cada pulsación mueve a Bit un paso. Los aciertos se registran al llegar. En Altacielo, Retroceso o «Deshacer» cancela el salto en curso o retira el último paso. «Repetir eco» reproduce una copia del recorrido completo. En aventura, «Llevar eco a Umbral» conserva la toma y «Dejar mi eco» crea la edición en la placa.
 - **Proyección.** La partitura controla en qué tiempo se ilumina cada eco en su placa. La silueta y la forma de cada placa permiten reconocer ambas voces.
 - **Sonido.** Al ensayar en Compás, cada voz se oye en el mismo tiempo en que se ilumina. La mezcla simultánea comparte el mismo instante del reloj de audio. Las repeticiones conservan las notas a menor volumen. V o el altavoz permiten silenciar todo. La preferencia se guarda aparte de las partidas.
-- **Viajes.** Al entrar en una época y regresar a Umbral, un barrido de luz parte del lado de su arco. Las transiciones respetan la opción de movimiento reducido, conservan el control del personaje y dejan la rama activa intacta.
+- **Viajes.** Al entrar en una sala y regresar a Umbral, un barrido de luz parte del lado de su arco. Las transiciones respetan la opción de movimiento reducido, conservan el control del personaje y dejan la rama activa intacta.
 - **Entrada.** Clic o selección con Tab y Enter para los controles. M para el mapa, C para las cartas, T para la terminal y P para el compás. Al escribir en un campo de texto las letras solo introducen texto. Escape permite regresar a las cartas desde la terminal.
 - **Legibilidad.** La partitura muestra cuatro casillas, formas y un cursor de reproducción. Todas las pistas necesarias son visuales y textuales.
 
@@ -173,48 +183,35 @@ La advertencia del ejemplo aparece si el estado actual la justifica. Una fusión
 
 ## 3. Una misión en tres actos
 
-### I. La huella que se desvanece · 3 minutos
+### I. El núcleo compartido
 
-**Recorrido sugerido.** Bit descubre dos caminos que nacen del mismo punto. El jugador investiga la carta «Abrir línea». Los nombres y pasos de los tres actos ilustran una de las soluciones posibles.
-
-El tutorial propone guardar la primera voz en una rama propia. Si `main` sigue en «Silencio» y falta abrir la segunda línea, Bit pregunta dónde quedará la grabación al crear una rama desde `main`. Se puede responder, cambiar de respuesta u omitir la pregunta. Crear la segunda rama desde la primera ya terminada haría que heredara el eco. El juego nunca inventa una divergencia al fusionar.
-
-Otra opción, la que se muestra a continuación, es abrir las dos ramas desde «Silencio» antes de grabar. Bit reconoce la segunda rama y sugiere viajar a ella cuando haga falta.
+Enciende el núcleo en el círculo de Umbral. Preparar y confirmar el primer cambio enseña qué conserva un commit antes de pedir una bifurcación.
 
 ```bash
-git branch feat/ambar
-git branch feat/cian
-git switch feat/ambar
+git add nucleo.txt
+git commit -m "Encender el núcleo"
+git switch -c feat/ambar
 ```
 
-Se puede comenzar por cualquiera. Este ejemplo empieza en el pasado. El jugador recorre la combinación del arcade, vuelve a Umbral y conecta la grabación a la primera casilla del compás. La prueba enciende el cuadrado. El panel de cambios muestra dos archivos y permite inspeccionarlos antes de preparar.
+### II. Dos líneas desde el mismo punto
+
+Entra en Rebobina, repite la cinta y vuelve con la grabación. Usa «Dejar mi eco» en el cuadrado. El mundo edita la ruta y el ritmo. Confírmalos.
 
 ```bash
-git status
 git add ambar.ruta pulso.txt
-git commit -m "Proyectar el eco del arcade"
-git switch main
+git commit -m "Activar la placa ámbar"
+git switch -c feat/cian main
+```
+
+La silueta ámbar sigue visible pero no aporta su pulso a la segunda rama. Elige Altacielo, cruza la pasarela y deja el eco sobre el rombo. Las salas se pueden resolver en orden inverso y los nombres de las líneas son libres.
+
+```bash
+git add cian.ruta pulso.txt
+git commit -m "Activar la placa cian"
 git merge feat/ambar
 ```
 
-**Momento de aprendizaje.** Al volver a `main` desaparece el eco. Sigue guardado en `feat/ambar`. Al integrarlo vuelve a aparecer. Como `main` no había avanzado, se mueve su etiqueta hasta el commit ámbar sin crear otro punto. Es un avance rápido.
-
-### II. La ciudad suspendida · 3 minutos
-
-La rama cian nació antes de integrar el primer eco. Antes del salto, el mapa deja anticipar qué placa funcionará allí. El jugador entra, completa la ruta de la ciudad, conecta la grabación al tercer tiempo y prueba el rombo.
-
-```bash
-git switch feat/cian
-# El jugador construye la ruta cian y modifica la partitura.
-git add cian.ruta pulso.txt
-git commit -m "Proyectar el eco de la ciudad"
-```
-
-Cada eco enciende su placa en una historia distinta. El mapa muestra dónde se separaron. El jugador ve el objetivo «Reúne a tus dos ecos». Con `feat/cian` activa, puede elegir la carta «Reunir ecos» y seleccionar `main`, o escribir el mismo comando en la terminal.
-
-```bash
-git merge main
-```
+En el mapa, `main` aún apunta al núcleo. Si integraste la primera grabación antes de abrir la segunda línea, «Desde» ofrece el núcleo por su referencia de ancestro, por ejemplo `main~1` tras un avance de un commit.
 
 ### III. El último compás · 4 minutos
 
@@ -224,7 +221,7 @@ La incorporación de `ambar.ruta` es automática. `cian.ruta` sigue presente. La
 | --- | :---: | :---: | :---: | :---: | --- |
 | Base común | · | · | · | · | `-\|-\|-\|-` |
 | Actual · feat/cian | · | · | ◆ | · | `-\|-\|C\|-` |
-| Entrante · main | ■ | · | · | · | `A\|-\|-\|-` |
+| Entrante · feat/ambar | ■ | · | · | · | `A\|-\|-\|-` |
 | Ensayo desfasado | ■ | · | ◆ | · | `A\|-\|C\|-` |
 | Una solución | · | · | ■ ◆ | · | `-\|-\|AC\|-` |
 
@@ -237,7 +234,7 @@ La incorporación de `ambar.ruta` es automática. `cian.ruta` sigue presente. La
   -|-|C|-
   =======
   A|-|-|-
-  >>>>>>> main
+  >>>>>>> feat/ambar
   ```
 
 Al aplicar una solución, el editor reemplaza el bloque entero por una sola línea, por ejemplo `-|-|AC|-`. Después se prepara la decisión y se termina la fusión.
@@ -249,44 +246,44 @@ git commit -m "Sincronizar ambos ecos en el tercer tiempo"
 
 **Resolver el conflicto y cumplir el encargo son dos comprobaciones diferentes.** Se puede confirmar un compás desfasado. Git habrá terminado la fusión y la prueba de la puerta seguirá fallando. El jugador puede editar, preparar y confirmar la corrección sin repetir los mundos.
 
-Cuando funciona, Bit regresa a la línea principal. Por un instante solo se ve el eco ámbar. Falta llevar el dueto a casa.
+Cuando funciona, Bit regresa a la línea principal. Los fantasmas aún no pueden pulsar en `main`. Falta llevar el dueto a casa.
 
 ```bash
 git switch main
 git merge feat/cian
 ```
 
-En el recorrido de referencia, esta última integración es otro avance rápido. El jugador se coloca frente al portal y los dos ecos llegan juntos. No hay una segunda paradoja generada por el guion.
+En el recorrido de referencia, esta última integración es un avance rápido. El jugador se coloca frente al portal y los dos ecos llegan juntos. No hay una segunda paradoja generada por el guion.
 
 ```text
-       A ─────────╮   A = pista ámbar y su compás
+       A ─────────╮   A = ruta ámbar
       ╱           │
-     O            M   M = fusión con el compás elegido
+ S ─ N            M   N = núcleo compartido, M = mezcla
       ╲          ╱
-       C ───────╯     C = pista cian y su compás
+       C ───────╯     C = ruta cian
 
-Antes de resolver      main → A      feat/cian → C
-Tras confirmar         main → A      feat/cian → M
-Tras integrar          main → M      feat/cian → M
+Antes de resolver      main → N      feat/ambar → A      feat/cian → C
+Tras confirmar         main → N      feat/ambar → A      feat/cian → M
+Tras el avance         main → M      feat/ambar → A      feat/cian → M
 ```
 
 ## 4. Reglas y casos que el juego debe respetar
 
 ### Modelo mínimo
 
-- **Archivos.** `ambar.ruta` y `cian.ruta` guardan recorridos por la cuadrícula. `pulso.txt` contiene una línea de cuatro tiempos separados por `|`. La base solo tiene la partitura vacía. Se versionan datos reproducibles. La posición del personaje, el audio y las pistas de ayuda quedan fuera del historial.
+- **Archivos.** `ambar.ruta` y `cian.ruta` guardan recorridos por la cuadrícula. `pulso.txt` contiene una línea de cuatro tiempos separados por `|`. Silencio solo tiene la partitura vacía. En aventura el primer anclaje incorpora `nucleo.txt`. Se versionan datos reproducibles. La posición del personaje, el audio y las pistas de ayuda quedan fuera del historial.
 - **Tres estados visibles.** El ensayo usa el contenido local. El panel «Preparado» enseña la copia tomada por `git add`. El historial contiene las versiones confirmadas. Si se edita tras preparar, el panel avisa que hay cambios posteriores. Se puede volver a preparar antes de confirmar.
 - **Historial.** Cada rama referencia un commit. En el mapa, un círculo blanco señala la posición de `HEAD` y la lista destaca la rama activa. Una fusión divergente completada registra los dos padres. Un avance rápido solo mueve la referencia.
 - **Alcance.** Para este prototipo basta comparar la base, la versión activa y la entrante por archivo. Las rutas son independientes y el conflicto previsto afecta a un archivo de una sola línea. Si ambos lados coinciden, conservar el valor común. Si solo cambió uno, aplicar su cambio. Dos cambios incompatibles requieren intervención. Este modelo acotado no implementa el algoritmo general de fusión de texto.
 - **Validez.** La simulación acepta solo datos que su editor puede representar. Comprobar que las rutas cumplen las reglas de sus mapas, existen los dos archivos y la partitura emite una vez cada eco en el mismo pulso. La victoria exige que pase la versión confirmada de `main`, con el trabajo limpio.
 
-**Límites de esta prueba.** El simulador codifica la partitura con dos números y muestra cuatro casillas al comparar versiones. Conserva en memoria la primera toma válida de cada época. Si falta en otra línea, el jugador puede recuperar esa toma desde el arco como una edición local o integrar el historial mediante una fusión. La recuperación por sí sola deja intactos los commits. El origen de una rama puede ser otra rama o `HEAD`. La terminal admite un subconjunto de los nombres y comandos de Git. Si hay varias bases comunes máximas, el simulador solo aplica automáticamente un cambio unilateral cuando todas las bases concuerdan sobre el lado que quedó intacto.
+**Límites de esta prueba.** El simulador codifica la partitura con dos números y muestra cuatro casillas al comparar versiones. Conserva en memoria la primera toma válida de cada sala. En modo libre, si falta en otra línea, el jugador puede recuperar esa toma desde el arco como una edición local o integrar el historial mediante una fusión. La recuperación por sí sola deja intactos los commits. El origen de una rama puede ser otra rama o `HEAD`. Se admite el sufijo `~N` para seguir N primeros padres. La terminal admite un subconjunto de los nombres y comandos de Git. Si hay varias bases comunes máximas, el simulador solo aplica automáticamente un cambio unilateral cuando todas las bases concuerdan sobre el lado que quedó intacto.
 
 ### Qué ocurre cuando el jugador se sale del recorrido
 
 | Situación | Respuesta |
 | --- | --- |
-| Elige primero el futuro | Se invierten las funciones de las ramas. Los rótulos de «Actual» y «Entrante» se calculan según la rama activa. |
+| Elige primero Altacielo | Se invierten las funciones de las ramas. Los rótulos de «Actual» y «Entrante» se calculan según la rama activa. |
 | Pide traer una historia ya incorporada | No se crea un punto nuevo. Se muestra dónde están ambas etiquetas. |
 | Repite un nombre o elige un origen inexistente | Se explica el problema sin alterar la partida. Si la rama ya existe, se le indica cómo viajar a ella. |
 | Crea una rama al recordar que estaba trabajando en `main` | `git switch -c prueba` en el anclaje actual conserva las ediciones locales y lo que ya preparó. El siguiente commit avanza solo `prueba`. |
@@ -325,16 +322,16 @@ flowchart LR
 
 ## 6. Validación y alcance de la hackathon
 
-La [prueba de interfaz](docs/arte/interfaz.html) usa una [simulación en JavaScript](docs/arte/umbral-git.js) acotada a las dos grabaciones y la edición de `pulso.txt`. Ejecutar `node --test tests/umbral.test.cjs` para validar esta lógica. En la prueba del final, se puede elegir «Reunir ecos», llevar `git merge main` a la terminal y pulsar Enter. Después de ensayar la mezcla, volver a las cartas para preparar, anclar e integrar.
+La [prueba de interfaz](docs/arte/interfaz.html) usa una [simulación en JavaScript](docs/arte/umbral-git.js) que reproduce los anclajes, los recorridos y la partitura. Ejecutar `node --test tests/umbral.test.cjs` para validar esta lógica. En la prueba del final, se puede elegir «Reunir ecos», llevar `git merge main` a la terminal y pulsar Enter. Después de ensayar la mezcla, volver a las cartas para preparar, anclar e integrar.
 
-**Prueba de ramas propias desde Silencio**
+**Prueba de ramas propias desde el núcleo**
 
-1. Abrir `ayer` con «Viajar al crear», completar Rebobina, preparar y anclar. Dejar `main` en el inicio.
-2. Escribir `git switch -c mañana main`. Verificar que Bit sigue en Umbral y que el eco ámbar quedó en `ayer`. Completar Altacielo, preparar y anclar.
-3. Ejecutar `git switch -c mezcla ayer` y luego `git merge mañana`. Sincronizar, aplicar, preparar y anclar. Verificar en el mapa que se preservan las dos líneas originales.
-4. Volver con `git switch main` y ejecutar `git merge mezcla`. La puerta se abre. Repetir desde Silencio grabando todo en una sola línea y comparar los dos desenlaces.
+1. Inicia la aventura, activa el núcleo y confirma `nucleo.txt`. Abre `onda`, completa Rebobina, deja el eco en el cuadrado y confirma.
+2. Ejecuta `git switch -c luz main`. Verifica que la silueta de `onda` sigue visible y que el ritmo ámbar no se reproduce. Completa Altacielo, deja el eco en el rombo y confirma.
+3. Ejecuta `git switch -c mezcla onda` y luego `git merge luz`. Sincroniza, aplica, prepara y confirma. Comprueba en el mapa que se preservan ambas líneas.
+4. Vuelve con `git switch main` y ejecuta `git merge mezcla`. Cruza la puerta. Repite desde el modo libre con una sola línea y compara los desenlaces.
 
-**Prueba reproducible del diseño.** Ejecutar `python3 tests/test_flujo_git.py -v` desde la raíz. El [guion de pruebas](tests/test_flujo_git.py) usa Git real en repositorios locales temporales y rutas de ejemplo. Comprueba doce casos de historial, preparación, fusión y recuperación, incluidos la tercera rama de integración y los caminos lineales. Ejecutar `node --test tests/paseo.test.cjs tests/recorrido.test.cjs` para verificar los límites de la sala, las placas, la velocidad, la llegada a cada destino y la entrega de los recorridos al simulador.
+**Prueba reproducible del diseño.** Ejecutar `python3 tests/test_flujo_git.py -v` desde la raíz. El [guion de pruebas](tests/test_flujo_git.py) usa Git real en repositorios locales temporales y rutas de ejemplo. Comprueba casos de historial, preparación, fusión y recuperación, incluidos la tercera rama de integración y los caminos lineales. Ejecutar `node --test tests/paseo.test.cjs tests/recorrido.test.cjs` para verificar los límites de la sala, las placas, la velocidad, la llegada a cada destino y la entrega de los recorridos al simulador.
 
 ### Orden de construcción y comprobación
 
@@ -350,7 +347,7 @@ La [prueba de interfaz](docs/arte/interfaz.html) usa una [simulación en JavaScr
 
 - ¿Entiende por qué Bit necesita dos ecos y qué debe hacer primero?
 - ¿Puede consultar una carta, editar su comando en la terminal y volver a las cartas sin perder el hilo?
-- Antes de entrar en la segunda rama, ¿puede anticipar por qué no estará el primer eco?
+- Antes de entrar en la segunda rama, ¿puede anticipar por qué se verá el primer fantasma sin que encienda la placa?
 - Durante la fusión, ¿identifica qué dos cambios se conservaron y qué decisión sigue pendiente?
 - Si la partitura se confirma desfasada, ¿entiende que toca corregirla y no repetir la fusión?
 - Tras completar la misión, ¿puede explicar cómo integraría dos funciones de una aplicación que modifican un control compartido?
@@ -359,4 +356,4 @@ La [prueba de interfaz](docs/arte/interfaz.html) usa una [simulación en JavaScr
 
 - Verificar que la demo pública permite iniciar, completar, reiniciar y volver a jugar sin credenciales.
 - Publicar el repositorio con README, instrucciones, créditos de recursos, arquitectura y límites de la simulación.
-- Grabar un video de hasta cinco minutos con objetivo educativo, demostración funcional y explicación de AWS. El [guion de 4 min 30 s](docs/demo.md) sigue una partida verificada en producción con las ramas `ayer` y `futuro`.
+- Grabar un video de hasta cinco minutos con objetivo educativo, demostración funcional y explicación de AWS. El [guion de 4 min 30 s](docs/demo.md) sigue una partida verificada en producción con las ramas `onda` y `futuro`.

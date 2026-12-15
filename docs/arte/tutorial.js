@@ -93,18 +93,94 @@ function leccionDeBit(git, rutas, opciones, fase, pista) {
 function estadoMision(git, rutas) {
   const ecos = rutas.map((ruta,i) => {
     if (git.nodes[git.head].files[ruta]) return '✓ Guardado aquí';
-    if (git.work[ruta]) return 'Por confirmar aquí';
+    if (git.work[ruta]) return git.index[ruta]?'Preparado aquí':'Por confirmar aquí';
     if (!git.takes[i]) return 'Por grabar';
     for (const [nombre, id] of git.refs) {
       if (git.nodes[id].files[ruta]) return 'Guardado en ' + nombre;
     }
-    return 'Toma disponible';
+    return git.aventura?'Lista para colocar':'Toma disponible';
   });
-  const puerta = git.ready ? '✓ Lista para cruzar' :
+  const puerta = git.aventura && git.base===null ? 'Núcleo apagado' :
+    git.aventura && !git.busy && git.clean && !git.paralelas(git.head) ? 'Reúne dos líneas paralelas' :
+    git.ready ? '✓ Lista para cruzar' :
     git.together ? (git.clean ? 'Lleva la mezcla a main' : 'Confirma la mezcla') :
     git.canMix ? 'Sincroniza las voces' :
     git.takes[0] && git.takes[1] ? 'Reúne los ecos' : 'Necesitas los dos ecos';
   return {ecos, puerta};
 }
 
-if (typeof module !== 'undefined') module.exports = {leccionDeBit, estadoMision};
+// En aventura, una sala se puede visitar desde cualquiera de las líneas.
+// Las recomendaciones se calculan a partir de los commits, no de los nombres.
+function guiaParalela(git,rutas,opciones,pista) {
+  const paso=(meta,mensaje,detalle,extra={})=>({
+    meta,titulo:meta,mensaje,detalle,carta:'map',accion:'Ver carta',...extra
+  });
+  const cambiar=rama=>paso('Cambia de línea','Usa «Viajar» para entrar en '+rama+'.',
+    'Al cambiar de rama, dejas una silueta y ves los cambios de la línea elegida.',{carta:'switch',rama});
+  const integrar=rama=>paso('Reúne las líneas','En '+git.name+', ejecuta «Reunir ecos» para integrar '+rama+'.',
+    'git merge '+rama+' trae su historia a '+git.name+'. Las demás ramas conservan sus anclajes.',{carta:'merge',rama});
+  const guardar=()=>leccionDeBit(git,rutas,opciones,'git',pista);
+  if(git.busy||git.ready)return guardar();
+  if(git.base===null){
+    if(git.work['nucleo.txt']&&!git.clean){
+      if(git.name!=='main')return cambiar('main');
+      if(git.pending.length)return paso('Prepara el núcleo','Encendiste el núcleo. Ejecuta «Preparar» para seleccionar nucleo.txt.',
+        'git add copia esta versión al área de preparación. El próximo commit guardará lo elegido.',
+        {carta:'add',estado:true,accion:'Ver cambios'});
+      return paso('Tu primer commit','Ejecuta «Anclar» para guardar el núcleo en main y encender los dos portales.',
+        'Un commit registra lo que preparaste. Este será el punto de partida de las dos líneas.',{carta:'commit'});
+    }
+    if(git.name!=='main')return cambiar('main');
+    const conNucleo=opciones.find(n=>git.nodes[git.refs.get(n)].files['nucleo.txt']);
+    if(conNucleo)return integrar(conNucleo);
+    return paso('Enciende el núcleo','Toca «Encender núcleo» en el círculo central. Así podremos dar energía a los dos portales.',
+      'Usa las flechas o toca el suelo para moverte. Pulsa E en el círculo o toca la marca para activar el núcleo.',
+      {lugar:'center',accion:'Encender núcleo'});
+  }
+  if(!git.abierto)return cambiar('main');
+  const origen=git.origenBase;
+  const abrir=(segunda,trasladar=false)=>paso(segunda?'Otra línea en paralelo':'Crea una línea',
+    trasladar?'Tu ensayo está en main. Usa «Abrir línea» con «Viajar al crear» para llevarlo a una rama propia.':
+    segunda?'Parte otra vez del núcleo en '+origen+'. Ejecuta «Abrir línea» para resolver el otro puzle en paralelo.':
+    git.takes.some(Boolean)?'Conservas la grabación. Abre una línea desde el núcleo y entra en ella para dejar tu eco.':
+    'Divide mi historia en dos. Ejecuta «Abrir línea» con «Viajar al crear» para empezar la primera rama.',
+    'Las dos ramas nacen del mismo commit. Puedes darles el nombre que quieras y jugar los puzles en cualquier orden.',
+    {carta:'branch',origen,predecir:segunda&&origen==='main'});
+  if(!git.clean){
+    if(git.name==='main'&&git.head===git.base&&rutas.some(f=>git.work[f]))return abrir(false,true);
+    return guardar();
+  }
+
+  const lineas=[git.name,...opciones].map(rama=>{
+    const id=git.refs.get(rama);
+    return {rama,id,logros:git.logros(id)};
+  });
+  const actual=lineas[0];
+  if(git.paralelas(git.head))return guardar();
+  const unidas=lineas.find(l=>git.paralelas(l.id));
+  if(unidas)return git.name==='main'?integrar(unidas.rama):cambiar('main');
+  const fuentes=rutas.map((_,i)=>lineas.find(l=>l.logros[i].size));
+  if(fuentes.every(Boolean)){
+    const otra=fuentes.find(l=>l!==actual);
+    return integrar(otra.rama);
+  }
+
+  const segunda=fuentes.some(Boolean);
+  const disponible=l=>l.rama!=='main'&&l.id===git.base;
+  if(!disponible(actual)){
+    const libre=lineas.find(disponible);
+    return libre?cambiar(libre.rama):abrir(segunda);
+  }
+  const i=fuentes[0]?1:fuentes[1]?0:git.takes[1]&&!git.takes[0]?1:0;
+  const color=i?'cian':'ámbar', sala=i?'Altacielo':'Rebobina';
+  if(git.takes[i])return paso('Coloca el eco '+color,'Toca «Dejar mi eco» sobre '+(i?'el rombo cian':'el cuadrado ámbar')+'. Bit irá hasta la placa.',
+    'El puzle te dio una grabación. Al colocarla, cambiarás la ruta y el ritmo en tu área de trabajo.',
+    {lugar:i?'cyan':'amber',accion:'Dejar mi eco'});
+  return paso(segunda?'El segundo puzle':'Elige un puzle',
+    (segunda?'Entra en '+sala+'. ':'Toca cualquiera de los dos portales. ')+
+    'Al terminar elige «Llevar eco a Umbral». Sigues en '+git.name+'.',
+    'Los portales abren puzles. Solo cambias de línea al cambiar de rama. Mi silueta se queda donde me dejaste.',
+    {lugar:i?'city':'arcade',accion:sala});
+}
+
+if (typeof module !== 'undefined') module.exports = {leccionDeBit, estadoMision, guiaParalela};

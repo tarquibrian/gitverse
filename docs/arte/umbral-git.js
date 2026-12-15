@@ -1,15 +1,16 @@
-// Repositorio local de tres archivos. La partitura es una sola línea de dos
+// Repositorio local de la partida. La partitura es una sola línea de dos
 // posiciones (0 = voz ausente). Cada ruta conserva la primera toma válida.
 const RUTAS = ['ambar.ruta', 'cian.ruta'];
 const PULSO = 'pulso.txt';
-const ARCHIVOS = [...RUTAS, PULSO];
+const NUCLEO = 'nucleo.txt';
+const ARCHIVOS = [...RUTAS, PULSO, NUCLEO];
 
 function tiempos(files) {
   return RUTAS.map((file,i)=>files[file] ? Number(files[PULSO][i]) : 0);
 }
 
 function validarRuta(i, pasos) {
-  if(!Array.isArray(pasos) || !pasos.every(Number.isInteger)) return false;
+  if((i!==0&&i!==1) || !Array.isArray(pasos) || !pasos.every(Number.isInteger)) return false;
   if(i===0) return pasos.join(',')==='0,2,3,1,0';
   if(i!==1 || pasos.length!==15 || pasos[0]!==12 || pasos[14]!==2 || new Set(pasos).size!==15) return false;
   return pasos.every((n,k)=>{
@@ -19,14 +20,15 @@ function validarRuta(i, pasos) {
 }
 
 class UmbralGit {
-  constructor({libre=false}={}) {
-    this.libre=libre;
+  constructor({libre=false,aventura=false}={}) {
+    this.aventura=aventura;
+    this.libre=libre||aventura;
     this.nodes=[];
     this.takes=[];
     const root=this.node([], {[PULSO]:'00'},'Silencio');
     this.refs=new Map([['main',root]]);
     this.name='main';
-    if(!libre){
+    if(!this.libre){
       this.takes=['0,2,3,1,0','12,11,10,5,0,1,6,7,8,13,14,9,4,3,2'];
       this.refs.set('main',this.node([root],{[RUTAS[0]]:this.takes[0],[PULSO]:'10'},'Eco del arcade'));
       this.refs.set('feat/cian',this.node([root],{[RUTAS[1]]:this.takes[1],[PULSO]:'03'},'Eco de la ciudad'));
@@ -37,7 +39,7 @@ class UmbralGit {
 
   node(parents, contents, msg, resolved=false) {
     const files=Object.freeze({...contents});
-    return this.nodes.push({parents,files,beat:tiempos(files),msg,resolved})-1;
+    return this.nodes.push({parents,files,beat:tiempos(files),msg,resolved,rama:this.name||'main'})-1;
   }
   get head() { return this.refs.get(this.name) }
   get beat() { return this.nodes[this.head].beat }
@@ -48,7 +50,66 @@ class UmbralGit {
   get clean() { return !this.busy && !this.pending.length && !this.staged.length }
   get canMix() { return RUTAS.every(f=>this.work[f]) }
   get together() { return this.track[0]>0 && this.track[0]===this.track[1] }
-  get ready() { return this.clean && this.together && this.name==='main' }
+  get ready() {
+    return this.clean && this.together && this.name==='main' &&
+      (!this.aventura || this.paralelas(this.head));
+  }
+
+  // El primer cambio posible en aventura es el núcleo. Al avanzar main
+  // sigue siendo posible bifurcar desde ese commit por su primer padre.
+  get base() {
+    if(!this.aventura||!this.nodes[this.refs.get('main')].files[NUCLEO])return null;
+    return this.nodes.findIndex(n=>n.files[NUCLEO]);
+  }
+  get origenBase() {
+    let id=this.refs.get('main'), n=0;
+    const base=this.base;
+    while(base!==null && id!==base && id){id=this.nodes[id].parents[0];n++}
+    return n?'main~'+n:'main';
+  }
+  resolve(ref) {
+    const [,nombre,pasos]=/^([^~]+)(?:~(\d+))?$/.exec(ref||'HEAD')||[];
+    let id=nombre==='HEAD'?this.head:this.refs.get(nombre);
+    for(let i=0;i<Number(pasos)&&id!=null;i++)id=this.nodes[id].parents[0];
+    return id;
+  }
+  get abierto(){return this.base!==null && !!this.nodes[this.head].files[NUCLEO]}
+  encender(){
+    if(!this.aventura||this.busy||this.name!=='main'||this.work[NUCLEO]||this.nodes.length>1)
+      throw Error('Activa el núcleo una sola vez en main.');
+    this.work[NUCLEO]='activo';
+  }
+  resolver(i,pasos){
+    if(!this.abierto||this.busy||!validarRuta(i,pasos)||this.takes[i])
+      throw Error('Comprueba el núcleo y el recorrido del puzle.');
+    this.takes[i]=pasos.join(',');
+  }
+  puedeColocar(i){
+    return (i===0||i===1) && this.abierto && !this.busy && this.name!=='main' && this.head===this.base &&
+      !!this.takes[i] && !RUTAS.some(f=>this.work[f]);
+  }
+  colocar(i){
+    if(!this.puedeColocar(i))throw Error('Necesitas una línea propia desde el núcleo y una grabación.');
+    this.capture(i,this.takes[i].split(',').map(Number));
+  }
+  // Solo cuentan las primeras grabaciones de historias independientes.
+  // Un nombre nuevo sobre un commit heredado no aporta otra grabación.
+  logros(id){
+    const ramas=[new Set(),new Set()];
+    for(const n of this.history(id)){
+      const {parents,files,rama}=this.nodes[n];
+      if(parents.length!==1||rama==='main'||!files[NUCLEO])continue;
+      const antes=this.nodes[parents[0]].files;
+      for(const [i,ruta] of RUTAS.entries()){
+        if(files[ruta]&&!antes[ruta]&&!files[RUTAS[1-i]])ramas[i].add(rama);
+      }
+    }
+    return ramas;
+  }
+  paralelas(id){
+    const [a,c]=this.logros(id);
+    return [...a].some(r=>[...c].some(s=>r!==s));
+  }
 
   cancel() {
     this.incoming=null;
@@ -137,7 +198,7 @@ class UmbralGit {
         throw Error('El nombre se superpone con '+existing+'. Elige otro.');
     }
     if(this.busy) throw Error('Termina o cancela la fusión antes de abrir otra línea en esta prueba.');
-    const id=!from||from==='HEAD'?this.head:this.refs.get(from);
+    const id=this.resolve(from);
     if(id==null) throw Error('No existe la línea de origen. Consulta el mapa.');
     const cambios=switchNow && this.checkout(id);
     this.refs.set(name,id);

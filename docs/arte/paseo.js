@@ -176,7 +176,25 @@ function iniciarPaseo({accion,interactuar,pausado,alPisar,alCambiarZona}){
   window.addEventListener('blur',parar);
   document.addEventListener('visibilitychange',parar);
 
-  function viaje(desde,hasta){
+  // Solo la presentación recuerda coordenadas. El historial de Git guarda
+  // acciones reproducibles aunque Bit se aleje de la placa.
+  const salidas=new Map();
+  function viaje(desde,hasta,mostrarHuella=false){
+    if(mostrarHuella){
+      salidas.set(desde,pos);
+      const lugar=zona(pos);
+      const unido=['amber','cyan'].includes(lugar)&&!nodo(lugar+'Name').hidden;
+      const sombra=nodo('shadow'), etiqueta=nodo('shadowName');
+      sombra.hidden=etiqueta.hidden=unido;
+      colocar(sombra,pos);
+      etiqueta.textContent='De '+desde;
+      colocar(etiqueta,{x:pos.x,y:pos.y-131});
+      const llegada=salidas.get(hasta);
+      // Dejar a la vista la figura anterior, incluso al partir del círculo.
+      pos=llegada||suelo(pos.x+(pos.x>836?-176:176),pos.y);
+      colocar(bit,pos);
+      actualizar();
+    }
     const aviso=nodo('journey');
     aviso.textContent=desde+' → '+hasta;
     aviso.hidden=false;
@@ -195,7 +213,7 @@ function iniciarPaseo({accion,interactuar,pausado,alPisar,alCambiarZona}){
   actualizar();
   return {
     parar,actualizar,viaje,celebrar,
-    acercar:nombre=>ir(lugares[nombre]),
+    acercar:(nombre,usar=false)=>ir(lugares[nombre],usar?nombre:null),
     get sobrePlaca(){return cerca==='amber'||cerca==='cyan'}
   };
 }
