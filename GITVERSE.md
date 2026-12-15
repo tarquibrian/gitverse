@@ -64,7 +64,7 @@ Bit es una pequeña estrella con bufanda naranja. En Umbral, un observatorio fue
 
 **Identidad de Bit.** La estrella marfil conserva su bufanda bermellón en todas las líneas temporales. Las dos puntas de la bufanda repiten la bifurcación de la puerta. Los ecos conservan su silueta y toman el color y la figura de su placa. La [guía de personaje](docs/arte/bit-v1.md) incluye la [prueba animada de reposo](docs/arte/bit-reposo-v1.gif) y la especificación de los fotogramas.
 
-**Primero se juega.** En aventura, Bit pide encender el círculo central con E o «Encender núcleo». El cambio aparece como `nucleo.txt`. Prepararlo y confirmarlo en `main` despierta los dos portales. La carta «Abrir línea» sugiere un nombre editable y activa «Viajar al crear». Al entrar en una rama nueva, Bit conserva su posición. Al moverse revela la silueta de la rama que dejó. Puedes entrar en cualquiera de las dos salas. Cuando vuelves con una toma, «Dejar mi eco» te lleva a la placa y aplica la grabación. También puedes llegar caminando y pulsar E.
+**Primero se juega.** En aventura, E o «Conectar núcleo» abre el circuito del círculo central. Cuando la estrella alimenta los dos portales, «Encender núcleo» crea el cambio en `nucleo.txt`. Prepararlo y confirmarlo en `main` despierta los dos portales. La carta «Abrir línea» sugiere un nombre editable y activa «Viajar al crear». Al entrar en una rama nueva, Bit conserva su posición. Al moverse revela la silueta de la rama que dejó. Puedes entrar en cualquiera de las dos salas. Cuando vuelves con una toma, «Dejar mi eco» te lleva a la placa y aplica la grabación. También puedes llegar caminando y pulsar E.
 
 **Acompañamiento opcional.** La [guía](docs/arte/tutorial.js) usa los archivos y los ancestros de cada rama para sugerir el siguiente paso. «Ver misión» muestra qué grabaste, qué puedes colocar y qué conservan otras ramas. «Pista» explica la acción. «Ver cartas y terminal» mantiene las dos formas de practicar Git. En el modo libre, el tutorial enseña primero a pisar una placa y regresar al círculo.
 
@@ -185,7 +185,9 @@ La advertencia del ejemplo aparece si el estado actual la justifica. Una fusión
 
 ### I. El núcleo compartido
 
-Enciende el núcleo en el círculo de Umbral. Preparar y confirmar el primer cambio enseña qué conserva un commit antes de pedir una bifurcación.
+En el círculo de Umbral, toca las tres piezas o usa las teclas 1, 2 y 3. Cada giro es de un cuarto de vuelta en sentido horario. La pieza central recibe la luz desde abajo y debe enviarla a ambos lados. Los dos codos la dirigen hacia arriba. Se puede conectar cualquier lado primero. Hay una pista por estado y ningún límite de tiempo.
+
+Con las dos conexiones activas, «Encender núcleo» modifica el área de trabajo. Los giros son locales. El historial de la partida sigue registrando solo la acción `nucleo`. Puedes salir sin aplicarla o repetir el circuito desde la ayuda en modo práctica. Preparar y confirmar el archivo en `main` despierta los portales. Cada rama se crea más adelante con su propio comando.
 
 ```bash
 git add nucleo.txt
@@ -298,7 +300,7 @@ Tras el avance         main → M      feat/ambar → A      feat/cian → M
 
 ## 5. Arquitectura del MVP
 
-**Decisión técnica.** Mantener HTML, CSS, JavaScript y SVG. El juego resuelve los dos puzles con controles del navegador. Reutilizar [UmbralGit](docs/arte/umbral-git.js) permite que las cartas, la terminal y la validación en Lambda compartan las mismas reglas. Python se usa para probar el diseño con Git real y preparar la distribución estática.
+**Decisión técnica.** Mantener HTML, CSS, JavaScript y SVG. El circuito y los dos puzles de los portales se juegan en el navegador. Reutilizar [UmbralGit](docs/arte/umbral-git.js) permite que las cartas, la terminal y la validación en Lambda compartan las mismas reglas. Python se usa para probar el diseño con Git real y preparar la distribución estática.
 
 **Arquitectura de entrega.** El navegador ejecuta el juego y guarda el progreso. La pila de CloudFormation `gitverse-validacion` mantiene API Gateway y Lambda en `us-east-2`. El diagrama muestra el flujo activo.
 

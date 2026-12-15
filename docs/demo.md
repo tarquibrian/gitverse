@@ -14,7 +14,7 @@ node --test --test-reporter=spec tests/demo.test.cjs
 
 ## 0:00–0:22 · La puerta
 
-**En pantalla** — Elige «Empezar aventura» y «Aprender con Bit». Pulsa «Encender núcleo» y confirma `nucleo.txt` con «Preparar» y «Anclar».
+**En pantalla** — Elige «Empezar aventura» y «Aprender con Bit». Abre «Conectar núcleo». Pulsa **2 · 2 · 1 · 3 · 3** para conectar las dos salidas. Pulsa «Encender núcleo» y confirma `nucleo.txt` con «Preparar» y «Anclar».
 
 > ¿Alguna vez cambiaron de rama y pensaron que habían perdido su trabajo? Soy Brian. Creé GitVerse para que quienes empiezan con Git puedan ver dónde quedó. Bit tiene el poder de crear líneas paralelas. Acabamos de guardar su punto de partida.
 

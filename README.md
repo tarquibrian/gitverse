@@ -59,7 +59,7 @@ La [versión local](index.html) ofrece tres partidas independientes. La [demo p�
 
 ### Tu primera partida
 
-1. **Enciende el núcleo.** Elige «Aprender con Bit» y toca el círculo central o pulsa E. Ejecuta «Preparar» y «Anclar» para confirmar `nucleo.txt` en `main`. Se encienden los portales.
+1. **Enciende el núcleo.** Elige «Aprender con Bit» y pulsa E en el círculo central. Gira las piezas con un toque o las teclas 1, 2 y 3. Cuando la luz de `main` alcance las dos salidas, pulsa «Encender núcleo». Ejecuta «Preparar» y «Anclar» para confirmar `nucleo.txt` en `main`. Se encienden los portales.
 2. **Crea una línea.** Ejecuta «Abrir línea» con «Viajar al crear». Bit entra en la nueva rama sin moverse. Da un paso para descubrir la silueta de `main`. Los dos portales siguen disponibles. Cada portal lleva a un puzle y conserva la rama activa.
 3. **Deja tu primer eco.** Por ejemplo, entra en Rebobina, repite la cinta y pulsa «Llevar eco a Umbral». Toca «Dejar mi eco» sobre el cuadrado ámbar. Prepara y ancla la ruta y el ritmo.
 4. **Bifurca desde el mismo núcleo.** Desde la primera línea, ejecuta `git switch -c linea-2 main`. Al salir del cuadrado verás la silueta de `main` en el núcleo y el fantasma del primer eco en la placa apagada. Pulsa **M** para comprobar desde qué rama y commit nació cada línea. Completa Altacielo, vuelve y deja el eco en el rombo cian. Prepara y ancla. Puedes empezar por cualquiera de las salas.
@@ -69,6 +69,8 @@ La [versión local](index.html) ofrece tres partidas independientes. La [demo p�
 Las ramas avanzan en paralelo desde un punto común. Juegas una por vez, sin cronómetro. Si resolviste un puzle en `main`, puedes abrir una línea y colocar allí la grabación.
 
 Puedes atravesar los fantasmas sin cambiar de rama. Al volver con `git switch main`, retomas el control donde dejaste a Bit en `main`. En partidas antiguas sin esa posición, vuelves al círculo central.
+
+Para volver a jugar el circuito sin modificar tu partida, abre **? → Practicar el núcleo** en Aventura.
 
 **Ver misión** muestra qué ecos tienes en la rama actual y qué falta para cruzar. **Pista** explica la sugerencia. Puedes usar **Ocultar guía** y **Ver guía** sin perder la partida. Si prefieres explorar, elige **Jugar sin guía**. Puedes empezar por cualquiera de los dos arcos.
 

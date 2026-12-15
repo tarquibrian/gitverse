@@ -133,9 +133,9 @@ function guiaParalela(git,rutas,opciones,pista) {
     if(git.name!=='main')return cambiar('main');
     const conNucleo=opciones.find(n=>git.nodes[git.refs.get(n)].files['nucleo.txt']);
     if(conNucleo)return integrar(conNucleo);
-    return paso('Enciende el núcleo','Toca «Encender núcleo» en el círculo central. Así podremos dar energía a los dos portales.',
-      'Usa las flechas o toca el suelo para moverte. Pulsa E en el círculo o toca la marca para activar el núcleo.',
-      {lugar:'center',accion:'Encender núcleo'});
+    return paso('Enciende el núcleo','Pulsa E o toca «Conectar núcleo». Gira las piezas para que la luz de main llegue a ambos portales.',
+      'El círculo central alimenta las dos salas. Tras conectar las piezas, enciende el núcleo y guarda el cambio en main.',
+      {lugar:'center',accion:'Conectar núcleo'});
   }
   if(!git.abierto)return cambiar('main');
   const origen=git.origenBase;

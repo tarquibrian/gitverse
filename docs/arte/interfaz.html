@@ -144,6 +144,28 @@
 </section>
 <footer><span>GITVERSE &nbsp; ✦ &nbsp; EL ÚLTIMO COMPÁS</span><span id="saved" role="status"></span><a href="../../index.html">Volver al inicio</a><a id="mode" href="?aventura">Ir a la aventura →</a></footer>
 </main>
+<dialog id="core" aria-labelledby="coreTitle" aria-describedby="coreGoal">
+ <div class="row"><small id="coreMode"></small><button id="coreClose" aria-label="Cerrar el puzle del núcleo">×</button></div>
+ <h2 id="coreTitle">Un pulso, dos portales</h2>
+ <p id="coreGoal">Lleva la luz de <strong>main</strong> a ambos portales. Toca las piezas para girarlas o <span>pulsa <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>.</span></p>
+ <div id="circuit" role="group" aria-label="Circuito del núcleo">
+  <span class="socket"><b>□</b> Rebobina</span>
+  <span class="socket"><b>◇</b> Altacielo</span>
+  <i class="wire"></i><i class="wire"></i>
+  <button class="rotor" aria-keyshortcuts="1">
+   <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 0V40H80"/></svg><kbd>1</kbd>
+  </button>
+  <button class="rotor" aria-keyshortcuts="2" autofocus>
+   <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M0 40H80M40 40V80"/></svg><kbd>2</kbd>
+  </button>
+  <button class="rotor" aria-keyshortcuts="3">
+   <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M0 40H40V0"/></svg><kbd>3</kbd>
+  </button>
+  <span id="source">✦ main</span>
+ </div>
+ <div id="coreFeedback" role="status" aria-atomic="true"><b id="coreCount"></b><span id="coreStatus"></span></div>
+ <div class="row"><button id="coreHint">Pista</button><button id="coreApply" class="primary" disabled>Encender núcleo</button></div>
+</dialog>
 <dialog id="puzzle" aria-label="Grabar un eco"><iframe data-src="escenarios.html" title="Puzle de la sala"></iframe></dialog>
 <dialog id="story" aria-labelledby="storyTitle" aria-describedby="storyText">
  <div class="story-scene" aria-hidden="true">
@@ -211,6 +233,7 @@
   <span id="result" role="status"></span>
   <button id="retry" hidden>Reintentar validación</button>
  </div>
+ <button id="practiceCore" hidden>Practicar el núcleo</button>
  <div class="row"><button id="close">Cerrar</button><button class="primary" id="accept" hidden></button></div>
 </dialog>
 <script src="umbral-git.js"></script>
@@ -221,5 +244,6 @@
 <script src="desenlace.js"></script>
 <script src="sonido.js"></script>
 <script src="paseo.js"></script>
+<script src="nucleo.js"></script>
 <script src="interfaz.js"></script>
 </html>

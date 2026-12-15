@@ -54,6 +54,7 @@ const cards={
 };
 function modal(title,body,accept='',fn,resumen=null){
  paseo.parar();
+ $('practiceCore').hidden=true;
  $('dialog').classList.toggle('victory',!!resumen);
  $('homecoming').hidden=$('ending').hidden=!resumen;
  $('kicker').textContent=resumen?'✦  MISIÓN COMPLETA  /  TIEMPO '+resumen.tiempo:'GITVERSE  /  UMBRAL';
@@ -83,7 +84,7 @@ function reiniciar(){
 $('reset').onclick=reiniciar;
 $('help').onclick=()=>{
  const recorrido=aventura?
-   '1. Enciende el núcleo en main. Usa «Preparar» y «Anclar».\n2. Crea dos ramas desde ese commit. En cada rama resuelve un puzle, deja el eco en su placa y confirma los cambios.\n3. Reúne las ramas, sincroniza las voces y lleva el resultado a main.':
+   '1. Gira las piezas para conectar main con ambos portales. Enciende el núcleo, usa «Preparar» y «Anclar».\n2. Crea dos ramas desde ese commit. En cada rama resuelve un puzle, deja el eco en su placa y confirma los cambios.\n3. Reúne las ramas, sincroniza las voces y lleva el resultado a main.':
    libre?
    '1. Resuelve el puzle de cada portal lateral y pulsa «Llevar eco a Umbral».\n2. Guarda cada eco con «Preparar» y «Anclar».\n3. Reúne los dos ecos al mismo ritmo en main, la línea principal. Cruza la puerta del centro.':
    'En esta práctica ya tienes dos ecos en ramas distintas. Usa «Reunir ecos», iguala sus tiempos en «Compás» y aplica la mezcla. Pulsa «Preparar» y «Anclar» para guardar la solución en main.';
@@ -96,6 +97,7 @@ $('help').onclick=()=>{
    'C · Cartas     T · Terminal     M · Mapa\nP · Compás     V · Sonido',
    'El juego se guarda en este navegador. Los comandos solo afectan a tu partida.'
  ].join('\n\n'));
+ $('practiceCore').hidden=!aventura;
  if(libre){
    $('accept').hidden=false;
    $('accept').textContent='Historia y tutorial';
@@ -214,11 +216,16 @@ function visit(i){
  puzzle.showModal();
  frame.focus();
 }
+const abrirNucleo=iniciarNucleo({sonido,encender:()=>aplicarEnUmbral(['nucleo'])});
+$('practiceCore').onclick=()=>{
+ $('dialog').close();
+ abrirNucleo(true);
+};
 function activarCentro(){
  return aventura&&git.name==='main'&&!git.work[NUCLEO]&&git.nodes.length===1;
 }
 function nombreAccion(lugar){
- if(lugar==='center'&&activarCentro())return 'Encender núcleo';
+ if(lugar==='center'&&activarCentro())return 'Conectar núcleo';
  if(aventura&&(lugar==='amber'||lugar==='cyan')&&git.puedeColocar(Number(lugar==='cyan')))return 'Dejar mi eco';
  if(lugar==='center')return git.canMix?'Abrir compás':'Ver mapa';
  if(lugar==='exit')return git.ready&&view!=='beat'?'Cruzar':'Ver puerta';
@@ -227,7 +234,10 @@ function nombreAccion(lugar){
  return '';
 }
 function interactuar(lugar){
- if(lugar==='center'&&activarCentro())return aplicarEnUmbral(['nucleo']);
+ if(lugar==='center'&&activarCentro()){
+   paseo.parar();
+   return abrirNucleo();
+ }
  if(lugar==='center')return show(git.canMix?'beat':'map');
  if(lugar==='exit'){
    if(git.ready&&view!=='beat')return cruzar();
