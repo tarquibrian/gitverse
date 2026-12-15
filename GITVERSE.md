@@ -290,7 +290,7 @@ Tras integrar          main → M      feat/cian → M
 | Pide traer una historia ya incorporada | No se crea un punto nuevo. Se muestra dónde están ambas etiquetas. |
 | Repite un nombre o elige un origen inexistente | Se explica el problema sin alterar la partida. Si la rama ya existe, se le indica cómo viajar a ella. |
 | Crea una rama al recordar que estaba trabajando en `main` | `git switch -c prueba` en el anclaje actual conserva las ediciones locales y lo que ya preparó. El siguiente commit avanza solo `prueba`. |
-| Intenta viajar con cambios locales | La prueba pide confirmar antes de cambiar a una rama existente, partir de un anclaje diferente o iniciar una fusión. Git admite algunos viajes con cambios locales. Durante una fusión, hay que terminarla o cancelarla antes de crear más líneas. |
+| Intenta viajar con cambios locales | Los cambios compatibles viajan con Bit. Si un viaje sobrescribiría archivos o lo preparado, se conserva la rama activa y se señala el archivo. La misión exige empezar las fusiones en limpio. Durante una fusión, hay que terminarla o cancelarla antes de crear más líneas. |
 | Intenta confirmar un conflicto sin prepararlo | Mantener la fusión abierta y señalar el archivo pendiente. Editar por sí solo no actualiza el índice. |
 | Cancela la fusión | Ofrecer `git merge --abort` antes del commit. Como se empezó con el trabajo limpio, se recupera el estado previo y ambas ramas conservan sus grabaciones. |
 | Fusiona directamente en `main` | Aceptar la dirección elegida, invertir actual y entrante y evaluar el mismo resultado. Si ya resolvió y confirmó en `main`, puede cruzar sin repetir la integración. |

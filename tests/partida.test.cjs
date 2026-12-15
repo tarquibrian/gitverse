@@ -18,11 +18,13 @@ test('recupera nombres propios, tomas, historial e índice parcial sin consultas
   p.ejecutar(['git','git switch -c prueba/mañana']);
   p.ejecutar(['eco',0,[0,2,3,1,0]]);
   p.ejecutar(['git','git add ambar.ruta']);
-  assert.throws(() => p.ejecutar(['git','git switch main']));
+  p.ejecutar(['git','git switch main']);
+  assert.equal(p.git.name, 'main');
+  assert.throws(() => p.ejecutar(['git','git switch inexistente']));
   for (const cmd of ['git status','git log','git branch','git branch --list']) p.ejecutar(['git',cmd]);
   const q = abrir(true);
   assert.deepEqual(q.git, p.git);
-  assert.equal(q.datos.acciones.length, 3);
+  assert.equal(q.datos.acciones.length, 4);
   assert.deepEqual(q.git.pending, ['pulso.txt']);
   assert.deepEqual(q.git.staged, ['ambar.ruta']);
   q.ejecutar(['git','git commit -m "Ámbar"']);

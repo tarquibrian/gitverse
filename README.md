@@ -71,7 +71,7 @@ Elige un modo en la [pantalla de inicio](https://gitverse.amplify.app/).
 
 **Recorre Umbral.** Mueve a Bit con las flechas o WASD. También puedes tocar el suelo o elegir un arco para que camine hasta él y entre. Prueba a pisar una placa y alejarte. Tu luz se apaga al salir y necesitas un eco que la mantenga encendida. Pulsa **E** cerca de un objeto para interactuar.
 
-Visitar una época conserva la rama en la que estás. Al cambiar de rama con `git switch`, Bit se queda en su sitio y ves qué ecos hay en la nueva línea.
+Visitar una época conserva la rama en la que estás. En local, `git switch` conserva las ediciones compatibles y lo preparado. Si el viaje sobrescribiría tu trabajo, el juego señala el archivo y te quedas en tu rama.
 
 **Graba los ecos.** En cada puzle, toca un destino o pulsa **↑** o **W** para entrar desde el arco. Cada pulsación de las flechas o WASD mueve a Bit un paso.
 

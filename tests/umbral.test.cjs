@@ -158,9 +158,11 @@ test('Una rama nueva en HEAD conserva el trabajo sin confirmar y el índice parc
   assert.deepEqual(g.pending, ['pulso.txt']);
   g.run('git commit -m "Solo la ruta"');
   g.run('git branch parcial');
-  assert.throws(() => g.run('git switch main'));
-  assert.throws(() => g.run('git switch -c viaje main'));
-  assert.equal(g.refs.has('viaje'), false);
+  g.run('git switch main');
+  assert.equal(g.work['ambar.ruta'], undefined);
+  assert.deepEqual(g.pending, ['pulso.txt']);
+  g.run('git switch boceto');
+  assert.equal(g.work['ambar.ruta'], arcade.join(','));
   g.run('git add .');
   g.run('git commit -m "Añadir el pulso"');
   g.run('git switch main');
@@ -172,4 +174,37 @@ test('Una rama nueva en HEAD conserva el trabajo sin confirmar y el índice parc
   assert.equal(g.canMix, true);
   resolve(g, [2, 2]);
   assert.equal(g.ready, true);
+});
+
+test('Viajar a otro commit conserva una edición compatible, incluso al crear una rama',()=>{
+  const g=new UmbralGit({libre:true});
+  g.run('git switch -c cian');
+  g.capture(1,ciudad);
+  g.run('git add cian.ruta');
+  g.run('git commit -m Ruta');
+  g.run('git switch -c otra main');
+  assert.equal(g.name,'otra');
+  assert.deepEqual(g.pending,['pulso.txt']);
+  assert.equal(g.work['cian.ruta'],undefined);
+  assert.equal(g.work['pulso.txt'],'03');
+  assert.equal(g.nodes[g.head].files['pulso.txt'],'00');
+});
+
+test('Un rechazo por pulso o ruta sin seguimiento no muta ni crea la rama',()=>{
+  const g=new UmbralGit({libre:true});
+  g.run('git switch -c cian');
+  grabar(g,1);
+  g.run('git switch main');
+  g.capture(1,ciudad);
+  for(const archivo of ['cian.ruta','pulso.txt']){
+    const antes=structuredClone(g);
+    for(const cmd of ['git switch cian','git switch -c viaje cian']){
+      assert.throws(()=>g.run(cmd),e=>e.message.includes(archivo));
+      assert.deepEqual(structuredClone(g),antes);
+    }
+    g.run('git add '+archivo);
+  }
+  g.run('git switch cian');
+  assert.equal(g.clean,true);
+  assert.equal(g.refs.get('main'),0);
 });

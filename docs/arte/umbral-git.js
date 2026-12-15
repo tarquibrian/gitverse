@@ -110,6 +110,22 @@ class UmbralGit {
   }
   relation(name) { return this.plan(name).type }
 
+  // Validar todos los archivos antes de mover HEAD. Un switch -c rechazado
+  // tampoco debe crear la rama de destino.
+  checkout(id) {
+    if(this.busy) throw Error('Termina o cancela la fusión antes de cambiar de rama.');
+    const actual=this.nodes[this.head].files, destino=this.nodes[id].files;
+    const index={...this.index}, work={...this.work};
+    for(const f of ARCHIVOS){
+      if(actual[f]===destino[f] || index[f]===destino[f]) continue;
+      if(index[f]!==actual[f] || work[f]!==index[f])
+        throw Error('El viaje sobrescribiría '+f+'. Sigues en '+this.name+' y conservas tus cambios.');
+      if(destino[f]===undefined){delete index[f];delete work[f]}
+      else index[f]=work[f]=destino[f];
+    }
+    return {index,work};
+  }
+
   create(name,from,switchNow) {
     if(this.refs.has(name)) throw Error('Esa línea ya existe. Usa git switch '+name+' para viajar.');
     if(name==='HEAD'||!/^[\p{L}\p{N}_][\p{L}\p{M}\p{N}_./-]*$/u.test(name)||
@@ -123,11 +139,11 @@ class UmbralGit {
     if(this.busy) throw Error('Termina o cancela la fusión antes de abrir otra línea en esta prueba.');
     const id=!from||from==='HEAD'?this.head:this.refs.get(from);
     if(id==null) throw Error('No existe la línea de origen. Consulta el mapa.');
-    if(switchNow && id!==this.head && !this.clean) throw Error('Ancla los cambios antes de partir de otra versión.');
+    const cambios=switchNow && this.checkout(id);
     this.refs.set(name,id);
     if(switchNow){
-      if(id!==this.head){ this.name=name; this.cancel() }
-      else this.name=name;
+      this.name=name;
+      Object.assign(this,cambios);
     }
     return 'Línea '+name+' creada en #'+id+'. '+(switchNow?'Ahora estás aquí.':'Sigues en '+this.name+'.');
   }
@@ -179,13 +195,14 @@ class UmbralGit {
     const match=cmd.match(/^git\s+(switch|merge)\s+(\S+)$/);
     if(!match) throw Error(cmd.startsWith('git swich ')?'¿Querías escribir git switch?':'Comando no disponible en esta escena. Consulta la ayuda con ⓘ.');
     const [,action,name]=match;
-    if(!this.clean) throw Error('Termina el anclaje o la fusión antes de viajar. Es una regla de esta escena.');
     if(!this.refs.has(name)) throw Error('Esa línea no existe. Consulta el mapa.');
     if(action==='switch'){
+      const cambios=this.checkout(this.refs.get(name));
       this.name=name;
-      this.cancel();
+      Object.assign(this,cambios);
       return 'Ahora estás en '+name+'.';
     }
+    if(!this.clean) throw Error('En esta misión, confirma los cambios o termina la fusión antes de integrar.');
     const plan=this.plan(name);
     if(plan.type==='same') return 'Esa historia ya está incorporada.';
     if(plan.type==='advance'){
