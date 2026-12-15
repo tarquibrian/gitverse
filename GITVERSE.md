@@ -72,6 +72,8 @@ Bit es una pequeña estrella con bufanda naranja. Tras abrir el castillo, Bit de
 
 Las viñetas se muestran al descubrir cada escena con la guía activa. Se puede avanzar, retroceder o saltar. «? → Historia de Bit» permite repasar las escenas descubiertas incluso sin guía. Leer no mueve a Bit, no resuelve puzles y no genera comandos. El registro de lectura pertenece a cada aventura y se guarda fuera del historial de acciones.
 
+La escritura progresiva reserva el espacio de la página completa. La puntuación marca las pausas y las vocales guían los gestos y tonos de Bit. «Ver texto» revela la página sin avanzar y «Repetir» reproduce solo esa página. Cambiar de viñeta, cerrar el diálogo u ocultar el juego detiene la lectura. Las acciones de inicio siguen disponibles durante el diálogo. El lector de pantalla recibe el texto entero una vez por página. Con movimiento reducido se omiten la escritura, los gestos animados y los tonos de voz. La guía de acciones y la terminal siempre muestran sus mensajes de inmediato.
+
 **Acompañamiento opcional.** La [guía](docs/arte/tutorial.js) usa los archivos y los ancestros de cada rama para sugerir el siguiente paso. «Ver misión» muestra qué grabaste, qué puedes colocar y qué conservan otras ramas. «Pista» explica la acción. «Ver cartas y terminal» mantiene las dos formas de practicar Git. En el modo libre, el tutorial enseña primero a pisar una placa y regresar al círculo.
 
 El navegador guarda la preferencia del tutorial por separado para cada aventura y el modo libre. Las respuestas, las pistas y las pisadas quedan fuera del historial que valida el servidor. Reiniciar la aventura vuelve a ofrecer la introducción.

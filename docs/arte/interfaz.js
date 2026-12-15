@@ -22,7 +22,8 @@ const git = partida.git;
 // El commit de entrada es el punto de reanudación dentro del castillo.
 let patio=aventura&&git.base===null;
 const acceso=()=>accesoSuelo(git,patio,paseo.zona);
-const sonido=controlSonido($('sound'));
+const sonido=controlSonido($('sound'),null,$('storySound'));
+const voz=iniciarDialogos(sonido);
 const claveGuia=aventura?partida.clave.replace('gitverse:','gitverse:tutorial:'):'gitverse:tutorial:v1';
 let fase=null;
 if(libre){
@@ -59,7 +60,7 @@ if(aventura){
   document.querySelector('footer span').textContent='GITVERSE ✦ SILENCIO';
 }
 
-const relato=aventura?iniciarRelato(partida,aprendiendo,()=>paseo.parar()):null;
+const relato=aventura?iniciarRelato(partida,aprendiendo,()=>paseo.parar(),voz):null;
 const tabs=[...document.querySelectorAll('[data-tab]')];
 function compasActual(){
  const otra=git.busy&&!git.applied?git.nodes[git.refs.get(git.incoming)].beat:[];
@@ -139,10 +140,12 @@ function presentacion(){
    'La guía se adapta a tu partida. Conservarás tus avances.':
    'Usa WASD, las flechas o toca el suelo. Puedes jugar solo con cartas.';
  if(aventura)return relato.inicio(()=>guardarFase('libre'));
+ voz.mostrar();
  $('story').showModal();
  $('story').scrollTop=0;
 }
 function elegirGuia(activar){
+ voz.completar();
  $('story').close();
  if(activar){
    const inicio=paseo.sobrePlaca?'volver':'placa';

@@ -68,7 +68,118 @@ function escribirDialogo(destino, texto){
  }));
 }
 
-function iniciarRelato(partida,conGuia,detener){
+// Un mismo reloj guía la lectura, la boca y las notas. Los silencios separan las frases.
+function ritmoDialogo(texto){
+ let pausa=0;
+ return Array.from(texto,letra=>{
+   const vocal='aeiou'.indexOf(letra.toLowerCase().normalize('NFD')[0]);
+   let espera=24;
+   if(letra==='…')espera=300;
+   else if(/[.?!]/.test(letra))espera=205;
+   else if(/[,;:]/.test(letra))espera=107;
+   else if(/\s/.test(letra))espera=14;
+   const cantar=vocal>=0&&pausa<=0;
+   if(cantar)pausa=118;
+   pausa-=espera;
+   return {espera,vocal:cantar?vocal:null};
+ });
+}
+
+function iniciarDialogos(sonido){
+ const dialogo=document.getElementById('story'),texto=document.getElementById('lines');
+ const accion=document.getElementById('readLine'),siguiente=document.getElementById('nextPage');
+ const navegacion=document.getElementById('pageButtons'),lectura=document.getElementById('storySpeech');
+ const reducido=matchMedia('(prefers-reduced-motion: reduce)');
+ let reloj=null,letras=[],pasos=[],etiqueta='';
+
+ // Los lectores de pantalla reciben la página entera una vez. La copia visual
+ // mantiene la distribución de los párrafos y sus pistas al cambiar la opacidad.
+ function preparar(){
+   const parrafos=[...texto.querySelectorAll('p:not([hidden])')];
+   lectura.textContent=parrafos.map(p=>p.textContent).join(' ');
+   for(const p of parrafos){
+     if(p.querySelector('span'))continue;
+     const recorrido=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);
+     const nodos=[];
+     while(recorrido.nextNode())nodos.push(recorrido.currentNode);
+     for(const nodo of nodos){
+       const grupo=Array.from(nodo.data,caracter=>{
+         const tramo=document.createElement('span');
+         tramo.textContent=caracter;
+         return tramo;
+       });
+       nodo.replaceWith(...grupo);
+     }
+   }
+   letras=texto.querySelectorAll('p:not([hidden]) span');
+   pasos=ritmoDialogo(parrafos.map(p=>p.textContent).join(''));
+ }
+ function completar(){
+   if(reloj===null)return false;
+   clearTimeout(reloj);
+   reloj=null;
+   delete dialogo.dataset.hablando;
+   delete dialogo.dataset.boca;
+   siguiente.textContent=etiqueta;
+   accion.textContent='Repetir';
+   accion.hidden=reducido.matches;
+   return true;
+ }
+ function reproducir(){
+   accion.hidden=reducido.matches||!letras.length;
+   accion.textContent='Repetir';
+   if(accion.hidden||document.hidden)return;
+   etiqueta=siguiente.textContent;
+   accion.hidden=!navegacion.hidden;
+   accion.textContent='Ver texto';
+   if(accion.hidden)siguiente.textContent='Ver texto';
+   for(const letra of letras)letra.classList.remove('leida');
+   dialogo.dataset.hablando='';
+   let i=0,boca=0;
+   function avanzar(){
+     if(!dialogo.open||i===letras.length){completar();return}
+     letras[i].classList.add('leida');
+     const {espera,vocal}=pasos[i++];
+     if(vocal!==null){
+       sonido.tocar('habla',vocal);
+       dialogo.dataset.boca=vocal===1||vocal===2?'sonrisa':'abierta';
+       boca=68;
+     }
+     if(boca<=0||espera>100)delete dialogo.dataset.boca;
+     boca-=espera;
+     reloj=setTimeout(avanzar,espera);
+   }
+   reloj=setTimeout(avanzar,0);
+ }
+ accion.onclick=()=>{
+   if(completar())return;
+   if(!navegacion.hidden)siguiente.focus({preventScroll:true});
+   reproducir();
+ };
+ texto.onclick=()=>{
+   if(completar())(navegacion.hidden?document.getElementById('learn'):siguiente).focus({preventScroll:true});
+ };
+ dialogo.addEventListener('keydown',e=>{
+   if(e.isComposing||e.ctrlKey||e.altKey||e.metaKey||!['Enter',' '].includes(e.key))return;
+   if(e.target.matches('select,#storySound,#skip,#skipPages,#prevPage'))return;
+   if(e.repeat||completar())e.preventDefault();
+ });
+ dialogo.addEventListener('close',()=>{if(!dialogo.open)completar()});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)completar()});
+ reducido.addEventListener('change',()=>{
+   if(reducido.matches)completar();
+   accion.hidden=reducido.matches;
+ });
+ return {
+   completar,
+   mostrar(){
+     preparar();
+     reproducir();
+   }
+ };
+}
+
+function iniciarRelato(partida,conGuia,detener,voz){
  const el=id=>document.getElementById(id);
  const dialogo=el('story'),selector=el('chapters'),avanzar=el('nextPage');
  const clave=partida.clave+':relato';
@@ -83,10 +194,12 @@ function iniciarRelato(partida,conGuia,detener){
    detener();
    let pagina=0;
    const cerrar=()=>{
+     voz.completar();
      dialogo.close();
      alCerrar?.();
    };
    function pintar(){
+     voz.completar();
      const {titulo,paginas,accion}=relatosBit[nombre];
      const ultima=pagina===paginas.length-1;
      dialogo.dataset.scene=nombre;
@@ -96,9 +209,11 @@ function iniciarRelato(partida,conGuia,detener){
      escribirDialogo(el('storyText'),paginas[pagina]);
      el('storyPower').hidden=!inicio;
      if(inicio)escribirDialogo(el('storyPower'),paginas[1]);
+     else el('storyPower').replaceChildren();
      el('pageCount').textContent=inicio?'':(pagina+1)+' / '+paginas.length;
      el('prevPage').disabled=!pagina;
      avanzar.textContent=ultima?(repaso?'Volver al juego':accion||'Continuar'):'Siguiente →';
+     voz.mostrar();
    }
    selector.hidden=!repaso;
    if(repaso){
@@ -113,6 +228,7 @@ function iniciarRelato(partida,conGuia,detener){
    el('skipPages').onclick=cerrar;
    el('prevPage').onclick=()=>{pagina--;pintar();avanzar.focus()};
    avanzar.onclick=()=>{
+     if(voz.completar())return;
      if(pagina+1===relatosBit[nombre].paginas.length)return cerrar();
      pagina++;
      pintar();
@@ -142,4 +258,4 @@ function iniciarRelato(partida,conGuia,detener){
  };
 }
 
-if(typeof module!=='undefined')module.exports={relatosBit,capitulosDisponibles};
+if(typeof module!=='undefined')module.exports={relatosBit,capitulosDisponibles,ritmoDialogo};

@@ -4,6 +4,7 @@
 // conservan su voz en la cinta y en la repetición, igual que cada loseta.
 const notasArcade=[0,4,7,12];
 const notasCiudad=[7,9,12,14,16, 2,4,7,9,12, -5,-3,0,2,4];
+const vocalesBit=[9,12,16,7,5];
 
 class SonidoBit {
   constructor(entorno){
@@ -65,6 +66,14 @@ class SonidoBit {
       nota(n+19,t,.26,.026);
     };
     switch(efecto){
+      case 'habla': {
+        // Un gorjeo por sílaba. No acumular sílabas si el navegador aún bloquea el audio.
+        const tono=vocalesBit[valor];
+        if(ctx.state!=='running'||!Number.isInteger(valor)||tono===undefined)break;
+        nota(tono,0,.083,.046,'triangle',tono+(valor<3?3:-3));
+        nota(tono+12,0,.05,.009,'sine',tono+9);
+        break;
+      }
       case 'golpe': nota(7,0,.15,.115,'triangle',-7); break;
       case 'placa': if(Number.isInteger(valor)&&notasArcade[valor]!==undefined)ambar(notasArcade[valor]); break;
       case 'loseta': if(Number.isInteger(valor)&&notasCiudad[valor]!==undefined)cristal(notasCiudad[valor]+12); break;
@@ -99,7 +108,7 @@ class SonidoBit {
 
 // En el juego integrado solo Umbral crea el contexto. Los puzles le envían
 // los mismos eventos de sonido que usan en la galería independiente.
-function controlSonido(boton,canal=null){
+function controlSonido(boton,canal=null,espejo=null){
   const clave='gitverse.sonido';
   const audio=canal?null:new SonidoBit(window);
   const origen=location.protocol==='file:'?'*':location.origin;
@@ -107,10 +116,13 @@ function controlSonido(boton,canal=null){
     '<path d="M2 9h4V7h2V5h2V3h2v18h-2v-2H8v-2H6v-2H2z"/>'+
     '<path class="ondas" d="M15 8h2v2h1v4h-1v2h-2v-2h1v-4h-1zM18 5h2v2h1v2h1v6h-1v2h-1v2h-2v-2h1v-2h1V9h-1V7h-1z"/>'+
     '<path class="silencio" d="M15 9h2v2h2V9h2v2h-2v2h2v2h-2v-2h-2v2h-2v-2h2v-2h-2z"/></svg>';
-  boton.setAttribute('aria-keyshortcuts','V');
+  const controles=espejo?[boton,espejo]:[boton];
+  if(espejo)espejo.replaceChildren(boton.firstElementChild.cloneNode(true));
   function indicar(activo){
-    boton.setAttribute('aria-pressed',String(activo));
-    boton.title=(activo?'Silenciar':'Activar')+' sonido (V)';
+    for(const control of controles){
+      control.setAttribute('aria-pressed',String(activo));
+      control.title=(activo?'Silenciar':'Activar')+' sonido (V)';
+    }
   }
   function alternar(){
     if(canal)return canal('alternar');
@@ -121,7 +133,10 @@ function controlSonido(boton,canal=null){
     audio.iniciar();
     audio.tocar('pulso',3);
   }
-  boton.onclick=alternar;
+  for(const control of controles){
+    control.setAttribute('aria-keyshortcuts','V');
+    control.onclick=alternar;
+  }
   document.addEventListener('keydown',e=>{
     if(e.key.toLowerCase()!=='v'||e.repeat||e.ctrlKey||e.altKey||e.metaKey||e.isComposing||
        e.target.matches('input,select,textarea,[contenteditable]'))return;

@@ -61,6 +61,8 @@ La [versión local](index.html) ofrece tres partidas independientes. La [demo p�
 
 **Historia de Bit.** En «Aprender con Bit», las viñetas cuentan por qué necesita la llave y cómo dos ramas pueden reunir la canción que lo guía a casa. Elige «Saltar» o pulsa Esc para pasar a la acción. Puedes releer una escena desde **? → Historia de Bit**. «Jugar sin guía» omite las viñetas automáticas después del patio.
 
+**Diálogos en la versión local.** Bit parpadea y mueve la boca al ritmo de pequeños sonidos musicales. Para leer de inmediato, toca el texto o elige «Ver texto». Con el foco en la acción principal también puedes pulsar Enter o espacio. La página queda abierta hasta que decidas avanzar. Elige «Repetir» para volver a escucharla. Si al entrar todavía no se oye a Bit, ese toque permite al navegador iniciar el audio. El altavoz de la viñeta y **V** controlan el sonido de todo el juego. Con movimiento reducido, el texto aparece completo y Bit se queda en silencio.
+
 **Interfaz local.** La llave inicia una aventura y el diario abre las guardadas. El retrato de Bit cambia según la escena y las palabras resaltadas dan pistas. La tipografía de píxeles Umbral se incluye en el juego para leer las viñetas sin conexión. La terminal y los comandos usan letra monoespaciada. Para editar los glifos y regenerar las dos fuentes, consulta [el generador de Umbral](scripts/tipografia.py).
 
 ### Tu primera partida

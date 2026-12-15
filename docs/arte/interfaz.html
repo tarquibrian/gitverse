@@ -224,7 +224,7 @@
  <div class="row"><button id="coreHint">Pista</button><button id="coreApply" class="primary" disabled>Crear llave</button></div>
 </dialog>
 <dialog id="puzzle" aria-label="Grabar un eco"><iframe data-src="escenarios.html" title="Puzle de la sala"></iframe></dialog>
-<dialog id="story" aria-labelledby="storyTitle" aria-describedby="storyText">
+<dialog id="story" aria-labelledby="storyTitle" aria-describedby="storySpeech">
  <div class="comic-top" hidden id="comicTop">
   <select id="chapters" aria-label="Volver a leer una escena" hidden></select>
   <button id="skipPages" hidden>Saltar</button>
@@ -235,12 +235,17 @@
   <div class="duet" hidden><i class="recording"></i><i class="recording"></i></div>
   <span class="arcade">Rebobina</span><span class="home">Casa</span><span class="city">Altacielo</span>
  </div>
+ <div class="line-tools">
+  <button id="storySound" aria-label="Sonido del juego" aria-pressed="true"></button>
+  <button id="readLine" hidden></button>
+ </div>
  <div class="story-copy">
   <small>✦ &nbsp; UMBRAL &nbsp; / &nbsp; EL ÚLTIMO COMPÁS</small>
   <h2 id="storyTitle">¿Me ayudas a volver a casa?</h2>
-  <div class="balloon" aria-live="polite" aria-atomic="true">
+  <div id="storySpeech" aria-live="polite" aria-atomic="true"></div>
+  <div class="balloon" aria-hidden="true">
    <div class="rostro" aria-hidden="true"><i></i>Bit</div>
-   <div>
+   <div id="lines">
     <p id="storyText">Soy Bit. Para abrir la puerta tengo que pisar <strong>las dos placas a la vez</strong>. ¡Y se apagan si me alejo!</p>
     <p id="storyPower">Cada puzle graba un <strong>eco</strong> que pisa una placa por mí. Reúne los dos con las cartas de Git.</p>
    </div>

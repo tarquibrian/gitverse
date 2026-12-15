@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { SonidoBit } = require('../docs/arte/sonido.js');
+const { ritmoDialogo, relatosBit } = require('../docs/arte/relato.js');
 
 // Registramos los eventos del reloj de Web Audio sin abrir altavoces en Node.
 function instrumento() {
@@ -47,6 +48,55 @@ test('El sonido espera un gesto y admite navegadores sin contexto de audio', () 
     bloqueado.tocar('entrar');
     assert.equal(bloqueado.contexto, null);
   }
+});
+
+test('Bit acentúa las vocales, respira con la puntuación y deja espacio entre notas', () => {
+  const pasos = ritmoDialogo('¡Á!É,Í…Ó.Ü');
+  assert.deepEqual(pasos.map(p => p.vocal), [null, 0, null, 1, null, 2, null, 3, null, 4]);
+  assert.ok(pasos[6].espera > pasos[2].espera);
+  assert.ok(pasos[2].espera > pasos[4].espera);
+  assert.ok(pasos[4].espera > pasos[1].espera);
+  assert.equal(ritmoDialogo('aeiou').filter(p => p.vocal !== null).length, 1);
+  for (const {paginas} of Object.values(relatosBit)) {
+    for (const pagina of paginas) {
+      const texto = pagina.replaceAll('*', '');
+      const ritmo = ritmoDialogo(texto);
+      assert.equal(ritmo.length, Array.from(texto).length);
+      let tiempo = 0, anterior = -Infinity;
+      for (const {espera, vocal} of ritmo) {
+        if (vocal !== null) {
+          assert.ok(tiempo - anterior >= 100);
+          anterior = tiempo;
+        }
+        tiempo += espera;
+      }
+      assert.ok(anterior >= 0);
+    }
+  }
+});
+
+test('Las cinco vocales son breves y no se acumulan al silenciar o suspender el audio', () => {
+  const {audio, voces} = instrumento();
+  audio.tocar('habla', 1);
+  audio.iniciar();
+  for (const estado of ['suspended', 'interrupted', 'closed']) {
+    audio.contexto.state = estado;
+    audio.tocar('habla', 1);
+  }
+  audio.contexto.state = 'running';
+  audio.activo = false;
+  audio.tocar('habla', 1);
+  audio.activo = true;
+  for (const vocal of [-1, 5, 0.5, '1']) audio.tocar('habla', vocal);
+  assert.equal(voces.length, 0);
+  for (let i = 0; i < 5; i++) audio.tocar('habla', i);
+  assert.equal(new Set(voces.filter(v => v.type === 'triangle').map(v => v.hz)).size, 5);
+  for (const voz of voces) {
+    assert.ok(voz.cierre - voz.inicio < .1);
+    assert.ok(voz.nivel > 0 && voz.nivel < .05);
+    voz.onended();
+  }
+  assert.equal(audio.voces.size, 0);
 });
 
 test('Las dos épocas tienen timbres distintos y el eco conserva su nota a menor volumen', () => {
