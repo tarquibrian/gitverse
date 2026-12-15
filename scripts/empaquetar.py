@@ -14,6 +14,12 @@ OUTPUT = ROOT / "dist" / "gitverse.zip"
 ASSETS = (
     "interfaz.html",
     "interfaz.css",
+    "estilo.css",
+    "marco.svg",
+    "insignias.svg",
+    "rostros.svg",
+    "umbral-400.woff2",
+    "umbral-700.woff2",
     "interfaz.js",
     "cartas.svg",
     "bit-pasos.svg",
@@ -48,7 +54,7 @@ def panel_assets(api):
     versioned = {}
     generated = {}
     # Resolver las dependencias de cada página antes de calcular su versión.
-    for suffix in (".svg", ".js", ".css"):
+    for suffix in (".woff2", ".svg", ".js", ".css"):
         for name in ASSETS:
             if not name.endswith(suffix):
                 continue

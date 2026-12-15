@@ -7,41 +7,39 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at center,#322456,#100c24 75%);color:#fff5e7;font:16px/1.45 system-ui,sans-serif}
-main{width:min(100%,max(780px,calc((100svh - 298px)*2.12)),1800px);text-align:center;padding-bottom:28px;overflow:hidden;background:#100c24}
+main{width:min(100%,max(780px,calc((100svh - 300px)*2.12)),1800px);text-align:center;padding-bottom:28px;overflow:hidden;background:#100c24}
 .stage{position:relative;aspect-ratio:1672/780;background:url(docs/arte/umbral-v1.png) top center / 100% auto no-repeat}
 .stage::after{content:"";position:absolute;inset:90% 0 0;background:linear-gradient(transparent,#100c24)}
 h1{position:absolute;top:47%;width:49%;left:25.5%;margin:0;filter:drop-shadow(0 4px 1px #100a2b) drop-shadow(0 0 12px #271234)}
 h1 svg{width:100%;display:block}
-h2{margin:0;color:#ffda8d;letter-spacing:.19em;font:700 clamp(13px,1.25vw,17px) monospace;text-transform:uppercase}
-p{max-width:730px;text-wrap:balance;margin:10px auto 20px;padding:0 16px;color:#e1dbf5;font-size:clamp(16px,1.35vw,19px)}
-strong{color:#fff1d8}
-small{display:block;font-size:13px;font-weight:500;opacity:.9}
-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(92%,612px);margin:auto}
-button{font:inherit;cursor:pointer}
-button:disabled{cursor:default;color:#b4accb;border-color:#554d70;background:#211b34}
-#continuar:not(:disabled){color:#99ffed;border-color:#64b6b8;background:#1a3648}
-dialog{width:min(92%,482px);max-height:85svh;background:#1e1939;color:inherit;border:1px solid #887cad;border-radius:14px;padding:20px}
+h2{margin:0;color:#ffda8d;letter-spacing:.09em;font:700 clamp(21px,2vw,26px)/1.2 var(--letra);text-transform:uppercase;text-shadow:0 3px #651f51}
+main>h2{display:flex;align-items:center;justify-content:center;gap:13px}
+main>h2:before,main>h2:after{content:"✦";width:min(15%,118px);text-align:right;background:linear-gradient(90deg,transparent,#ca7656) left 48%/calc(100% - 22px) 2px no-repeat;font-size:19px}
+main>h2:after{transform:scaleX(-1)}
+p{max-width:715px;text-wrap:balance;margin:10px auto 22px;padding:0 16px;color:#ebe2ff;font:400 clamp(19px,1.7vw,22px)/1.3 var(--letra)}
+strong{color:#9ef9e9;font-weight:400}
+small{display:block;font:500 13px/1.4 system-ui,sans-serif;margin-top:4px;text-shadow:none}
+nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(92%,660px);margin:auto}
+button{cursor:pointer}
+dialog{width:min(94%,500px);max-height:88svh;color:inherit;padding:8px}
 dialog::backdrop{background:#0b0623d6}
 dialog header{display:flex;align-items:center;justify-content:space-between;gap:8px}
-dialog button{padding:4px 11px;font-size:22px}
 #guardadas{display:grid;gap:10px;margin-top:16px}
-#guardadas a{display:block;text-align:left;overflow-wrap:anywhere}
-#guardadas small{color:#b8f7f0;margin-top:2px}
-nav a:nth-child(n+3){font-size:14px;padding-block:8px}
-nav a:nth-child(n+3) small{display:none}
-a,button{border:1px solid #9984c6;border-radius:7px;background:#302648;color:inherit;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 21px;font-weight:700;box-shadow:inset 0 0 0 3px #211a39,0 4px #1d1730}
-nav a:first-child{background:#ffcd78;color:#221731;border-color:#ffe5b0;box-shadow:inset 0 0 0 3px #f4ae50,0 4px #a55b34}
-nav svg{flex:none;width:18px;height:18px;fill:currentColor}
+#guardadas small{color:#b8f7f0;font-family:monospace}
+a,button{color:inherit;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:12px}
 nav span{text-align:left}
-a:focus-visible,button:focus-visible{outline:3px solid #7cf4da;outline-offset:5px}
-@media(hover:hover){a:hover,button:enabled:hover{filter:brightness(1.13)}}
-@media(prefers-reduced-motion:no-preference){a,button{transition:scale 150ms ease-out}a:active,button:enabled:active{scale:.96}}
 @media(max-width:640px){
  .stage{width:130%;margin-left:-15%}
- nav{grid-template-columns:1fr;margin:auto;width:min(86%,320px)}
- p{margin:14px auto 24px}
+ nav{grid-template-columns:1fr;margin:auto;width:min(94%,340px);gap:8px}
+ p{margin:10px auto 16px}
+ main{padding-bottom:16px}
+ main>h2{gap:6px;font-size:clamp(18px,5.5vw,21px)}
+ main>h2:before,main>h2:after{width:10%}
+ #elegir{font-size:18px;letter-spacing:0}
 }
 </style>
+<link rel="stylesheet" href="docs/arte/estilo.css">
+<body class="inicio">
 <main>
   <div class="stage">
     <h1 aria-label="GitVerse">
@@ -66,24 +64,24 @@ a:focus-visible,button:focus-visible{outline:3px solid #7cf4da;outline-offset:5p
       </svg>
     </h1>
   </div>
-  <h2>El último compás · Aprende Git jugando</h2>
-  <p><strong>Juegas como Bit, la estrella con bufanda.</strong> Puedes crear líneas de tiempo paralelas. Resuelve un puzle en cada una y reúne a tus dos ecos para que pisen las placas a la vez. Así podrás volver a casa.</p>
+  <h2>El último compás</h2>
+  <p>Ayuda a Bit a volver a casa. Crea dos ramas con <strong>Git</strong>, resuelve un puzle en cada una y reúne los ecos de su canción.</p>
   <nav aria-label="Elegir partida">
-    <a href="docs/arte/interfaz.html?aventura&nueva">
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h2v1h2v2h3v2h3v1h2v2h-2v1h-3v2H7v2H5v1H3Z"/></svg>
+    <a class="nueva" href="docs/arte/interfaz.html?aventura&nueva">
+      <i aria-hidden="true"></i>
       <span><span id="aventura">Nueva partida</span><small>Desde el patio del castillo</small></span>
     </a>
     <button id="continuar" disabled>
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1h12v2h2v12H1zm3 1v5h8V2h-2v3H8V2zm0 8v4h8v-4z" fill-rule="evenodd"/></svg>
+      <i aria-hidden="true"></i>
       <span>Continuar<small id="notaAventura">Sin aventuras guardadas</small></span>
     </button>
-    <a href="docs/arte/interfaz.html?libre">
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h4v4H5v3h3V6h3V5h-1V1h4v4h-1v3h-3v3H5v1h1v3H2v-3h1V6H2Z"/></svg>
-      <span><span id="libre">Modo libre</span><small>Explora a tu manera</small></span>
+    <a class="extra" href="docs/arte/interfaz.html?libre">
+      <i aria-hidden="true"></i>
+      <span><span id="libre">Modo libre</span></span>
     </a>
-    <a href="docs/arte/interfaz.html">
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1h5v5H5v1h2v2H4V8H3V6H1Zm9 0h5v5h-2v2h-1v1H9v2h2v5H5v-5h2V8h3V7h1V6h-1Z"/></svg>
-      <span><span id="practica">Practicar un conflicto</span><small>Ir directo al puzle de fusión</small></span>
+    <a class="extra" href="docs/arte/interfaz.html">
+      <i aria-hidden="true"></i>
+      <span><span id="practica">Practicar un conflicto</span></span>
     </a>
   </nav>
 </main>
@@ -131,4 +129,5 @@ function actualizarInicio(){
 window.addEventListener('pageshow',actualizarInicio);
 window.addEventListener('storage',actualizarInicio);
 </script>
+</body>
 </html>

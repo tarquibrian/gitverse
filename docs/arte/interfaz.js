@@ -48,6 +48,7 @@ if(aventura){
   }
   $('world').classList.add('adventure');
   $('story').classList.add('adventure');
+  $('comicTop').prepend($('storyTitle'));
   $('comicTop').hidden=false;
   $('mode').textContent='Modo libre →';
   $('mode').href='?libre';
@@ -136,9 +137,10 @@ function presentacion(){
  paseo.parar();
  $('storyNote').textContent=partida.datos.acciones.length?
    'La guía se adapta a tu partida. Conservarás tus avances.':
-   'Muévete con las flechas, WASD o tocando el suelo. Puedes jugar solo con las cartas, sin escribir comandos.';
+   'Usa WASD, las flechas o toca el suelo. Puedes jugar solo con cartas.';
  if(aventura)return relato.inicio(()=>guardarFase('libre'));
  $('story').showModal();
+ $('story').scrollTop=0;
 }
 function elegirGuia(activar){
  $('story').close();

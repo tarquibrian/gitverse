@@ -6,6 +6,7 @@
 <title>GitVerse · El último compás</title>
 <link rel="preload" as="image" href="bit-pasos.svg" media="(prefers-reduced-motion: no-preference)">
 <link rel="stylesheet" href="interfaz.css">
+<link rel="stylesheet" href="estilo.css">
 <main>
 <section id="room" aria-label="Observatorio Umbral">
  <div id="world">
@@ -225,7 +226,6 @@
 <dialog id="puzzle" aria-label="Grabar un eco"><iframe data-src="escenarios.html" title="Puzle de la sala"></iframe></dialog>
 <dialog id="story" aria-labelledby="storyTitle" aria-describedby="storyText">
  <div class="comic-top" hidden id="comicTop">
-  <small>✦ El último compás</small>
   <select id="chapters" aria-label="Volver a leer una escena" hidden></select>
   <button id="skipPages" hidden>Saltar</button>
  </div>
@@ -239,8 +239,11 @@
   <small>✦ &nbsp; UMBRAL &nbsp; / &nbsp; EL ÚLTIMO COMPÁS</small>
   <h2 id="storyTitle">¿Me ayudas a volver a casa?</h2>
   <div class="balloon" aria-live="polite" aria-atomic="true">
-   <p id="storyText">Soy Bit. Para abrir la puerta del centro tengo que pisar <strong>las dos placas a la vez</strong>. ¡Pero se apagan cuando me alejo!</p>
-   <p id="storyPower">Cada portal abre un puzle. Resuélvelo para grabar un <strong>eco</strong>, una copia de mí que pisará una placa. Usa las cartas de Git para reunir los dos ecos.</p>
+   <div class="rostro" aria-hidden="true"><i></i>Bit</div>
+   <div>
+    <p id="storyText">Soy Bit. Para abrir la puerta tengo que pisar <strong>las dos placas a la vez</strong>. ¡Y se apagan si me alejo!</p>
+    <p id="storyPower">Cada puzle graba un <strong>eco</strong> que pisa una placa por mí. Reúne los dos con las cartas de Git.</p>
+   </div>
   </div>
   <div id="pageButtons" hidden>
    <button id="prevPage" aria-label="Viñeta anterior">←</button>

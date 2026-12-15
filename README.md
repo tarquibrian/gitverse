@@ -61,6 +61,8 @@ La [versión local](index.html) ofrece tres partidas independientes. La [demo p�
 
 **Historia de Bit.** En «Aprender con Bit», las viñetas cuentan por qué necesita la llave y cómo dos ramas pueden reunir la canción que lo guía a casa. Elige «Saltar» o pulsa Esc para pasar a la acción. Puedes releer una escena desde **? → Historia de Bit**. «Jugar sin guía» omite las viñetas automáticas después del patio.
 
+**Interfaz local.** La llave inicia una aventura y el diario abre las guardadas. El retrato de Bit cambia según la escena y las palabras resaltadas dan pistas. La tipografía de píxeles Umbral se incluye en el juego para leer las viñetas sin conexión. La terminal y los comandos usan letra monoespaciada. Para editar los glifos y regenerar las dos fuentes, consulta [el generador de Umbral](scripts/tipografia.py).
+
 ### Tu primera partida
 
 1. **Abre el castillo.** En el patio, toca «Resolver cerradura» o acércate a la puerta y pulsa **E**. Gira las tres piezas hasta iluminar los dos sellos. Pulsa «Crear llave». En la plataforma dorada, ejecuta «Preparar» y «Anclar» para guardar la llave (`nucleo.txt`) en `main`. Elige «Entrar al castillo».

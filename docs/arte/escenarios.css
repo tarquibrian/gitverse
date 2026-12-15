@@ -2,7 +2,7 @@
 :root{color-scheme:dark;--ink:#16112e;--muted:#d3cfeb;--accent:#c5afff}
 body{margin:0;background:#100e21;color:#fff7ea;font:16px/1.45 system-ui,sans-serif}
 main{width:min(96%,1220px,max(680px,calc((100svh - 240px)*1.78)));margin:0 auto}
-.embedded{overflow:hidden}
+.embedded{overflow-x:hidden;overflow-y:auto}
 .embedded main{width:100%}
 header,nav,.brand,.foot,.tools,footer{display:flex;align-items:center;gap:12px}
 header,footer,.foot{justify-content:space-between}
@@ -46,7 +46,7 @@ svg,#walker,#recording,#tape{pointer-events:none}
 #tape .next{color:var(--ink);background:var(--accent)}
 #tape .hit{color:var(--accent);background:#473444}
 .foot{padding:16px 20px;min-height:126px;gap:18px;background:linear-gradient(120deg,#2b2047,#18142e);border-top:2px solid #645582}
-h1{margin:0;font-size:20px;letter-spacing:-.5px}
+h1{margin:0;font:700 24px/1.2 var(--letra)}
 #count{font:700 14px monospace;letter-spacing:0;margin-left:10px;color:var(--accent);white-space:nowrap}
 p{margin:5px 0 0;color:var(--muted);font-size:14px;line-height:1.45}
 #message.warn{color:#ffc0ae}

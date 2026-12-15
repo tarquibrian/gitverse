@@ -6,43 +6,43 @@ const relatosBit={
  patio:{
    titulo:'Patio del castillo',
    paginas:[
-     'Soy Bit. ¿Oyes esa canción? Siempre me guía a casa, pero se corta justo en esta puerta…',
-     '¡Dos sellos y una estrella! Si giro las piezas de la cerradura y llevo luz a los dos, podré crear la llave.'
+     'Soy Bit. ¿Oyes esa *canción*? Me guía a casa… ¡y viene del castillo!',
+     'La puerta está cerrada. Si giro las piezas y llevo luz a los *dos sellos*, tendré la *llave*.'
    ]
  },
  umbral:{
    titulo:'Umbral',accion:'Explorar Umbral',
    paginas:[
-     '¡Ahí está otra vez! Una nota sale de cada arco. La puerta del centro necesita las dos a la vez. ¿Cómo voy a estar en dos salas al mismo tiempo?',
-     '¡Ya sé! Puedo crear dos líneas de tiempo desde el commit de la llave en main. Resolveré un puzle en cada rama y dejaré un eco en cada plataforma.'
+     '¡Una nota en cada arco! La puerta central necesita las dos *a la vez*. ¿Cómo voy a estar en dos salas al mismo tiempo?',
+     '¡Ya sé! Puedo crear *dos líneas de tiempo* desde el commit de la *llave* en *main*. Resolveré un puzle en cada rama y dejaré un eco en cada plataforma.'
    ]
  },
  arcade:{
    titulo:'Rebobina',accion:'Seguir la cinta',
    paginas:[
-     '¡Clic, clac! La cinta se rebobina cada cinco símbolos. Espera… los dibujos del suelo son iguales a los de la cinta.',
-     'Voy a pisarlos en el mismo orden. Si llevo la grabación a Umbral, aparecerá el cuadrado ámbar donde puedo dejar mi eco.'
+     '¡Clic, clac! La cinta se rebobina cada *cinco símbolos*. Espera… los dibujos del suelo son iguales a los de la cinta.',
+     'Voy a pisarlos en el mismo orden. Si llevo la grabación a Umbral, aparecerá el *cuadrado ámbar* donde puedo dejar mi eco.'
    ]
  },
  city:{
    titulo:'Altacielo',accion:'Explorar Altacielo',
    paginas:[
      'Esa nota viene del cristal. Quince losetas… Si salto directo hacia él, ¿cómo voy a recoger las notas de las esquinas?',
-     'Tengo que pasar por todas una sola vez y terminar junto al cristal. Cuando vuelva con la grabación, buscaré el rombo cian en Umbral.'
+     'Tengo que pasar por todas *una sola vez* y terminar junto al cristal. Cuando vuelva con la grabación, buscaré el *rombo cian* en Umbral.'
    ]
  },
  mezcla:{
    titulo:'El compás perdido',accion:'Ir al Compás',
    paginas:[
-     '¡Ay! Los dos ecos quieren cantar a su manera. En cada rama escribí un ritmo distinto en la misma línea de pulso.txt. ¿Qué versión guardo?',
-     '¡Puedo escribir una tercera! Compararé las dos versiones y haré que las notas caigan en el mismo tiempo. Después toca preparar y confirmar la mezcla.'
+     '¡Ay! Los dos ecos quieren cantar a su manera. En cada rama escribí un ritmo distinto en la misma línea de *pulso.txt*. ¿Qué versión guardo?',
+     '¡Puedo escribir *una tercera*! Compararé *las dos versiones* y haré que las notas caigan en el mismo tiempo. Después toca preparar y confirmar la mezcla.'
    ]
  },
  casa:{
    titulo:'Camino a casa',accion:'Volver a la sala',
    paginas:[
-     '¡La canción está completa! Mis dos ecos siguen cantando juntos en main, incluso cuando me alejo.',
-     'La puerta del centro se ha abierto. Esta vez puedo cruzar sin que se apague la música. ¿Vienes conmigo?'
+     '¡La *canción* está completa! Mis dos ecos siguen cantando juntos en *main*, incluso cuando me alejo.',
+     'La *puerta del centro* se ha abierto. Esta vez puedo cruzar sin que se apague la música. ¿Vienes conmigo?'
    ]
  }
 };
@@ -55,6 +55,17 @@ function capitulosDisponibles(git,vistos){
  if(git.busy||git.nodes.some(n=>n.resolved))disponibles.add('mezcla');
  if(git.ready)disponibles.add('casa');
  return Object.keys(relatosBit).filter(id=>disponibles.has(id));
+}
+
+function escribirDialogo(destino, texto){
+ // Los asteriscos señalan pistas. El relato siempre se inserta como texto.
+ const fragmentos=texto.split('*');
+ destino.replaceChildren(...fragmentos.map((parte,i)=>{
+   if(i%2===0)return parte;
+   const marca=document.createElement('strong');
+   marca.textContent=parte;
+   return marca;
+ }));
 }
 
 function iniciarRelato(partida,conGuia,detener){
@@ -82,9 +93,9 @@ function iniciarRelato(partida,conGuia,detener){
      dialogo.querySelector('.duet').hidden=nombre!=='mezcla'&&nombre!=='casa';
      dialogo.dataset.page=String(pagina);
      el('storyTitle').textContent=titulo;
-     el('storyText').textContent=paginas[pagina];
+     escribirDialogo(el('storyText'),paginas[pagina]);
      el('storyPower').hidden=!inicio;
-     if(inicio)el('storyPower').textContent=paginas[1];
+     if(inicio)escribirDialogo(el('storyPower'),paginas[1]);
      el('pageCount').textContent=inicio?'':(pagina+1)+' / '+paginas.length;
      el('prevPage').disabled=!pagina;
      avanzar.textContent=ultima?(repaso?'Volver al juego':accion||'Continuar'):'Siguiente →';

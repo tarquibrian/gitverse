@@ -1,0 +1,84 @@
+/* Umbral, dibujada en scripts/tipografia.py. Los comandos conservan su fuente de código. */
+@font-face{font-family:Umbral;src:url(umbral-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Umbral;src:url(umbral-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+ --letra:Umbral,system-ui,sans-serif;
+ --escalones:polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,
+  calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,
+  100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),
+  calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,
+  6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px))
+}
+/* Dos niveles de relieve. El borde de foco queda dentro de las esquinas recortadas. */
+:is(.inicio nav>*,#selector :where(a,button),button.primary,#story :where(button),#coreHint,
+    #lessonAction,#hint,#close,#compare,#walkTo,#returnMain,#continueStory,#ghostClose,
+    #backToBeat,#retry,#practiceCore,.tools button:where(:not(#sound)),.answers button){
+ --borde:#9278c4;--luz:#624b95;--cara:#392c63;--base:#312452;--sombra:#211636;
+ position:relative;isolation:isolate;clip-path:var(--escalones);
+ color:#fff3df;font:700 19px/1.15 var(--letra);text-shadow:0 2px #190f35;
+ background:linear-gradient(var(--borde) calc(100% - 5px),var(--sombra) 0);
+ border:0;border-radius:0;box-shadow:none;padding:9px 15px 13px;
+ &::before{
+  content:"";position:absolute;inset:2px 2px 5px;clip-path:inherit;z-index:-1;
+  background:linear-gradient(var(--cara) 52%,var(--base) 52%);
+  box-shadow:inset 0 3px var(--luz),inset 0 -3px var(--sombra),inset 2px 0 var(--luz),inset -2px 0 var(--sombra)
+ }
+ &:where(.extra){
+  padding:7px 12px 11px;font-size:20px;
+  @media(max-width:600px){font-size:19px;padding:6px 9px 10px}
+ }
+ &:where(.primary,.main-action,.nueva){
+  --borde:#ffe994;--luz:#fff5be;--cara:#ffda76;--base:#ffbf5c;--sombra:#b85431;
+  color:#37192c;text-shadow:0 1px #ffe6a2
+ }
+ &:where(#continuar,#lessonAction){
+  --borde:#a6ffed;--luz:#d8fff4;--cara:#80f3d8;--base:#55decf;--sombra:#19737f;
+  color:#162440;text-shadow:0 1px #a7ffef
+ }
+ &:where(#walkTo){color:var(--teal)}
+ &:where(#returnMain,[aria-pressed=true]){color:var(--gold);--borde:var(--gold)}
+ &:disabled{
+  --borde:#665d89;--luz:#443d63;--cara:#2a2546;--base:#26213e;--sombra:#181328;
+  opacity:1;cursor:default;color:#b9b3d2;text-shadow:none
+ }
+ &:focus-visible{outline:3px solid transparent;outline-offset:-3px;background:#fff}
+ &:focus-visible::before{
+  inset:3px 3px 5px;box-shadow:inset 0 0 0 2px #1c0e36,inset 0 -5px var(--sombra),inset 0 5px var(--luz)
+ }
+ @media(hover:hover){&:not(:disabled):hover{filter:brightness(1.13);--borde:white}}
+ @media(prefers-reduced-motion:no-preference){
+  transition:scale .15s ease-out,filter .15s ease-out;
+  &:not(:disabled):active{scale:.96}
+ }
+}
+:is(#story.adventure,#selector){
+ border:18px solid transparent;border-image:url(marco.svg) 18 stretch;border-radius:0;
+ background:linear-gradient(#2c204c,#16112e 72%);box-shadow:0 16px 45px #06031f99
+}
+:is(#core,#prediction,#ghost,#versions,#dialog:not(.victory),#story:not(.adventure)){
+ border-image:url(marco.svg) 18 / 14px stretch;border-radius:0
+}
+#story:not(.adventure){padding:14px 14px 0}
+.inicio nav i{
+ width:48px;aspect-ratio:1;flex:none;image-rendering:pixelated;
+ background:url(insignias.svg) left center/200% 100% no-repeat
+}
+.inicio #continuar i{background-position:right}
+.inicio #continuar:disabled i{filter:grayscale(.9);opacity:.65}
+.inicio nav .extra i{width:32px;background-image:url(cartas.svg);background-size:900% 100%}
+.inicio nav .extra:last-child i{background-position:37.5%}
+.inicio :is(.nueva,#continuar){font-size:26px;min-height:80px}
+#selector a{text-align:left;overflow-wrap:anywhere;display:block;padding:12px 16px 16px;font-size:21px}
+#selector #cerrar{padding:6px 12px 10px;font-size:24px}
+#story :is(#learn,#skip,#nextPage){font-size:22px;min-height:52px}
+#story #skipPages{font-size:18px;min-height:36px;padding:6px 13px 10px}
+#story #prevPage{font-size:24px;min-width:44px}
+#story #nextPage{max-width:calc(100% - 95px)}
+#lessonAction,#hint{font-size:18px;padding:7px 12px 11px}
+@media(max-width:600px){
+ #story :is(#learn,#skip,#nextPage),.tools button:not(#sound),#lessonAction,#hint,#fire{font-size:18px;padding:9px 10px 13px}
+ #story #prevPage{padding:8px 10px 12px}
+ #story :is(#learn,#skip){min-height:44px;padding-block:8px 12px}
+ #walking button,#lessonAction,#hint{font-size:16px;padding:8px 7px 12px}
+ .inicio :is(.nueva,#continuar){font-size:24px;min-height:72px}
+}
