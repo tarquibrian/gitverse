@@ -40,10 +40,14 @@ function caminar(pos,x,y,paso){
   return avanzar(pos,Math.sign(x)*paso,Math.sign(y)*paso*.72,paso);
 }
 
-// La primera visita conserva exactamente los pies de Bit, aunque el origen
-// elegido para la nueva rama sea un commit de otra línea.
+// Las partidas anteriores a las huellas no guardaban la salida de main.
+// Su figura y el punto de regreso deben usar la misma posición.
+function salidaDe(salidas,rama){
+  return salidas.get(rama)??(rama==='main'?lugares.center:null);
+}
+
 function llegadaA(pos,salidas,rama){
-  const guardada=salidas.get(rama);
+  const guardada=salidaDe(salidas,rama);
   return guardada?suelo(guardada.x,guardada.y):pos;
 }
 
@@ -58,8 +62,7 @@ function agruparHuellas(salidas,activa){
     if(grupo)grupo.ramas.push(rama);
     else grupos.push({...punto,placa,ramas:[rama]});
   }
-  // En partidas antiguas el núcleo es el único origen espacial conocido.
-  if(!salidas.has('main'))agregar('main',lugares.center);
+  if(!salidas.has('main'))agregar('main',salidaDe(salidas,'main'));
   for(const [rama,p] of salidas)agregar(rama,p);
   return grupos;
 }
@@ -76,10 +79,23 @@ function iniciarPaseo({accion,interactuar,pausado,alPisar,alCambiarZona}){
   let pos=suelo(lugares.center.x,lugares.center.y),destino=null,anterior=0,cuadro=0;
   let recorrido=0,huella=0,cerca=null,cartel;
   const sombras=[];
+  let porDescubrir=null;
   function revelar(){
-    for(const {grupo,elemento} of sombras){
-      elemento.hidden=Math.abs(pos.x-grupo.x)<12&&Math.abs(pos.y-grupo.y)<12;
+    for(const {grupo,elemento,figura} of sombras){
+      // Solo se oculta la silueta recién creada, hasta el primer paso.
+      elemento.hidden=grupo.ramas.length===1&&grupo.ramas[0]===porDescubrir;
+      figura.classList.toggle('overlap',coincide(grupo));
     }
+    for(const id of ['amber','cyan']){
+      const figura=nodo(id);
+      figura.classList.toggle('overlap',coincide(lugares[id]));
+      figura.classList.toggle('unrevealed',porDescubrir!==null&&
+        figura.classList.contains('remote')&&nodo(id+'Name').dataset.rama===porDescubrir&&
+        zona(pos)===id);
+    }
+  }
+  function coincide(p){
+    return Math.abs(pos.x-p.x)<30&&Math.abs(pos.y-p.y)<64;
   }
   const colocar=(el,p)=>{
     el.style.left=p.x/16.72+'%';
@@ -94,7 +110,6 @@ function iniciarPaseo({accion,interactuar,pausado,alPisar,alCambiarZona}){
     for(const id of ['arcade','city','exit'])nodo(id).classList.toggle('near',id===cerca);
     for(const id of ['amber','cyan']){
       nodo(id+'Plate').classList.toggle('stepped',id===cerca);
-      nodo(id).classList.toggle('overlap',id===cerca);
     }
   }
   function dibujar(siguiente){
@@ -102,6 +117,7 @@ function iniciarPaseo({accion,interactuar,pausado,alPisar,alCambiarZona}){
     const tramo=Math.hypot(dx,dy/.72);
     if(!tramo)return;
     pos=siguiente;
+    porDescubrir=null;
     colocar(bit,pos);
     revelar();
     if(zona(pos)!==cerca){
@@ -236,12 +252,13 @@ function iniciarPaseo({accion,interactuar,pausado,alPisar,alCambiarZona}){
       colocar(etiqueta,{x:grupo.x,y:grupo.y-131});
       elemento.append(sombra,etiqueta);
       capa.append(elemento);
-      sombras.push({grupo,elemento});
+      sombras.push({grupo,elemento,figura:sombra});
     }
     revelar();
   }
   function viaje(desde,hasta,salidas,creacion){
     if(salidas){
+      porDescubrir=salidaDe(salidas,hasta)?null:desde;
       pos=llegadaA(pos,salidas,hasta);
       colocar(bit,pos);
       actualizar();

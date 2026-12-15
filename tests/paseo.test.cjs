@@ -24,6 +24,16 @@ test('las salidas que coinciden comparten figura y la rama activa no se duplica'
   assert.deepEqual(agruparHuellas(new Map(),'a'),[{x:center.x,y:center.y,placa:null,ramas:['main']}]);
 });
 
+test('regresar desde la segunda placa lleva al punto de main, incluso sin coordenadas antiguas', () => {
+  const salidas=new Map([['linea-2',lugares.cyan]]);
+  const regresar=()=>llegadaA(lugares.cyan,salidas,'main');
+  assert.deepEqual(regresar(),{x:836,y:674});
+  const origen={x:692,y:515};
+  salidas.set('main',origen);
+  assert.deepEqual(regresar(),origen);
+  assert.deepEqual(llegadaA(origen,salidas,'linea-2'),{x:1277,y:562});
+});
+
 test('los pies de Bit quedan entre los arcos, las mesas y el borde del panel', () => {
   assert.equal(suelo(836,0).y,375);
   assert.equal(suelo(836,941).y,704);

@@ -19,7 +19,8 @@ main{width:min(100%,1350px,max(910px,calc((100svh - 350px)*2.16)));margin:auto;c
 .sprite{position:absolute;width:10%;aspect-ratio:48/40;transform:translate(-50%,-87.5%);image-rendering:pixelated;background:url(bit-reposo-v1.png) 0 0/1600% 300%;filter:drop-shadow(0 0 14px #ffbd57aa);transition:opacity .12s}
 #bit{left:50%;top:72%}#amber{left:23.5%;top:61%;background-position-y:50%}#cyan{left:76%;top:60%;background-position-y:100%;filter:drop-shadow(0 0 12px #59ffdcbb)}
 #bit:before{content:"";position:absolute;width:47%;height:12%;left:26.5%;top:82%;background:#140e2d99;border-radius:50%;z-index:-1}
-#world .overlap{filter:opacity(.19)}
+/* Doble exposición en el mismo punto del suelo al cruzar una silueta. */
+#world .overlap{translate:-36% -5%}
 #world:before{content:"";position:absolute;inset:37% 7% 24%;cursor:crosshair}
 .plate,#gateway{opacity:0;fill:currentColor;fill-opacity:.32;filter:drop-shadow(0 0 13px currentColor);transition:opacity 180ms}
 #amberPlate{color:var(--gold)}
@@ -541,13 +542,13 @@ h2{font-size:20px;margin:4px 0}
 #marker[data-place=cyan]{left:76%;background:var(--teal);border-color:#c0fff3}
 .shadow,#world .remote{filter:grayscale(1) sepia(.3) hue-rotate(195deg) drop-shadow(0 0 10px #ad93ff)}
 .shadow{opacity:.46;pointer-events:none}
-#world .remote.overlap,#world:has(#amber.remote.overlap) #amberName,#world:has(#cyan.remote.overlap) #cyanName{visibility:hidden}
+#world .unrevealed,#world:has(#amber.unrevealed) #amberName,#world:has(#cyan.unrevealed) #cyanName{visibility:hidden}
 #world:has(#amber.remote) #amberGlow,#world:has(#cyan.remote) #cyanGlow{transition:none}
 @media(prefers-reduced-motion:reduce){
  #world .plate,#world .sprite,#world g,#stem{transition:none}
 }
 .ghost-label{
- position:absolute;pointer-events:none;transform:translate(-50%,-50%);white-space:nowrap;
+ position:absolute;z-index:1;pointer-events:none;transform:translate(-50%,-50%);white-space:nowrap;
  background:#16112dea;color:#e4dbff;border:1px dashed #bbadff;border-radius:4px;padding:2px 6px;
  font:600 clamp(10px,1.25cqw,13px)/1.3 monospace;max-width:23%;overflow:hidden;text-overflow:ellipsis
 }
