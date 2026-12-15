@@ -77,6 +77,8 @@ El desenlace conserva la misma prioridad que el verificador. Un conflicto resuel
 
 ## 2. Qué controla el jugador
 
+**Diseño de la próxima iteración.** Las [reglas de los fantasmas](docs/fantasmas.md) definen qué huella deja Bit al viajar, cómo se activa una placa y qué ocurre con los cambios sin confirmar. Incluyen los casos donde el simulador aún restringe viajes que Git permite. Las instrucciones de juego de esta página describen la versión actual.
+
 ### Una sala, dos tipos de viaje
 
 | Acción | Resultado observable | Equivalencia |

@@ -165,3 +165,5 @@ Para retirar el verificador, publica el ZIP autónomo y elimina la pila de valid
 ## Diseño y créditos
 
 La [especificación](GITVERSE.md) documenta la misión, sus reglas y el alcance previsto. Las fichas de [Bit](docs/arte/bit-v1.md), [Umbral](docs/arte/umbral-v1.md) y [los escenarios](docs/arte/escenarios-v1.md) detallan el proceso artístico, incluidas las imágenes generadas con Codex y la hoja de animación dibujada por separado.
+
+El [diseño de los fantasmas](docs/fantasmas.md) propone la próxima interacción con las placas. Las pruebas en repositorios temporales documentan cuándo Git conserva el trabajo al cambiar de rama y cuándo bloquea el viaje. La mecánica visual sigue en diseño.

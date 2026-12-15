@@ -122,6 +122,72 @@ class FlujoGit(unittest.TestCase):
     def test_futuro_primero(self):
         self.completar("cian", "ambar")
 
+    def test_viajar_al_mismo_commit_conserva_el_ensayo_y_la_seleccion(self):
+        self.escribir("ambar.ruta", "N O O")
+        self.escribir(PARTITURA, AMBAR)
+        self.git("add", "ambar.ruta")
+        self.git("switch", "feat/ambar")
+        self.assertEqual(self.git("diff", "--cached", "--name-only"), "ambar.ruta")
+        self.assertEqual(self.git("diff", "--name-only"), PARTITURA)
+        self.assertEqual(self.git("rev-parse", "HEAD"), self.inicio)
+        self.git("commit", "-m", "Solo la ruta")
+        self.assertEqual(self.git("show", "HEAD:ambar.ruta"), "N O O")
+        self.assertEqual(self.git("show", f"HEAD:{PARTITURA}"), SILENCIO)
+        self.assertEqual((self.repo / PARTITURA).read_text().strip(), AMBAR)
+        self.assertEqual(self.git("rev-parse", "main"), self.inicio)
+        self.git("switch", "main")
+        self.assertFalse((self.repo / "ambar.ruta").exists())
+        self.assertEqual(self.git("show", "feat/ambar:ambar.ruta"), "N O O")
+        self.assertEqual((self.repo / PARTITURA).read_text().strip(), AMBAR)
+        self.assertEqual(self.git("status", "--short"), f" M {PARTITURA}")
+
+    def test_viajar_a_otro_commit_conserva_un_cambio_compatible(self):
+        destino = self.grabar("cian", None)  # Solo cambia cian.ruta.
+        self.git("switch", "main")
+        self.escribir(PARTITURA, AMBAR)
+        self.git("switch", "feat/cian")
+        self.assertEqual(self.git("rev-parse", "HEAD"), destino)
+        self.assertEqual(self.git("show", f"HEAD:{PARTITURA}"), SILENCIO)
+        self.assertEqual((self.repo / PARTITURA).read_text().strip(), AMBAR)
+        self.assertEqual(self.git("diff", "--name-only"), PARTITURA)
+
+    def test_viaje_bloqueado_conserva_rama_seleccion_y_pulso_local(self):
+        destino = self.grabar("cian", CIAN)
+        self.git("switch", "main")
+        self.escribir("ambar.ruta", "N O O")
+        self.git("add", "ambar.ruta")
+        self.escribir(PARTITURA, AMBAR)
+        self.git("switch", "feat/cian", codigo=1)
+        self.git("switch", "-c", "viaje", "feat/cian", codigo=1)
+        self.assertEqual(self.git("branch", "--list", "viaje"), "")
+        self.assertEqual(self.git("branch", "--show-current"), "main")
+        self.assertEqual(self.git("rev-parse", "HEAD"), self.inicio)
+        self.assertEqual(self.git("rev-parse", "feat/cian"), destino)
+        self.assertEqual(self.git("show", ":ambar.ruta"), "N O O")
+        self.assertEqual((self.repo / PARTITURA).read_text().strip(), AMBAR)
+        self.assertEqual(self.git("ls-files", "-u"), "")
+
+    def test_viajar_con_el_mismo_pulso_depende_del_indice(self):
+        destino = self.grabar("cian", CIAN)
+        self.git("switch", "main")
+        self.escribir(PARTITURA, CIAN)
+        self.git("switch", "feat/cian", codigo=1)
+        self.assertEqual(self.git("branch", "--show-current"), "main")
+        self.git("add", PARTITURA)
+        self.git("switch", "feat/cian")
+        self.assertEqual(self.git("rev-parse", "HEAD"), destino)
+        self.assertEqual(self.git("status", "--short"), "")
+        self.assertEqual(self.git("rev-parse", "main"), self.inicio)
+
+    def test_viajar_protege_una_ruta_nueva_sin_preparar(self):
+        self.grabar("cian", CIAN)
+        self.git("switch", "main")
+        self.escribir("cian.ruta", "N E E")
+        self.git("switch", "feat/cian", codigo=1)
+        self.assertEqual(self.git("branch", "--show-current"), "main")
+        self.assertEqual(self.git("status", "--short"), "?? cian.ruta")
+        self.assertEqual((self.repo / "cian.ruta").read_text().strip(), "N E E")
+
     def test_tercera_rama_de_mezcla_no_mueve_las_originales(self):
         self.git("switch", "-c", "idea/ayer")
         self.escribir("ambar.ruta", "N O O")
