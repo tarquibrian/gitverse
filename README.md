@@ -53,24 +53,28 @@ La validación demuestra que la secuencia funciona. Para evaluar si alguien pued
 
 La [versión local](index.html) ofrece tres partidas independientes. La [demo pública](https://gitverse.amplify.app/) conserva la versión anterior con el recorrido libre y la práctica. El nuevo flujo todavía no está publicado.
 
-- **[Aventura](docs/arte/interfaz.html?aventura)**. El núcleo y las dos líneas paralelas enseñan a trabajar desde una base compartida.
+- **[Aventura](docs/arte/interfaz.html?aventura)**. Abre el castillo y crea dos líneas paralelas desde el commit de entrada.
 - **[Modo libre](docs/arte/interfaz.html?libre)**. Conserva las partidas de la aventura anterior. Permite completar todo en `main`.
 - **[Practicar un conflicto](docs/arte/interfaz.html)**. Empiezas con dos ramas divergentes. Usa «Reunir ecos» o `git merge main` y sincroniza las voces.
 
 ### Tu primera partida
 
-1. **Enciende el núcleo.** Elige «Aprender con Bit» y pulsa E en el círculo central. Gira las piezas con un toque o las teclas 1, 2 y 3. Cuando la luz de `main` alcance las dos salidas, pulsa «Encender núcleo». Ejecuta «Preparar» y «Anclar» para confirmar `nucleo.txt` en `main`. Se encienden los portales.
-2. **Crea una línea.** Ejecuta «Abrir línea» con «Viajar al crear». Bit entra en la nueva rama sin moverse. Da un paso para descubrir la silueta de `main`. Los dos portales siguen disponibles. Cada portal lleva a un puzle y conserva la rama activa.
-3. **Deja tu primer eco.** Por ejemplo, entra en Rebobina, repite la cinta y pulsa «Llevar eco a Umbral». Toca «Dejar mi eco» sobre el cuadrado ámbar. Prepara y ancla la ruta y el ritmo.
-4. **Bifurca desde el mismo núcleo.** Desde la primera línea, ejecuta `git switch -c linea-2 main`. Al salir del cuadrado verás la silueta de `main` en el núcleo y el fantasma del primer eco en la placa apagada. Pulsa **M** para comprobar desde qué rama y commit nació cada línea. Completa Altacielo, vuelve y deja el eco en el rombo cian. Prepara y ancla. Puedes empezar por cualquiera de las salas.
+1. **Abre el castillo.** En el patio, toca «Resolver cerradura» o acércate a la puerta y pulsa **E**. Gira las tres piezas hasta iluminar los dos sellos. Pulsa «Crear llave». En la plataforma dorada, ejecuta «Preparar» y «Anclar» para guardar la llave (`nucleo.txt`) en `main`. Elige «Entrar al castillo».
+2. **Crea una línea.** En el círculo central de Umbral, ejecuta «Abrir línea» con «Viajar al crear». Bit entra en la nueva rama sin moverse. Da un paso para descubrir la silueta de `main`. Los dos portales siguen disponibles.
+3. **Deja tu primer eco.** Por ejemplo, entra en Rebobina, repite la cinta y pulsa «Llevar eco a Umbral». Aparecerá el cuadrado ámbar. Toca «Dejar mi eco» o pisa la marca y pulsa **E**. Prepara y ancla la ruta y el ritmo.
+4. **Bifurca desde el mismo commit.** Desde la plataforma, ejecuta `git switch -c linea-2 main`. Pulsa **M** para comprobar el origen de cada rama. Al salir del cuadrado verás la silueta de `main` en el círculo y la de la primera línea en la placa. Completa Altacielo, vuelve y deja el eco en el rombo cian. Prepara y ancla. Puedes empezar por cualquiera de las salas.
 5. **Reúne las líneas.** En la segunda rama, trae la primera con «Reunir ecos». Ante un conflicto, pon ambas notas en la misma columna, aplica la mezcla, prepara y ancla.
 6. **Vuelve a casa.** Usa «Viajar» para regresar a `main`, integra la rama que contiene la mezcla y cruza la puerta central.
+
+**Dónde usar Git.** En Aventura, los puzles revelan las plataformas. El círculo central y cualquier plataforma visible activan las cartas, la terminal, el mapa y sus atajos. El Compás requiere ambos ecos. Cada eco se coloca en su propia marca. Al alejarte conservas las ediciones y lo preparado. Usa «Ir al círculo» o vuelve a la placa para seguir trabajando.
+
+**Volver a main** ejecuta `git switch main` desde el suelo. Las ediciones compatibles viajan contigo. Si se sobrescribirían, sigues en tu rama. Durante una fusión, vuelve al círculo para terminarla o cancelarla. Estas restricciones de posición solo pertenecen a Aventura. Tras guardar la llave, recargar te sitúa dentro del castillo.
 
 Las ramas avanzan en paralelo desde un punto común. Juegas una por vez, sin cronómetro. Si resolviste un puzle en `main`, puedes abrir una línea y colocar allí la grabación.
 
 En Aventura, **cada fantasma marca dónde dejaste una rama y cada nota representa una grabación**. Toca el nombre de un fantasma o pulsa **F** cerca de él para comparar los dos commits. La nota indica «Sin preparar», «Parcial» o «Preparado» mientras editas. Solo el commit incorpora esos cambios a la historia. Puedes atravesar los fantasmas sin cambiar de rama. Las siluetas que coinciden comparten rótulo. Al volver con `git switch main`, retomas el control donde dejaste a Bit en `main`. En partidas antiguas sin esa posición, vuelves al círculo central.
 
-Para volver a jugar el circuito sin modificar tu partida, abre **? → Practicar el núcleo** en Aventura.
+Para volver a jugar el circuito sin modificar tu partida, abre **? → Practicar la cerradura** en Aventura.
 
 **Ver misión** muestra qué ecos tienes en la rama actual y qué falta para cruzar. **Pista** explica la sugerencia. Puedes usar **Ocultar guía** y **Ver guía** sin perder la partida. Si prefieres explorar, elige **Jugar sin guía**. Puedes empezar por cualquiera de los dos arcos.
 
@@ -102,9 +106,9 @@ Cada carta muestra el comando y su efecto. **Ejecutar** lo aplica a la partida. 
 
 | Tecla | Acción |
 | --- | --- |
-| WASD o flechas | Caminar por Umbral, también en diagonal, o avanzar un paso por pulsación en cada puzle |
+| WASD o flechas | Caminar por el patio o Umbral, también en diagonal, o avanzar un paso por pulsación en cada puzle |
 | Retroceso | Deshacer el último salto en Altacielo mientras grabas |
-| E | Entrar en un arco, examinar una placa o la puerta, o usar el círculo central |
+| E | Resolver la cerradura, entrar en un arco, dejar un eco o usar el círculo central |
 | F | Consultar el fantasma cercano y comparar los últimos commits. También puedes tocar el nombre de la silueta |
 | C | Elegir una carta y ver el comando que ejecutará |
 | T | Escribir comandos o editar el que enviaste desde una carta |
@@ -155,7 +159,7 @@ El 13 de diciembre de 2026 se publicó la [primera demo](https://github.com/tarq
 1. Revisa el plan, el saldo de créditos y los [avisos de uso](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/tracking-free-tier-usage.html). La API pública consume recursos. Los [límites de solicitudes](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-throttling.html) son aproximados y no fijan un presupuesto.
 2. Ejecuta `node api/infraestructura.cjs`. En CloudFormation, en Ohio (`us-east-2`), crea o actualiza la pila `gitverse-validacion` con `dist/gitverse-api.json`. Revisa los siete recursos y el rol de ejecución de Lambda sin políticas asociadas. Solo la ruta `POST /v1/partidas` de esta API obtiene permiso para invocar la función. Se usa Node.js 24, 128 MB y 3 segundos de tiempo máximo.
 3. Con la pila activa, obtén su salida `URL` y genera el ZIP con `--api`. Sin esa opción el ZIP funciona de forma autónoma. El origen web configurado para la verificación es `https://gitverse.amplify.app`.
-4. Publica `dist/gitverse.zip` en Amplify. Completa la práctica y comprueba «Verificada · Conflicto resuelto». Comprueba la aventura con las dos líneas desde el núcleo. En modo libre, juega en una sola rama y comprueba «Verificada · Historia lineal».
+4. Publica `dist/gitverse.zip` en Amplify. Completa la práctica y comprueba «Verificada · Conflicto resuelto». Comprueba la aventura con las dos líneas desde la entrada. En modo libre, juega en una sola rama y comprueba «Verificada · Historia lineal».
 
 Con AWS CLI v2, una sesión autorizada y el perfil local `gitverse`, estos comandos preparan la actualización de la aplicación existente. Si cambia el motor, actualiza primero la pila para que Lambda y el navegador apliquen las mismas reglas.
 

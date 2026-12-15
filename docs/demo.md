@@ -14,15 +14,15 @@ node --test --test-reporter=spec tests/demo.test.cjs
 
 ## 0:00–0:22 · La puerta
 
-**En pantalla** — Elige «Empezar aventura» y «Aprender con Bit». Abre «Conectar núcleo». Pulsa **2 · 2 · 1 · 3 · 3** para conectar las dos salidas. Pulsa «Encender núcleo» y confirma `nucleo.txt` con «Preparar» y «Anclar».
+**En pantalla** — Elige «Empezar aventura» y «Aprender con Bit». Toca «Resolver cerradura» en el patio. Pulsa **2 · 2 · 1 · 3 · 3** para conectar las dos salidas. Pulsa «Crear llave» y, en la plataforma dorada, confirma `nucleo.txt` con «Preparar» y «Anclar». Elige «Entrar al castillo».
 
-> ¿Alguna vez cambiaron de rama y pensaron que habían perdido su trabajo? Soy Brian. Creé GitVerse para que quienes empiezan con Git puedan ver dónde quedó. Bit tiene el poder de crear líneas paralelas. Acabamos de guardar su punto de partida.
+> ¿Alguna vez cambiaron de rama y pensaron que habían perdido su trabajo? Soy Brian. Creé GitVerse para que quienes empiezan con Git puedan ver dónde quedó. Bit tiene el poder de crear líneas paralelas. El primer commit abre el castillo y será el punto de partida de las dos ramas.
 
 ## 0:22–1:03 · Guardar el primer eco
 
 **En pantalla** — En «Abrir línea», reemplaza el nombre por `onda`, comprueba que «Viajar al crear» esté marcado y muestra `git switch -c onda`. Pulsa «Ejecutar». Mueve a Bit para revelar la silueta de `main`. Entra en Rebobina, toca **W S D W A** y elige «Llevar eco a Umbral». Toca «Dejar mi eco» sobre el cuadrado.
 
-> Cada carta me enseña el comando que voy a ejecutar. Con esta creo la rama «onda» y entro en ella. Mi silueta se queda en el núcleo. Este portal lleva a Rebobina y sigo en la rama «onda». Aquí grabo los pasos de un eco que podrá pisar la placa por mí.
+> Cada carta me enseña el comando que voy a ejecutar. Con esta creo la rama «onda» y entro en ella. Mi silueta se queda en el círculo. Este portal lleva a Rebobina y sigo en la rama «onda». Al resolver el puzle aparece una plataforma. Cuando la piso se activan las cartas.
 
 **En pantalla** — Pulsa «Ver cambios». Señala `ambar.ruta` y `pulso.txt` en `git status`. Elige «Ver carta · Preparar», deja «Todos» y ejecuta. Confirma «Anclar» con el mensaje sugerido.
 
@@ -32,15 +32,15 @@ node --test --test-reporter=spec tests/demo.test.cjs
 
 **En pantalla** — Deja dos segundos para leer la pregunta de Bit. Selecciona «Solo en onda» y «Continuar». En «Abrir línea», escribe `luz`, comprueba «Desde → main» y «Viajar al crear». Pulsa «Llevar a terminal», muestra `git switch -c luz main` y presiona Enter. Sal del campo de la terminal y camina fuera del cuadrado. Toca el nombre del fantasma de `onda`. Señala el pulso ámbar de su último commit y el espacio vacío en `luz`. Cierra la ficha.
 
-> Bit me pide una predicción. Si abro otra rama desde main, ¿veré el eco? Voy a comprobarlo en la terminal. La carta y la terminal usan el mismo simulador. Al moverme veo a main en el círculo y a «onda» en el cuadrado apagado. La grabación sigue en «onda» y main aún apunta al núcleo. Si hubiera partido de «onda», lo habría heredado.
+> Bit me pide una predicción. Si abro otra rama desde main, ¿veré el eco? Voy a comprobarlo en la terminal. La carta y la terminal usan el mismo simulador. Al moverme veo a main en el círculo y a «onda» en el cuadrado. La grabación sigue en «onda» y main aún apunta a la entrada. Si hubiera partido de «onda», lo habría heredado.
 
-**En pantalla** — Vuelve a «Cartas». Entra en Altacielo y pulsa **W · AA · WW · D · S · DD · S · D · WW · AA**. Cada letra es una pulsación. Lleva el eco a Umbral, colócalo sobre el rombo y ejecuta «Preparar» con «Todos» y «Anclar». Abre «Mapa».
+**En pantalla** — Entra en Altacielo y pulsa **W · AA · WW · D · S · DD · S · D · WW · AA**. Cada letra es una pulsación. Lleva el eco a Umbral, colócalo sobre el rombo y ejecuta «Preparar» con «Todos» y «Anclar». Abre «Mapa».
 
 > En «luz» grabo la segunda voz. Miren el mapa. Aquí está el primer eco, a salvo en «onda». Ahora tengo dos historias con un origen común.
 
 ## 1:50–2:45 · El conflicto se escucha
 
-**En pantalla** — Con `luz` activa, abre «Terminal» y ejecuta `git merge onda`. En «Compás», pulsa «Ver las versiones». Señala la base común del núcleo y las filas de `luz` y `onda` en `pulso.txt`. Vuelve al Compás.
+**En pantalla** — Con `luz` activa, abre «Terminal» y ejecuta `git merge onda`. En «Compás», pulsa «Ver las versiones». Señala el commit de entrada como base común y las filas de `luz` y `onda` en `pulso.txt`. Vuelve al Compás.
 
 > Las rutas se guardaron en archivos distintos y Git puede reunirlas. Pero ambas ramas cambiaron la misma línea de la partitura. «Onda» puso la nota ámbar en el primer tiempo. «Luz» puso la cian en el tercero. ¿Cómo deben sonar juntas?
 
@@ -50,7 +50,7 @@ node --test --test-reporter=spec tests/demo.test.cjs
 
 ## 2:45–3:15 · Qué llegó a main
 
-**En pantalla** — Ejecuta «Viajar» con `git switch main`. Señala los fantasmas con las placas apagadas. Ejecuta «Reunir ecos» con `git merge luz` y pulsa «Cruzar el portal». En «Bit vuelve a casa», selecciona «Ámbar» y luego «Dueto».
+**En pantalla** — Ejecuta «Viajar» con `git switch main`. Señala los fantasmas y las notas marcadas como «Otra rama». Ejecuta «Reunir ecos» con `git merge luz` y pulsa «Cruzar el portal». En «Bit vuelve a casa», selecciona «Ámbar» y luego «Dueto».
 
 > La mezcla quedó en «luz». Al volver a main, todavía faltan las grabaciones. Traigo la historia completa y las placas se encienden. Aquí se ve dónde nació cada cambio. La fusión ocurrió en «luz» y main pudo avanzar hasta ese mismo commit. Eso es un avance rápido.
 

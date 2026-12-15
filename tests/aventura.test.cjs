@@ -6,6 +6,7 @@ const pista = require('../docs/arte/guia.js');
 const resumen = require('../docs/arte/desenlace.js');
 const {paraVerificar} = require('../docs/arte/verificacion.js');
 const {handler} = require('../api/validar.cjs');
+const {accesoSuelo,zonaDeJuego,lugares,suelo} = require('../docs/arte/paseo.js');
 
 const rutas = ['ambar.ruta','cian.ruta'];
 const pasos = [[0,2,3,1,0],[12,11,10,5,0,1,6,7,8,13,14,9,4,3,2]];
@@ -26,6 +27,68 @@ function aventura(){
   };
   return {p,g,abrir,hacer,cmd,guardar,inicio,grabar,guia};
 }
+
+test('En el patio solo la cerradura resuelta activa la plataforma hasta el commit de entrada',()=>{
+  const {g,hacer,cmd,abrir}=aventura();
+  const umbral=suelo(836,375,true);
+  const puerta=zonaDeJuego(umbral,true,[]);
+  assert.equal(puerta,'entrada');
+  for(const p of Object.values(lugares))assert.equal(zonaDeJuego(p,true,[]),null);
+  assert.equal(accesoSuelo(g,true,puerta).panel,false);
+  hacer('nucleo');
+  assert.equal(accesoSuelo(g,true,null).panel,false);
+  assert.equal(accesoSuelo(g,true,puerta).panel,true);
+  cmd('add nucleo.txt');
+  assert.equal(accesoSuelo(abrir().git,true,puerta).panel,true);
+  cmd('commit -m Entrada');
+  assert.equal(accesoSuelo(g,true,puerta).panel,false);
+  assert.equal(accesoSuelo(g,false,'center').panel,true);
+  assert.equal(accesoSuelo(g,false,null).volver,false);
+});
+
+for(const i of [0,1])test('La toma revela solo su plataforma incluso tras recargar o regresar a main · '+rutas[i],()=>{
+  const {g,hacer,inicio,cmd,abrir}=aventura();
+  const id=['amber','cyan'][i],otra=i?'amber':'cyan';
+  inicio();
+  cmd('switch -c onda');
+  assert.equal(zonaDeJuego(lugares[id],false,g.takes),null);
+  assert.equal(accesoSuelo(g,false,id).panel,false);
+  hacer('toma',i,pasos[i]);
+  assert.equal(zonaDeJuego(lugares[id],false,g.takes),id);
+  assert.equal(zonaDeJuego(lugares[otra],false,g.takes),null);
+  assert.equal(accesoSuelo(abrir().git,false,id).panel,true);
+  assert.equal(accesoSuelo(g,false,otra).panel,false);
+  assert.ok(g.clean);
+  hacer('colocar',i);
+  cmd('add '+rutas[i]);
+  const fuera=accesoSuelo(g,false,null);
+  assert.equal(fuera.panel,false);
+  assert.equal(fuera.volver,true);
+  assert.equal(fuera.destino,id);
+  cmd('switch main');
+  assert.equal(accesoSuelo(g,false,id).panel,true);
+  assert.deepEqual(g.staged,[rutas[i]]);
+  assert.deepEqual(g.pending,['pulso.txt']);
+});
+
+test('Solo la aventura limita el panel y una fusión siempre permite volver al círculo',()=>{
+  for(const modo of [true,false]){
+    const libre=new Partida(modo,()=>({getItem:()=>null}));
+    assert.equal(accesoSuelo(libre.git,false,null).panel,true);
+  }
+  const {g,inicio,cmd,grabar}=aventura();
+  inicio();
+  cmd('switch -c onda');grabar(0);
+  cmd('switch -c luz main');grabar(1);
+  cmd('merge onda');
+  assert.ok(g.busy);
+  const fuera=accesoSuelo(g,false,null);
+  assert.equal(fuera.volver,false);
+  assert.equal(fuera.destino,'center');
+  assert.equal(accesoSuelo(g,false,fuera.destino).panel,true);
+  cmd('merge --abort');
+  assert.equal(accesoSuelo(g,false,null).volver,true);
+});
 
 for(const archivo of ['ambar.ruta','pulso.txt'])test('La ficha compara commits con solo '+archivo+' preparado',()=>{
   const {p,g,inicio,cmd,hacer,abrir}=aventura();
@@ -54,10 +117,10 @@ for(const archivo of ['ambar.ruta','pulso.txt'])test('La ficha compara commits c
   assert.deepEqual(fichaRama(g,'main',rutas),main);
 });
 
-test('El núcleo enciende ambos portales solo al confirmar y cada modo conserva su partida',()=>{
+test('La llave abre el castillo solo al confirmar y cada modo conserva su partida',()=>{
   const {g,cmd,hacer,guia,abrir}=aventura();
   assert.equal(new Set([true,false,'aventura'].map(clavePartida)).size,3);
-  assert.equal(guia().lugar,'center');
+  assert.equal(guia().lugar,'entrada');
   assert.throws(()=>hacer('toma',0,pasos[0]));
   assert.throws(()=>hacer('eco',0,pasos[0]));
   hacer('nucleo');
@@ -85,7 +148,7 @@ test('El núcleo enciende ambos portales solo al confirmar y cada modo conserva 
   assert.equal(g.ready,false);
 });
 
-for(const i of [0,1])test('Dos líneas desde un núcleo, primero '+rutas[i],async()=>{
+for(const i of [0,1])test('Dos líneas desde la entrada, primero '+rutas[i],async()=>{
   const {p,g,cmd,hacer,guardar,inicio,grabar,guia,abrir}=aventura();
   inicio();
   cmd('switch -c onda');
@@ -115,7 +178,7 @@ for(const i of [0,1])test('Dos líneas desde un núcleo, primero '+rutas[i],asyn
   cmd('merge luz');
   assert.equal(guia().lugar,'exit');
   assert.ok(abrir().git.ready);
-  assert.equal(resumen(p.datos).commits[1].nombre,'Núcleo');
+  assert.equal(resumen(p.datos).commits[1].nombre,'Entrada');
   const anonima=paraVerificar(p.datos);
   assert.ok(reproducir(anonima).ready);
   const respuesta=await handler({routeKey:'POST /partidas',headers:{'content-type':'application/json'},body:JSON.stringify(anonima)});

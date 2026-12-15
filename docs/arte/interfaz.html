@@ -13,7 +13,15 @@
    <defs>
     <path id="spark" fill="currentColor" stroke="none" d="M-2-10h4v6h2v2h6v4H4v2H2v6h-4V4h-2V2h-6v-4h6v-2h2Z"/>
     <path id="arch" d="M-88 0v-115a88 88 0 0 1 176 0V0"/>
+    <linearGradient id="starlight" x2="0" y2="1">
+     <stop stop-color="#251e54"/><stop offset=".6" stop-color="#6a57bf"/><stop offset="1" stop-color="#fff1b6"/>
+    </linearGradient>
    </defs>
+   <g id="castleLight">
+    <path d="M714 451V267a122 122 0 0 1 244 0v184Z" fill="url(#starlight)" stroke-width="5"/>
+    <use href="#spark" x="777" y="295"/><use href="#spark" x="885" y="229"/><use href="#spark" x="904" y="361"/>
+   </g>
+   <path id="gatePlate" class="plate" d="M708 468H964L975 554H697Z"/>
    <path id="gateway" d="M750 332V202a86 86 0 0 1 172 0v130Z"/>
    <g id="arcadeLight" class="arch-light" transform="translate(407 351)">
     <use href="#arch" class="comet"/>
@@ -46,6 +54,7 @@
   <span id="cyanName" class="ghost-label" hidden></span>
   <div class="sprite" id="bit" aria-hidden="true"></div>
   <div id="wave"></div>
+  <button id="gate" aria-label="Acercarse a la cerradura" hidden></button>
   <button id="exit" class="portal" aria-label="Examinar la puerta"><span hidden>Cruzar el portal</span></button>
   <button id="arcade" class="portal" hidden><span>□ Rebobina</span></button>
   <button id="city" class="portal" hidden><span>◇ Altacielo</span></button>
@@ -80,9 +89,19 @@
   </button>
   <button id="stopLesson" title="Salir del tutorial y conservar la partida" hidden>Ocultar guía</button>
  </div>
+ <div id="walking" hidden>
+  <span id="floorHint"></span>
+  <button id="walkTo" hidden></button>
+  <button id="returnMain" title="git switch main" hidden>Volver a main</button>
+ </div>
  <section id="plan" aria-label="Tu misión" hidden>
   <div class="row"><h2>Dos ecos para volver a casa</h2><button id="controlsButton">Ver controles</button></div>
-  <ul>
+  <ul id="gatePlan" hidden>
+   <li><strong>✦ Cerradura</strong><span>Gira las tres piezas para iluminar los dos sellos.</span><b id="lockStatus"></b></li>
+   <li><strong>□ Plataforma</strong><span>Pisa la marca dorada y prepara la llave con git add.</span><b id="keyStatus"></b></li>
+   <li><strong>⑂ Entrada</strong><span>Confirma la llave en main con git commit y cruza la puerta.</span><b id="gateStatus"></b></li>
+  </ul>
+  <ul id="roomPlan">
    <li><strong>□ Rebobina</strong><span>Repite cinco símbolos para grabar el eco ámbar.</span><b id="amberStatus"></b></li>
    <li><strong>◇ Altacielo</strong><span>Salta por las 15 losetas para grabar el eco cian.</span><b id="cyanStatus"></b></li>
    <li><strong>✦ Puerta central</strong><span>Sincroniza los ecos y guárdalos en main, la historia principal.</span><b id="doorStatus"></b></li>
@@ -179,12 +198,12 @@
  <button id="ghostClose" autofocus>Volver al juego</button>
 </dialog>
 <dialog id="core" aria-labelledby="coreTitle" aria-describedby="coreGoal">
- <div class="row"><small id="coreMode"></small><button id="coreClose" aria-label="Cerrar el puzle del núcleo">×</button></div>
- <h2 id="coreTitle">Un pulso, dos portales</h2>
- <p id="coreGoal">Lleva la luz de <strong>main</strong> a ambos portales. Toca las piezas para girarlas o <span>pulsa <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>.</span></p>
- <div id="circuit" role="group" aria-label="Circuito del núcleo">
-  <span class="socket"><b>□</b> Rebobina</span>
-  <span class="socket"><b>◇</b> Altacielo</span>
+ <div class="row"><small id="coreMode"></small><button id="coreClose" aria-label="Salir del puzle de la cerradura">×</button></div>
+ <h2 id="coreTitle">La cerradura de Umbral</h2>
+ <p id="coreGoal">Une la estrella con los sellos <strong>ámbar y cian</strong>. Toca las piezas para girarlas o <span>pulsa <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>.</span></p>
+ <div id="circuit" role="group" aria-label="Circuito de la cerradura">
+  <span class="socket"><b>□</b> Ámbar</span>
+  <span class="socket"><b>◇</b> Cian</span>
   <i class="wire"></i><i class="wire"></i>
   <button class="rotor" aria-keyshortcuts="1">
    <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 0V40H80"/></svg><kbd>1</kbd>
@@ -198,7 +217,7 @@
   <span id="source">✦ main</span>
  </div>
  <div id="coreFeedback" role="status" aria-atomic="true"><b id="coreCount"></b><span id="coreStatus"></span></div>
- <div class="row"><button id="coreHint">Pista</button><button id="coreApply" class="primary" disabled>Encender núcleo</button></div>
+ <div class="row"><button id="coreHint">Pista</button><button id="coreApply" class="primary" disabled>Crear llave</button></div>
 </dialog>
 <dialog id="puzzle" aria-label="Grabar un eco"><iframe data-src="escenarios.html" title="Puzle de la sala"></iframe></dialog>
 <dialog id="story" aria-labelledby="storyTitle" aria-describedby="storyText">
@@ -267,7 +286,7 @@
   <span id="result" role="status"></span>
   <button id="retry" hidden>Reintentar validación</button>
  </div>
- <button id="practiceCore" hidden>Practicar el núcleo</button>
+ <button id="practiceCore" hidden>Practicar la cerradura</button>
  <div class="row"><button id="close">Cerrar</button><button class="primary" id="accept" hidden></button></div>
 </dialog>
 <script src="umbral-git.js"></script>

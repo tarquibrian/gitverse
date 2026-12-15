@@ -5,6 +5,9 @@ const aventura=parametros.has('aventura');
 const libre=aventura||parametros.has('libre');
 const partida = new Partida(aventura?'aventura':libre);
 const git = partida.git;
+// El commit de entrada es el punto de reanudación dentro del castillo.
+let patio=aventura&&git.base===null;
+const acceso=()=>accesoSuelo(git,patio,paseo.zona);
 const sonido=controlSonido($('sound'));
 const claveGuia=aventura?'gitverse:tutorial:aventura':'gitverse:tutorial:v1';
 let fase=null;
@@ -29,11 +32,13 @@ if(aventura){
     $(id).className='recording';
     $(id+'Name').className='echo-label';
   }
-  $('storyPower').innerHTML='Puedo crear <strong>líneas paralelas</strong> desde el núcleo. En cada una grabaremos una nota para que la placa suene al alejarme. ¡Luego reuniremos las dos líneas con Git!';
+  $('world').classList.add('adventure');
+  $('story').classList.add('adventure');
+  $('storyText').innerHTML='Soy Bit. Mi camino a casa está dentro del <strong>castillo de Umbral</strong>. Primero, ayúdame a abrir la cerradura y guardar la llave en <strong>main</strong>.';
+  $('storyPower').innerHTML='Dentro puedo crear <strong>dos líneas paralelas</strong>. Cada puzle revela una plataforma. Allí usarás Git para guardar cada eco y reunirlos en la puerta final.';
   $('mode').textContent='Modo libre →';
   $('mode').href='?libre';
-  $('plan').querySelector('h2').textContent='Un núcleo, dos líneas paralelas';
-  $('plan').querySelector('li:last-child span').textContent='Reúne ambas líneas en main y sincroniza las placas.';
+  $('roomPlan').querySelector('li:last-child span').textContent='Reúne ambas líneas en main y sincroniza las placas.';
 }else if(libre){
   $('mode').textContent='Probar solo el final →';
   $('mode').href='interfaz.html';
@@ -90,7 +95,7 @@ function reiniciar(){
 $('reset').onclick=reiniciar;
 $('help').onclick=()=>{
  const recorrido=aventura?
-   '1. Gira las piezas para conectar main con ambos portales. Enciende el núcleo, usa «Preparar» y «Anclar».\n2. Crea dos ramas desde ese commit. En cada rama resuelve un puzle, deja el eco en su placa y confirma los cambios.\n3. Reúne las ramas, sincroniza las voces y lleva el resultado a main.':
+   '1. En el patio, conecta los dos sellos y crea la llave. En la plataforma dorada usa «Preparar» y «Anclar» para abrir el castillo.\n2. Crea dos ramas desde el primer commit. Cada puzle revela una plataforma. Písala y pulsa E para dejar el eco en su rama. Prepara y ancla los cambios.\n3. Reúne las ramas, sincroniza las voces y lleva el resultado a main.':
    libre?
    '1. Resuelve el puzle de cada portal lateral y pulsa «Llevar eco a Umbral».\n2. Guarda cada eco con «Preparar» y «Anclar».\n3. Reúne los dos ecos al mismo ritmo en main, la línea principal. Cruza la puerta del centro.':
    'En esta práctica ya tienes dos ecos en ramas distintas. Usa «Reunir ecos», iguala sus tiempos en «Compás» y aplica la mezcla. Pulsa «Preparar» y «Anclar» para guardar la solución en main.';
@@ -99,7 +104,7 @@ $('help').onclick=()=>{
    'Ahora · '+guia().mensaje,
    recorrido,
    'Toca el suelo o usa las flechas o WASD para caminar. Toca un portal para entrar o pulsa E cuando estés cerca.',
-   aventura?'Toca el nombre de un fantasma o pulsa F cerca de él para consultar su último commit. Las notas indican el estado de las grabaciones. «Ver misión» te dice en qué rama está cada eco.':
+   aventura?'Las cartas, la terminal y el Compás funcionan en el círculo y las plataformas visibles. Fuera de ellas puedes volver a main si Git lo permite.\n\nToca el nombre de un fantasma o pulsa F cerca de él para consultar su último commit. Las notas indican el estado de las grabaciones. «Ver misión» te dice en qué rama está cada eco.':
      '«Ver misión» muestra dónde está cada eco. «Pista» explica el siguiente paso.',
    'C · Cartas     T · Terminal     M · Mapa\nP · Compás     V · Sonido',
    'El juego se guarda en este navegador. Los comandos solo afectan a tu partida.'
@@ -151,7 +156,7 @@ function preguntarPorEco(){
      $('only').setAttribute('aria-pressed',String(b===$('only')));
      $('both').setAttribute('aria-pressed',String(b===$('both')));
      $('answer').textContent=(b===$('only')?'¡Exacto! ':'Casi. ')+
-       'La rama nueva hereda el commit de su origen. main sigue en '+(aventura?'el núcleo':'Silencio')+'. Si eligieras '+nombre+' como origen, entonces sí tendrías el eco en ambas.';
+       'La rama nueva hereda el commit de su origen. main sigue en '+(aventura?'la entrada':'Silencio')+'. Si eligieras '+nombre+' como origen, entonces sí tendrías el eco en ambas.';
      $('answer').hidden=false;
      $('continueStory').textContent='Continuar';
    };
@@ -228,11 +233,8 @@ $('practiceCore').onclick=()=>{
  $('dialog').close();
  abrirNucleo(true);
 };
-function activarCentro(){
- return aventura&&git.name==='main'&&!git.work[NUCLEO]&&git.nodes.length===1;
-}
 function nombreAccion(lugar){
- if(lugar==='center'&&activarCentro())return 'Conectar núcleo';
+ if(lugar==='entrada')return git.base!==null?'Entrar al castillo':git.work[NUCLEO]||git.nodes.length>1?'Ver cartas':'Resolver cerradura';
  if(aventura&&(lugar==='amber'||lugar==='cyan')&&git.puedeColocar(Number(lugar==='cyan')))return 'Dejar mi eco';
  if(lugar==='center')return git.canMix?'Abrir compás':'Ver mapa';
  if(lugar==='exit')return git.ready&&view!=='beat'?'Cruzar':'Ver puerta';
@@ -241,8 +243,20 @@ function nombreAccion(lugar){
  return '';
 }
 function interactuar(lugar){
- if(lugar==='center'&&activarCentro()){
-   paseo.parar();
+ if(lugar==='entrada'){
+   if(!patio||paseo.zona!=='entrada')return;
+   if(git.base!==null){
+     patio=false;
+     sonido.tocar('entrar',0);
+     paseo.entrar();
+     deckRevision=-1;
+     selected=suggest();
+     show('cards');
+     transicion($('room'),0,false);
+     return;
+   }
+   if(acceso().panel)return show('cards');
+   if(git.name!=='main')return message('Vuelve a main para abrir el castillo.');
    return abrirNucleo();
  }
  if(lugar==='center')return show(git.canMix?'beat':'map');
@@ -252,7 +266,10 @@ function interactuar(lugar){
    return modal('La puerta de Umbral','Necesito los dos ecos en el mismo tiempo, con la mezcla confirmada en main.\n\n'+pista);
  }
  const i=Number(lugar==='cyan'||lugar==='city');
- if(aventura&&(lugar==='amber'||lugar==='cyan')&&git.puedeColocar(i))return aplicarEnUmbral(['colocar',i]);
+ if(aventura&&(lugar==='amber'||lugar==='cyan')){
+   if(lugar!==paseo.zona||!acceso().panel)return;
+   if(git.puedeColocar(i))return aplicarEnUmbral(['colocar',i]);
+ }
  if(aventura&&(lugar==='amber'||lugar==='cyan')&&!git.work[RUTAS[i]]){
    return modal(i?'Placa cian':'Placa ámbar',estadoMision(git,RUTAS).ecos[i]+'. '+guia().mensaje);
  }
@@ -309,15 +326,51 @@ function message(text,error=false,tone='hint'){
 }
 function guia(){
  const opciones=choices(),pista=guiaDeBit(git,RUTAS,opciones);
+ if(patio&&git.base!==null)return {
+   meta:'Entra al castillo',titulo:'Entrada abierta',mensaje:'La llave quedó guardada en main. Cruza la puerta para descubrir las dos salas.',
+   detalle:'El círculo central activa las cartas y la terminal dentro del castillo.',
+   carta:'log',lugar:'entrada',accion:'Entrar al castillo'
+ };
  if(aventura)return guiaParalela(git,RUTAS,opciones,pista);
  return aprendiendo()?leccionDeBit(git,RUTAS,opciones,fase,pista):pista;
 }
+function actualizarAcceso(){
+ const {panel,volver,destino,llave}=acceso();
+ $('controls').hidden=!panel||!$('plan').hidden;
+ $('controls').inert=!panel;
+ if(!panel&&$('controls').contains(document.activeElement))document.activeElement.blur();
+ $('controlsButton').hidden=!panel;
+ $('branch').disabled=!panel;
+ $('branch').title=panel?'Mapa temporal':'Pisa una plataforma para abrir el mapa';
+ $('walking').hidden=panel||(patio&&!volver&&!$('plan').hidden&&(!llave||git.base!==null));
+ if(panel)return;
+ const abierto=patio&&git.base!==null;
+ const texto={center:'Ir al círculo',amber:'Ir a la placa ámbar',cyan:'Ir a la placa cian',entrada:'Ir a la plataforma'};
+ $('walkTo').hidden=patio&&(!llave||abierto);
+ $('walkTo').textContent=texto[destino];
+ $('returnMain').hidden=!volver;
+ $('floorHint').textContent=patio?(abierto?'✦ Puerta abierta · main #'+git.base:
+   llave?'Pisa la plataforma dorada para continuar con la llave.':'La cerradura revela tu primera plataforma de Git.'):
+   git.busy?'Fusión en curso. Pisa una plataforma para resolverla o cancelarla.':
+   !git.clean?'Conservas tus cambios. Pisa una plataforma para continuar.':
+   'El círculo y las plataformas visibles activan las cartas y la terminal.';
+}
+$('walkTo').onclick=()=>paseo.acercar(acceso().destino);
+$('returnMain').onclick=()=>act('git switch main');
 function mostrarPlan(visible){
  $('plan').hidden=!visible;
- $('controls').hidden=visible;
+ actualizarAcceso();
  $('mission').setAttribute('aria-expanded',String(visible));
  $('missionLabel').textContent=visible?'Misión ▴':'Ver misión ▾';
  if(!visible)return;
+ if(aventura){
+   $('plan').querySelector('h2').textContent=patio?'Patio del castillo':'Dos líneas paralelas';
+   $('gatePlan').hidden=!patio;
+   $('roomPlan').hidden=patio;
+   $('lockStatus').textContent=acceso().llave?'Llave creada':'Por resolver';
+   $('keyStatus').textContent=git.base!==null||git.staged.includes(NUCLEO)?'Preparada':'Por preparar';
+   $('gateStatus').textContent=git.base!==null?'Puerta abierta':'Por abrir';
+ }
  const {ecos,puerta}=estadoMision(git,RUTAS);
  $('amberStatus').textContent=ecos[0];
  $('cyanStatus').textContent=ecos[1];
@@ -338,8 +391,8 @@ function actualizarLeccion(){
  $('stopLesson').title=activa?'Salir del tutorial y conservar la partida':'Ver la historia y activar el tutorial';
  const mostrandoCarta=view==='cards'&&selected===carta&&!lugar&&!panel&&!estado;
  const mostrandoCompas=panel==='beat'&&view==='beat';
- $('lessonAction').hidden=!activa||((mostrandoCarta||mostrandoCompas)&&$('plan').hidden);
- $('marker').hidden=(!activa&&!aventura)||!['amber','cyan','center'].includes(lugar);
+ $('lessonAction').hidden=!activa||(!lugar&&(!acceso().panel||((mostrandoCarta||mostrandoCompas)&&$('plan').hidden)));
+ $('marker').hidden=(!activa&&!aventura)||!['amber','cyan','center','entrada'].includes(lugar);
  if(!$('marker').hidden){
    $('marker').dataset.place=lugar;
    $('marker').textContent=aventura?accion:lugar==='amber'?'Pisa aquí':'Vuelve aquí';
@@ -347,7 +400,7 @@ function actualizarLeccion(){
  if(!activa)return;
  $('lessonAction').textContent=accion;
  if(lugar){
-   const destino={amber:'amberPlate',cyan:'cyanPlate',center:'circleLesson'}[lugar]||lugar;
+   const destino={amber:'amberPlate',cyan:'cyanPlate',center:'circleLesson',entrada:'gate'}[lugar]||lugar;
    $(destino).classList.add('teaching');
  }else if(panel==='beat'){
    if(view!=='beat')document.querySelector('[data-tab=beat]').classList.add('teaching');
@@ -366,10 +419,11 @@ function verCarta(carta){
 function seguirLeccion(){
  const paso=guia();
  if(paso.lugar){
-   if(['amber','cyan','center'].includes(paso.lugar))return paseo.acercar(paso.lugar,aventura);
+   if(['amber','cyan','center','entrada'].includes(paso.lugar))return paseo.acercar(paso.lugar,aventura);
    if(paso.lugar==='exit'&&view==='beat')show('cards');
    return $(paso.lugar).click();
  }
+ if(!acceso().panel)return paseo.acercar(acceso().destino);
  if(paso.panel==='beat'){
    show('beat');
    if(git.unresolved)$('compare').click();
@@ -386,7 +440,7 @@ $('lessonAction').onclick=seguirLeccion;
 $('hint').onclick=()=>{
  if(aprendiendo()||aventura){
    const paso=guia();
-   return modal(paso.titulo,paso.mensaje+'\n\n'+paso.detalle,paso.accion,seguirLeccion);
+   return modal(paso.titulo,paso.mensaje+'\n\n'+paso.detalle,!paso.lugar&&!acceso().panel?'Ir a la plataforma':paso.accion,seguirLeccion);
  }
  const {meta,mensaje,detalle,carta}=guia();
  const action=carta==='map'?'Ver mapa':carta==='beat'?'Abrir compás':'Ver carta · '+cards[carta][0];
@@ -411,6 +465,12 @@ function indicarEstado(){
  for(const [i,id] of ['echoA','echoC'].entries())$(id).classList.toggle('lit',!!git.work[RUTAS[i]]);
 }
 function order(){
+ if(patio){
+   const acciones=['add','commit','status','log'];
+   if(git.name!=='main')acciones.push('switch');
+   else if(git.nodes.length>1&&git.base===null)acciones.push('merge');
+   return acciones;
+ }
  if(!git.clean){
    const actions=['add','commit','status'];
    if(git.canMix)actions.unshift('beat');
@@ -427,6 +487,7 @@ function order(){
  return ['merge','switch','branch','status','log'];
 }
 function suggest(){
+ if(patio&&git.nodes.length===1&&!git.work[NUCLEO]&&git.name==='main')return 'status';
  const {carta}=guia();
  if(carta==='map')return git.ready?'log':aprendiendo()?'status':'branch';
  return carta;
@@ -476,7 +537,7 @@ function detail(){
  $('branchOptions').hidden=key!=='branch';
  if(key==='branch'){
    $('origin').replaceChildren(...[git.name,...choices()].map(n=>new Option(n+' · #'+git.refs.get(n),n)));
-   if(aventura&&git.origenBase!=='main')$('origin').add(new Option('Núcleo · #'+git.base,git.origenBase));
+   if(aventura&&git.origenBase!=='main')$('origin').add(new Option('Entrada · #'+git.base,git.origenBase));
    const origen=guia().origen;
    if(origen)$('origin').value=origen;
    $('enterBranch').checked=!!origen;
@@ -492,7 +553,7 @@ function detail(){
    input.setAttribute('aria-label','Rama');
  }else if(['commit','branch'].includes(key)){
    input=document.createElement('input');input.maxLength=key==='branch'?60:95;
-   input.value=key==='branch'?defaultName():git.staged.includes(NUCLEO)?'Encender el núcleo':git.canMix?'Unir los ecos':git.track[0]?'Grabar el eco ámbar':'Grabar el eco cian';
+   input.value=key==='branch'?defaultName():git.staged.includes(NUCLEO)?'Abrir el castillo':git.canMix?'Unir los ecos':git.track[0]?'Grabar el eco ámbar':'Grabar el eco cian';
    input.setAttribute('aria-label',key==='branch'?'Nombre de rama':'Mensaje del anclaje');
  }
  if(key==='add'&&git.pending.length>1){
@@ -513,7 +574,7 @@ $('enterBranch').onchange=preview;
 function recorded(name){
  const files=git.nodes[git.resolve(name)].files;
  const [a,c]=RUTAS.map(f=>files[f]);
- return a&&c?'ambos ecos':a?'eco ámbar':c?'eco cian':files[NUCLEO]?'el núcleo':'silencio';
+ return a&&c?'ambos ecos':a?'eco ámbar':c?'eco cian':files[NUCLEO]?'la llave':'silencio';
 }
 function preview(){
  const k=selected,arg=$('arg').firstChild?.value.trim()||'';
@@ -539,7 +600,7 @@ function preview(){
      if(enter)try{git.checkout(git.resolve(from))}catch(e){desc=e.message}
    }
  }else if(k==='add'){
-   cmd='git add '+(arg||git.pending.join(' ')||'pulso.txt');
+   cmd='git add '+(arg||git.pending.join(' ')||(patio?NUCLEO:'pulso.txt'));
    desc=git.unresolved&&!git.applied?'Aplica la mezcla antes de preparar pulso.txt.':
      git.pending.length?'Copia los archivos elegidos al área de preparación. Luego podrás anclarlos.':'Ya está todo preparado. Elige Anclar para confirmar.';
  }else if(k==='commit'){
@@ -576,6 +637,13 @@ function reportar(cmd,result){
 }
 function act(cmd) {
  paseo.parar();
+ const {panel,volver}=acceso();
+ const regreso=volver&&cmd==='git switch main';
+ if(!panel&&!regreso)return message('Pisa una plataforma para usar Git.');
+ if(patio&&!regreso&&!esConsulta(cmd)&&!/^git\s+(add|commit)\s/.test(cmd)&&
+    !(git.nodes.length>1&&/^git\s+merge\s/.test(cmd))){
+   return message('Primero prepara y confirma la llave en main. Dentro podrás crear líneas.',true);
+ }
  const origen=git.name,abierta=git.ready,ramas=git.refs.size;
  let result,error=false;
  try {result=partida.ejecutar(['git',cmd],paseo.posicion)} catch(e){result=e.message;error=true}
@@ -584,7 +652,7 @@ function act(cmd) {
  const response=document.createElement('span');response.textContent=result+'\n';
  if(error)response.className='terminal-error';
  $('shell').append(line,response);
- if(!error&&view==='term')$('line').value='';
+ if(!error&&view==='term'&&panel)$('line').value='';
  const conflict=!error&&git.busy&&!git.applied&&/^git\s+merge\s+/.test(cmd);
  if(error)sonido.tocar('error');
  else if(conflict)sonido.tocar('conflicto');
@@ -604,6 +672,8 @@ function act(cmd) {
  if(git.name!==origen){
    const creacion=aventura&&git.refs.size>ramas?git.origenes.get(git.name):null;
    paseo.viaje(origen,git.name,aventura?partida.salidas:null,creacion);
+   actualizarAcceso();
+   actualizarLeccion();
  }
  if(!abierta&&git.ready)paseo.celebrar();
  if(!error&&next==='cards'&&selected==='switch'&&/^git\s+branch\s+/.test(cmd)){
@@ -612,6 +682,7 @@ function act(cmd) {
  }
  if(error)message(result,true);
  else if(conflict)message(guia().mensaje,false,'conflict');
+ else if(regreso&&!git.clean)message('Estás en main y tus cambios compatibles viajaron contigo. '+guia().mensaje);
  else if(next!=='term')reportar(cmd,result);
  if(!error&&git.nodes.length===(aventura?3:2)&&/^git\s+commit\s/.test(cmd)&&guia().predecir)preguntarPorEco();
  if(view==='term')$('shell').scrollTop=$('shell').scrollHeight;
@@ -698,6 +769,7 @@ function renderBeat(){
      button.setAttribute('aria-label',name+' tiempo '+j);button.setAttribute('aria-pressed',String(mix[i]===j));
      button.textContent=mix[i]===j?(i?'◆':'■'):'·';
      button.onclick=()=>{
+       if(!acceso().panel)return;
        mix[i]=j;partida.ensayar(mix);estadoGuardado();renderBeat();
        board.children[5+i*5+j].focus({preventScroll:true});light();actualizarLeccion();
        message(mix[0]===mix[1]?'Ya coinciden. Aplica la mezcla para editar pulso.txt.':'Todavía llegan por separado. Prueba a mover una de las notas.');
@@ -729,6 +801,7 @@ $('compare').onclick=()=>{
 };
 $('backToBeat').onclick=()=>$('versions').close();
 $('apply').onclick=()=>{
+ if(!acceso().panel)return;
  try{partida.ejecutar(['compas',[...mix]]);selected=suggest();show('cards');message(git.together?'Los dos ecos llegan juntos. '+guia().mensaje:'Se oyen en tiempos distintos. Puedes volver a editar el compás.')}
  catch(e){message(e.message,true)}
 };
@@ -783,12 +856,12 @@ function light(){
 function avanzarPulso(iniciar=false){
  tick=(tick+1)%4;
  if(iniciar||escuchando()){
-   if(view!=='beat'||hayDialogo()||document.hidden||!$('plan').hidden)pasoReto=0;
+   if(view!=='beat'||hayDialogo()||document.hidden||$('controls').hidden)pasoReto=0;
    else pasoReto++;
    pintarReto();
  }
  light();
- if(view==='beat'&&!hayDialogo()&&$('plan').hidden){
+ if(view==='beat'&&!hayDialogo()&&!$('controls').hidden){
    if(escuchando()){
      if(ritmo[tick])sonido.tocar('golpe');
      return;
@@ -839,7 +912,7 @@ function renderMap(){
  const {positions,svg,shape}=trazarHistoria(git.nodes.map((n,id)=>({id,padres:n.parents})));
  git.nodes.forEach((node,n)=>{
    const [x,y]=positions[n],[a,c]=RUTAS.map(f=>node.files[f]);
-   const label=aventura&&n===git.base?'Núcleo':a&&c?(node.beat[0]&&node.beat[0]===node.beat[1]?'Dueto':'Dos ecos'):a?'Ámbar':c?'Cian':n?'Compás':'Silencio';
+   const label=aventura&&n===git.base?'Entrada':a&&c?(node.beat[0]&&node.beat[0]===node.beat[1]?'Dueto':'Dos ecos'):a?'Ámbar':c?'Cian':n?'Compás':'Silencio';
    const color=a&&c?'#ffebcc':a?'#ffcf78':c?'#70f4d5':'#cec1ff';
    if(git.head===n)shape('circle',{cx:x,cy:y,r:15,fill:'none',stroke:'white','stroke-width':2});
    shape('circle',{cx:x,cy:y,r:9,fill:color});
@@ -880,11 +953,23 @@ $('filter').oninput=renderBranches;
 function show(id){
  estadoGuardado();
  const canEdit=git.canMix;
- $('world').classList.toggle('dormant',aventura&&!git.abierto);
+ $('world').classList.toggle('dormant',aventura&&!patio&&!git.abierto);
+ $('world').classList.toggle('exterior',patio);
+ $('world').classList.toggle('unsealed',patio&&git.base!==null);
+ $('room').setAttribute('aria-label',patio?'Patio del castillo':'Observatorio Umbral');
+ $('gate').hidden=!patio;
+ $('exit').hidden=patio;
+ $('gate').setAttribute('aria-label',nombreAccion('entrada'));
+ if(aventura){
+   const {llave,placas}=acceso();
+   $('gatePlate').classList.toggle('unlocked',!!llave);
+   for(const [i,id] of ['amberPlate','cyanPlate'].entries())$(id).classList.toggle('unlocked',placas[i]);
+ }
  for(const [i,id] of ['arcade','city'].entries()){
-   $(id).hidden=!libre||git.busy||!!git.work[RUTAS[i]]||(aventura&&(!git.abierto||!!git.takes[i]));
+   $(id).hidden=patio||!libre||git.busy||!!git.work[RUTAS[i]]||(aventura&&(!git.abierto||!!git.takes[i]));
  }
  if(aventura)dibujarEcos();
+ paseo.actualizar();
  if(id==='beat'&&!canEdit)return message('El compás se abre con los dos ecos en la misma rama. '+guia().mensaje);
  mostrarPlan(false);
  if(id!=='beat')pasoReto=0;
@@ -903,16 +988,17 @@ function show(id){
  $('world').classList.toggle('ready',abierta);
  $('exit').firstElementChild.hidden=!abierta;
  $('exit').setAttribute('aria-label',abierta?'Cruzar el portal':'Examinar la puerta');
- paseo.actualizar();
  indicarEstado();
  message(guia().mensaje,false,git.unresolved?'conflict':'hint');
  if(id==='cards')renderCards();
  if(id==='map'){renderMap();if(!aprendiendo())message('El círculo blanco marca tu posición. Las ramas con el mismo número comparten anclaje. Elige una para ver la carta de viaje.')}
  if(id==='term'){
    $('prefix').textContent=git.name+' $';
-   $('suggest').replaceChildren(...['git status','git log','git branch','git switch -c '+defaultName(),'git add .', ...git.pending.map(f=>'git add '+f),'git add pulso.txt','git commit -m "Unir los ecos"','git merge --abort',...choices().flatMap(n=>['git switch '+n,'git merge '+n])].map(v=>new Option(v,v)));
+   const sugerencias=patio?['git status','git log','git add nucleo.txt','git commit -m "Abrir el castillo"']:
+     ['git status','git log','git branch','git switch -c '+defaultName(),'git add .', ...git.pending.map(f=>'git add '+f),'git add pulso.txt','git commit -m "Unir los ecos"','git merge --abort',...choices().flatMap(n=>['git switch '+n,'git merge '+n])];
+   $('suggest').replaceChildren(...sugerencias.map(v=>new Option(v,v)));
    $('shell').scrollTop=$('shell').scrollHeight;
-   $('line').focus();
+   if(acceso().panel)$('line').focus();
  }
  if(id==='beat'){
    renderBeat();
@@ -994,10 +1080,16 @@ function cruzar(){
 tabs.forEach(b=>b.onclick=()=>show(b.dataset.tab));
 $('branch').onclick=()=>show('map');
 const paseo=iniciarPaseo({
+ exterior:()=>patio,placas:()=>aventura?git.takes:[true,true],
  accion:nombreAccion,interactuar,pausado:hayDialogo,consultar:consultarFantasma,
  alPisar:id=>sonido.tocar('pulso',id==='amber'?1:2),
  alCambiarZona:lugar=>{
-   if(aventura)return;
+   if(aventura){
+     if(acceso().panel)mostrarPlan(false);
+     else actualizarAcceso();
+     actualizarLeccion();
+     return;
+   }
    if(fase==='placa'&&(lugar==='amber'||lugar==='cyan'))guardarFase('volver');
    else if(fase==='volver'&&lugar==='center')guardarFase('git');
    else return;
@@ -1007,7 +1099,7 @@ const paseo=iniciarPaseo({
  }
 });
 document.addEventListener('keydown',e=>{
- if(hayDialogo()||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(hayDialogo()||!acceso().panel||e.metaKey||e.ctrlKey||e.altKey)return;
  if(e.key==='Enter'&&e.repeat){e.preventDefault();return}
  if(e.key==='Escape'){show('cards');tabs[0].focus();return}
  if(e.key==='Enter'&&$('plan').hidden&&view==='cards'&&!e.isComposing&&

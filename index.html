@@ -59,7 +59,7 @@ a:focus-visible{outline:3px solid #7cf4da;outline-offset:5px}
   <nav aria-label="Elegir partida">
     <a href="docs/arte/interfaz.html?aventura">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h2v1h2v2h3v2h3v1h2v2h-2v1h-3v2H7v2H5v1H3Z"/></svg>
-      <span><span id="aventura">Empezar aventura</span><small id="notaAventura">Primera vez · Guía paso a paso</small></span>
+      <span><span id="aventura">Empezar aventura</span><small id="notaAventura">Patio del castillo · Guía paso a paso</small></span>
     </a>
     <a href="docs/arte/interfaz.html?libre">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h4v4H5v3h3V6h3V5h-1V1h4v4h-1v3h-3v3H5v1h1v3H2v-3h1V6H2Z"/></svg>
@@ -79,7 +79,7 @@ function actualizarInicio(){
     document.getElementById('libre').textContent=localStorage.getItem(clavePartida(true))?'Continuar modo libre':'Modo libre';
     const continuar=localStorage.getItem(clavePartida('aventura'));
     document.getElementById('aventura').textContent=continuar?'Continuar aventura':'Empezar aventura';
-    document.getElementById('notaAventura').textContent=continuar?'Retoma tu partida guardada':'Primera vez · Guía paso a paso';
+    document.getElementById('notaAventura').textContent=continuar?'Retoma tu partida guardada':'Patio del castillo · Guía paso a paso';
     document.getElementById('practica').textContent=localStorage.getItem(clavePartida(false))?'Continuar práctica':'Practicar un conflicto';
   } catch { /* Si el almacenamiento está bloqueado, ambos modos siguen disponibles. */ }
 }

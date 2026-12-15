@@ -697,3 +697,38 @@ h2{font-size:20px;margin:4px 0}
  .ghost-label,.echo-label{padding:1px 3px;font-size:9px}
  .echo-label{margin-top:3px}
 }
+
+/* Aventura. Las marcas aparecen en el suelo al obtener su recompensa. */
+/* Mantén la cámara fija al alternar entre el panel y la barra de movimiento. */
+@media(min-width:871px){
+ main:has(#world.adventure){align-self:start;margin-block:max(0px,50svh - min(23vw,312px) - 175px) 0}
+}
+#world.adventure{background-image:url(umbral-fondo-v2.png)}
+#world.exterior{background-image:url(patio-v1.png)}
+#world.exterior svg> :is(#gateway,.arch-light,#circleLesson,#amberGlow,#cyanGlow,#stem),
+#world.exterior #shadows,#world:not(.exterior) #gatePlate,
+.adventure :is(#amberPlate,#cyanPlate,#gatePlate):not(.unlocked){display:none}
+#gate{position:absolute;left:42.5%;top:15%;width:15%;height:33%;background:transparent;border:none;border-radius:50% 50% 0 0}
+#gate.teaching:not(:focus-visible){outline:none}
+#castleLight{opacity:0;color:#ffdb87}
+#world.unsealed #castleLight{opacity:1;transition:opacity .48s}
+#gatePlate{color:var(--gold)}
+#marker[data-place=entrada]{left:50%;bottom:71%}
+.adventure .plate{stroke-width:5}
+.adventure .plate.unlocked{opacity:1;fill-opacity:.1}
+.adventure .plate.stepped{fill-opacity:.38;stroke-width:7}
+.adventure #circleLesson.stepped{color:#ffe4a1;fill-opacity:.13;stroke-width:4}
+#story.adventure .story-scene{background-image:linear-gradient(transparent 75%,#1e1939),url(patio-v1.png)}
+#story.adventure .story-scene :is(.memory,span){display:none}
+#walking{display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding:14px calc(var(--pad) + 3px);min-height:66px}
+#walking span{flex:1 1 240px;color:var(--soft);font-size:14px}
+#walkTo{color:var(--teal);border-color:#548790}
+#returnMain{color:var(--gold);border-color:#897054}
+#branch:disabled{cursor:default}
+@media(max-width:580px){
+ #walking{gap:6px;padding-block:10px}
+ #walking span{flex-basis:100%;font-size:13px}
+ #walking button{padding:5px 8px;font-size:12px}
+ #marker[data-place=entrada]{bottom:70%}
+}
+@media(prefers-reduced-motion:reduce){#world.unsealed #castleLight{transition:none}}

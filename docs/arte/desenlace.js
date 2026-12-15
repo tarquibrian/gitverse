@@ -27,12 +27,12 @@ function resumenDeBit(datos) {
     const nodo = repo.nodes[id];
     const [a,c] = rutas.map(f => nodo.files[f]);
     const dueto = nodo.beat[0] && nodo.beat[0] === nodo.beat[1];
-    const nombre = !id ? 'Silencio' : repo.aventura && id===repo.base ? 'Núcleo' : dueto ? 'Dueto' : a && c ? 'Dos ecos' : a ? 'Ámbar' : c ? 'Cian' : 'Compás';
+    const nombre = !id ? 'Silencio' : repo.aventura && id===repo.base ? 'Entrada' : dueto ? 'Dueto' : a && c ? 'Dos ecos' : a ? 'Ámbar' : c ? 'Cian' : 'Compás';
     const inicial = !origen.has(id);
     const {rama,entrante} = origen.get(id) || {};
     let detalle;
     if (!id) detalle = 'Aquí empezó la historia. Cada rama creada desde este punto comienza sin ecos.';
-    else if (repo.aventura && id===repo.base) detalle = 'Este anclaje encendió el núcleo. Las dos líneas paralelas nacieron de la misma versión.';
+    else if (repo.aventura && id===repo.base) detalle = 'Este anclaje guardó la llave del castillo. Las dos líneas paralelas nacieron de la misma versión.';
     else if (inicial) detalle = 'Esta grabación ya estaba guardada al iniciar la práctica. Puedes seguir su línea hasta la fusión.';
     else if (nodo.resolved) detalle = 'Al traer «' + entrante + '» a «' + rama + '», las dos versiones de pulso.txt chocaron. Elegiste el ritmo y usaste git add para marcar el conflicto como resuelto.';
     else if (nodo.parents.length === 2) detalle = 'Al traer «' + entrante + '» a «' + rama + '», Git combinó cambios compatibles. Las dos líneas llegan a este commit.';
@@ -60,7 +60,7 @@ function resumenDeBit(datos) {
     avance:'main alcanzó la otra línea sin crear un commit de fusión.',
     lineal:'Un commit siguió al otro. Pudiste sincronizar los ecos sin resolver un conflicto.'
   }[tipo];
-  return {tipo, leccion:repo.aventura?'Dos líneas desde el núcleo, un solo ritmo. '+leccion:leccion, commits, tiempo:repo.track[0], practica:!repo.libre};
+  return {tipo, leccion:repo.aventura?'Dos líneas desde la entrada, un solo ritmo. '+leccion:leccion, commits, tiempo:repo.track[0], practica:!repo.libre};
 }
 
 if (typeof module !== 'undefined') module.exports = resumenDeBit;

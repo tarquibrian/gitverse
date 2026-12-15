@@ -125,7 +125,7 @@ function estadoMision(git, rutas) {
     }
     return git.aventura?'Lista para colocar':'Toma disponible';
   });
-  const puerta = git.aventura && git.base===null ? 'Núcleo apagado' :
+  const puerta = git.aventura && git.base===null ? 'Castillo cerrado' :
     git.aventura && !git.busy && git.clean && !git.paralelas(git.head) ? 'Reúne dos líneas paralelas' :
     git.ready ? '✓ Lista para cruzar' :
     git.together ? (git.clean ? 'Lleva la mezcla a main' : 'Confirma la mezcla') :
@@ -149,26 +149,26 @@ function guiaParalela(git,rutas,opciones,pista) {
   if(git.base===null){
     if(git.work['nucleo.txt']&&!git.clean){
       if(git.name!=='main')return cambiar('main');
-      if(git.pending.length)return paso('Prepara el núcleo','Encendiste el núcleo. Ejecuta «Preparar» para seleccionar nucleo.txt.',
+      if(git.pending.length)return paso('Prepara la llave','La plataforma dorada activa las cartas. Usa «Preparar» para elegir la llave (nucleo.txt).',
         'git add copia esta versión al área de preparación. El próximo commit guardará lo elegido.',
         {carta:'add',estado:true,accion:'Ver cambios'});
-      return paso('Tu primer commit','Ejecuta «Anclar» para guardar el núcleo en main y encender los dos portales.',
+      return paso('Tu primer commit','Usa «Anclar» para guardar la llave en main y abrir el castillo.',
         'Un commit registra lo que preparaste. Este será el punto de partida de las dos líneas.',{carta:'commit'});
     }
     if(git.name!=='main')return cambiar('main');
     const conNucleo=opciones.find(n=>git.nodes[git.refs.get(n)].files['nucleo.txt']);
     if(conNucleo)return integrar(conNucleo);
-    return paso('Enciende el núcleo','Pulsa E o toca «Conectar núcleo». Gira las piezas para que la luz de main llegue a ambos portales.',
-      'El círculo central alimenta las dos salas. Tras conectar las piezas, enciende el núcleo y guarda el cambio en main.',
-      {lugar:'center',accion:'Conectar núcleo'});
+    return paso('Abre el castillo','Toca «Resolver cerradura» o camina hasta la puerta y pulsa E. Une la estrella con los dos sellos.',
+      'Al crear la llave aparecerá una plataforma dorada. Písala para preparar y confirmar la llave en main.',
+      {lugar:'entrada',accion:'Resolver cerradura'});
   }
   if(!git.abierto)return cambiar('main');
   const origen=git.origenBase;
   const abrir=(segunda,trasladar=false)=>paso(segunda?'Otra línea en paralelo':'Crea una línea',
     trasladar?'Tu ensayo está en main. Usa «Abrir línea» con «Viajar al crear» para llevarlo a una rama propia.':
-    segunda?'Parte otra vez del núcleo en '+origen+'. Ejecuta «Abrir línea» para resolver el otro puzle en paralelo.':
-    git.takes.some(Boolean)?'Conservas la grabación. Abre una línea desde el núcleo y entra en ella para dejar tu eco.':
-    'Divide mi historia en dos. Ejecuta «Abrir línea» con «Viajar al crear» para empezar la primera rama.',
+    segunda?'Parte otra vez del primer commit en '+origen+'. Ejecuta «Abrir línea» para resolver el otro puzle en paralelo.':
+    git.takes.some(Boolean)?'Conservas la grabación. Abre una línea desde la entrada y entra en ella para dejar tu eco.':
+    'El círculo central activa el panel. Usa «Abrir línea» con «Viajar al crear» para empezar la primera rama.',
     'Las dos ramas nacen del mismo commit. Puedes darles el nombre que quieras y jugar los puzles en cualquier orden.',
     {carta:'branch',origen,predecir:segunda&&origen==='main'});
   if(!git.clean){
@@ -199,7 +199,7 @@ function guiaParalela(git,rutas,opciones,pista) {
   const i=fuentes[0]?1:fuentes[1]?0:git.takes[1]&&!git.takes[0]?1:0;
   const color=i?'cian':'ámbar', sala=i?'Altacielo':'Rebobina';
   if(git.takes[i])return paso('Coloca el eco '+color,'Toca «Dejar mi eco» sobre '+(i?'el rombo cian':'el cuadrado ámbar')+'. Bit irá hasta la placa.',
-    'El puzle te dio una grabación. Al colocarla, cambiarás la ruta y el ritmo en tu área de trabajo.',
+    'La plataforma apareció al resolver el puzle. Pisa la marca y pulsa E para colocar el eco. Allí podrás preparar y confirmar los cambios.',
     {lugar:i?'cyan':'amber',accion:'Dejar mi eco'});
   const inicio=git.origenes.get(git.name);
   return paso(segunda?'El segundo puzle':'Elige un puzle',

@@ -58,7 +58,7 @@ class UmbralGit {
       (!this.aventura || this.paralelas(this.head));
   }
 
-  // El primer cambio posible en aventura es el núcleo. Al avanzar main
+  // El primer cambio posible en aventura es la llave. Al avanzar main
   // sigue siendo posible bifurcar desde ese commit por su primer padre.
   get base() {
     if(!this.aventura||!this.nodes[this.refs.get('main')].files[NUCLEO])return null;
@@ -79,12 +79,12 @@ class UmbralGit {
   get abierto(){return this.base!==null && !!this.nodes[this.head].files[NUCLEO]}
   encender(){
     if(!this.aventura||this.busy||this.name!=='main'||this.work[NUCLEO]||this.nodes.length>1)
-      throw Error('Activa el núcleo una sola vez en main.');
+      throw Error('Crea la llave una sola vez en main.');
     this.work[NUCLEO]='activo';
   }
   resolver(i,pasos){
     if(!this.abierto||this.busy||!validarRuta(i,pasos)||this.takes[i])
-      throw Error('Comprueba el núcleo y el recorrido del puzle.');
+      throw Error('Comprueba la llave y el recorrido del puzle.');
     this.takes[i]=pasos.join(',');
   }
   puedeColocar(i){
@@ -92,7 +92,7 @@ class UmbralGit {
       !!this.takes[i] && !RUTAS.some(f=>this.work[f]);
   }
   colocar(i){
-    if(!this.puedeColocar(i))throw Error('Necesitas una línea propia desde el núcleo y una grabación.');
+    if(!this.puedeColocar(i))throw Error('Necesitas una línea propia desde la entrada y una grabación.');
     this.capture(i,this.takes[i].split(',').map(Number));
   }
   // Solo cuentan las primeras grabaciones de historias independientes.

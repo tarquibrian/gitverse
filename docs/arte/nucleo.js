@@ -49,8 +49,8 @@ function iniciarNucleo({sonido,encender}){
     cables.forEach((c,i)=>c.classList.toggle('powered',conectados[i]));
     salidas.forEach((s,i)=>s.classList.toggle('powered',i?cian:ambar));
     cuenta.textContent=(Number(ambar)+Number(cian))+'/2';
-    texto.textContent=listo?(practica?'¡Lo lograste! Tu partida sigue intacta.':'¡Ambas rutas listas! Enciende el núcleo para crear nucleo.txt.') :
-      ambar?'Rebobina recibe energía. Falta Altacielo.':cian?'Altacielo recibe energía. Falta Rebobina.':
+    texto.textContent=listo?(practica?'¡Lo lograste! Tu partida sigue intacta.':'¡Sellos conectados! Crea la llave para revelar la plataforma.') :
+      ambar?'Sello ámbar listo. Falta el cian.':cian?'Sello cian listo. Falta el ámbar.':
       !activas[1]?'Conecta la estrella de abajo con la pieza central.':'Lleva la luz a las dos salidas de arriba.';
     aplicar.disabled=!listo;
     pista.disabled=listo;
@@ -80,8 +80,8 @@ function iniciarNucleo({sonido,encender}){
   return (ensayo=false)=>{
     practica=ensayo;
     circuito=new Circuito();
-    document.getElementById('coreMode').textContent=ensayo?'Práctica · Sin guardar':'Umbral · main';
-    aplicar.textContent=ensayo?'Volver al juego':'Encender núcleo';
+    document.getElementById('coreMode').textContent=ensayo?'Práctica · Sin guardar':'Patio del castillo · main';
+    aplicar.textContent=ensayo?'Volver al juego':'Crear llave';
     dibujar();
     dialogo.showModal();
   };

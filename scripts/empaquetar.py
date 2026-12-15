@@ -33,6 +33,8 @@ ASSETS = (
     "recorrido.js",
     "umbral-v1.png",
     "umbral-fondo-v1.png",
+    "umbral-fondo-v2.png",
+    "patio-v1.png",
     "rebobina-v1.png",
     "altacielo-v1.png",
     "bit-reposo-v1.png",
