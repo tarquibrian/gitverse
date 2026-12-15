@@ -68,7 +68,7 @@ La [versión local](index.html) ofrece tres partidas independientes. La [demo p�
 
 Las ramas avanzan en paralelo desde un punto común. Juegas una por vez, sin cronómetro. Si resolviste un puzle en `main`, puedes abrir una línea y colocar allí la grabación.
 
-En Aventura, **cada fantasma marca dónde dejaste una rama y cada nota representa una grabación**. Puedes atravesar los fantasmas sin cambiar de rama. Las siluetas que coinciden comparten rótulo. Al volver con `git switch main`, retomas el control donde dejaste a Bit en `main`. En partidas antiguas sin esa posición, vuelves al círculo central.
+En Aventura, **cada fantasma marca dónde dejaste una rama y cada nota representa una grabación**. Toca el nombre de un fantasma o pulsa **F** cerca de él para comparar los dos commits. La nota indica «Sin preparar», «Parcial» o «Preparado» mientras editas. Solo el commit incorpora esos cambios a la historia. Puedes atravesar los fantasmas sin cambiar de rama. Las siluetas que coinciden comparten rótulo. Al volver con `git switch main`, retomas el control donde dejaste a Bit en `main`. En partidas antiguas sin esa posición, vuelves al círculo central.
 
 Para volver a jugar el circuito sin modificar tu partida, abre **? → Practicar el núcleo** en Aventura.
 
@@ -101,6 +101,7 @@ Cada carta muestra el comando y su efecto. **Ejecutar** lo aplica a la partida. 
 | WASD o flechas | Caminar por Umbral, también en diagonal, o avanzar un paso por pulsación en cada puzle |
 | Retroceso | Deshacer el último salto en Altacielo mientras grabas |
 | E | Entrar en un arco, examinar una placa o la puerta, o usar el círculo central |
+| F | Consultar el fantasma cercano y comparar los últimos commits. También puedes tocar el nombre de la silueta |
 | C | Elegir una carta y ver el comando que ejecutará |
 | T | Escribir comandos o editar el que enviaste desde una carta |
 | M | Buscar ramas y consultar dónde se separan sus historias |

@@ -21,13 +21,19 @@ En una prueba de comprensión, pregunta «Ya me veías antes de reunir las histo
 | Bit actual | Bufanda naranja y movimiento bajo tu control | Caminar, resolver puzles y encender momentáneamente una placa al pisarla. |
 | Silueta de la rama que dejaste | Contorno quieto en la posición de salida, con el nombre de la rama | Recordar dónde estabas. Por sí sola nunca activa una placa. |
 | Grabación de otra rama | Nota tenue con «Otra rama». Ver misión indica cuál | Mostrar dónde existe la acción. La carta «Reunir ecos» permite previsualizar la integración. |
-| Eco local | Nota con «En ensayo» o «Preparado» | Probar la luz de la placa. Los cambios siguen en el área de trabajo o en el índice. |
+| Eco local | Nota con «Sin preparar», «Parcial» o «Preparado» | Probar la luz de la placa. Los cambios siguen en el área de trabajo o en el índice. |
 | Eco confirmado en la historia actual | Nota ámbar o cian y número de pulso | Repetir el recorrido según la partitura. Si falta su tiempo, se queda quieta y muestra «Falta ritmo». |
 
 - **Cuándo aparece la silueta.** Solo al cambiar efectivamente de rama. Crear una rama sin viajar, visitar un mundo, repetir el destino actual o fallar un comando mantiene la escena. Al entrar por primera vez en una rama, el primer paso descubre la silueta. Si vuelves a pisarla, ambas figuras se distinguen y el rótulo permanece visible. Solo al volver a controlar esa línea desaparece su silueta.
 - **Dónde se queda.** Cada rama visitada recuerda localmente la última posición de salida. Al volver, la silueta de esa rama desaparece y recuperas el control allí. En la primera visita Bit conserva la posición exacta desde la que viajó. En partidas antiguas sin coordenadas, el círculo representa la salida de `main`. Si consta que una rama de trabajo confirmó una sola ruta, su placa sirve de referencia para esa rama. Las coordenadas quedan fuera de los commits.
 - **Cuántas se ven.** Cada rama visitada e inactiva deja una silueta. Las salidas muy próximas comparten figura y rótulo. Cada grabación se representa con una nota en la placa. Colocar, preparar, anclar o integrar ecos mantiene el número de personajes.
 - **Qué sigue funcionando.** Si anclas el ámbar y después caminas al centro, tu próxima silueta queda en el centro y tu acción grabada permanece en el cuadrado. Moverte jamás reescribe un commit.
+
+### Consultar un fantasma
+
+Pulsa **F** junto a la silueta o toca su nombre. Si hay varias líneas en un mismo punto, elige una en la lista. La ficha compara el último commit de esa rama con el de la rama activa. Incluye el mensaje, el origen registrado al crear la rama y el pulso de cada grabación confirmada. Consultar conserva la posición, la rama, las ediciones y el índice.
+
+Al dejar el ámbar en `onda`, la nota dice «Sin preparar». Si solo preparas `ambar.ruta`, indica «Parcial» porque aún falta `pulso.txt`. Al preparar los dos archivos verás «Preparado». Hasta que confirmes, la ficha de `main` puede mostrar dos commits idénticos sin grabaciones. Eso explica la diferencia entre la nota del suelo y el contenido de la ficha.
 
 ### Prueba de las dos grabaciones
 

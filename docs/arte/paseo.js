@@ -78,7 +78,7 @@ function agruparHuellas(salidas,activa){
   return grupos;
 }
 
-function iniciarPaseo({accion,interactuar,pausado,alPisar,alCambiarZona}){
+function iniciarPaseo({accion,interactuar,pausado,alPisar,alCambiarZona,consultar}){
   const nodo=id=>document.getElementById(id);
   const mundo=nodo('world'),bit=nodo('bit'),punto=nodo('target');
   const reducir=matchMedia('(prefers-reduced-motion: reduce)');
@@ -90,13 +90,21 @@ function iniciarPaseo({accion,interactuar,pausado,alPisar,alCambiarZona}){
   let pos=suelo(lugares.center.x,lugares.center.y),destino=null,anterior=0,cuadro=0;
   let recorrido=0,huella=0,cerca=null,cartel;
   const sombras=[];
-  let porDescubrir=null;
+  let porDescubrir=null,vecina=null;
   function revelar(){
+    let distancia=160;
+    vecina=null;
     for(const {grupo,elemento,figura} of sombras){
       // Solo se oculta la silueta recién creada, hasta el primer paso.
       elemento.hidden=grupo.ramas.length===1&&grupo.ramas[0]===porDescubrir;
       figura.classList.toggle('overlap',coincide(grupo));
+      const d=Math.hypot(pos.x-grupo.x,(pos.y-grupo.y)/.72);
+      if(!elemento.hidden&&d<distancia){
+        distancia=d;
+        vecina=grupo;
+      }
     }
+    for(const {grupo,etiqueta} of sombras)etiqueta.classList.toggle('nearby',grupo===vecina);
   }
   function coincide(p){
     return Math.abs(pos.x-p.x)<30&&Math.abs(pos.y-p.y)<64;
@@ -204,7 +212,10 @@ function iniciarPaseo({accion,interactuar,pausado,alPisar,alCambiarZona}){
     if(e.defaultPrevented||pausado()||e.metaKey||e.altKey||e.ctrlKey||e.isComposing||
         e.target.matches('input,select,textarea,[contenteditable]'))return;
     const tecla=e.key.toLowerCase();
-    if(tecla==='e'){
+    if(tecla==='f'&&vecina){
+      e.preventDefault();
+      if(!e.repeat)consultar(vecina.ramas);
+    }else if(tecla==='e'){
       e.preventDefault();
       if(!e.repeat)usar();
     }else if(Object.hasOwn(direccion,tecla)){
@@ -235,17 +246,19 @@ function iniciarPaseo({accion,interactuar,pausado,alPisar,alCambiarZona}){
     for(const grupo of agruparHuellas(salidas,activa)){
       const {ramas}=grupo;
       const elemento=document.createElement('div');
-      const sombra=document.createElement('div'), etiqueta=document.createElement('span');
+      const sombra=document.createElement('div'), etiqueta=document.createElement('button');
       sombra.className='sprite shadow';
       etiqueta.className='ghost-label';
       etiqueta.textContent=ramas.length===1?'De '+ramas[0]:
         ramas.slice(0,2).join(' · ')+(ramas.length>2?' +'+(ramas.length-2):'');
-      elemento.setAttribute('aria-label','Siluetas de '+ramas.join(', '));
+      etiqueta.setAttribute('aria-label','Consultar fantasma de '+ramas.join(', '));
+      etiqueta.title='Consultar el último commit. También puedes acercarte y pulsar F.';
+      etiqueta.onclick=()=>consultar(ramas);
       colocar(sombra,grupo);
       colocar(etiqueta,{x:grupo.x,y:grupo.y-131});
       elemento.append(sombra,etiqueta);
       capa.append(elemento);
-      sombras.push({grupo,elemento,figura:sombra});
+      sombras.push({grupo,elemento,etiqueta,figura:sombra});
     }
     revelar();
   }

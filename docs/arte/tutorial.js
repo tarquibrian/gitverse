@@ -89,9 +89,34 @@ function leccionDeBit(git, rutas, opciones, fase, pista) {
   });
 }
 
+// El fantasma lee la punta de una rama. Una toma disponible o un archivo
+// preparado en el índice no forman parte de ese commit.
+function fichaRama(git,nombre,rutas) {
+  const id=git.refs.get(nombre);
+  const {files,beat,msg}=git.nodes[id];
+  const origen=git.origenes.get(nombre);
+  return {id,nombre,msg,origen:origen?'Desde '+origen.desde+' · #'+origen.id:'Línea principal',
+    ecos:rutas.map((ruta,i)=>!files[ruta]?'Sin grabación':beat[i]?'Pulso '+beat[i]:'Sin ritmo')};
+}
+
+function estadoNota(git,ruta,i) {
+  if(!git.work[ruta])return '';
+  if(git.busy&&git.unresolved&&!git.applied)return 'En mezcla';
+  const pendiente=git.work[ruta]!==git.index[ruta]||git.work['pulso.txt'][i]!==git.index['pulso.txt'][i];
+  const preparado=git.staged.includes(ruta)||Number(git.index['pulso.txt'][i])!==git.beat[i];
+  if(pendiente)return preparado?'Parcial':'Sin preparar';
+  if(preparado)return 'Preparado';
+  return git.track[i]?'Pulso '+git.track[i]:'Falta ritmo';
+}
+
 // El mapa de la misión distingue una grabación local de un eco ya confirmado.
 function estadoMision(git, rutas) {
   const ecos = rutas.map((ruta,i) => {
+    if(git.aventura&&git.work[ruta]){
+      const estado=estadoNota(git,ruta,i);
+      if(estado==='Parcial')return 'Preparado en parte';
+      if(estado==='En mezcla'||estado==='Sin preparar'||estado==='Preparado')return estado;
+    }
     if (git.nodes[git.head].files[ruta]) return '✓ Guardado aquí';
     if (git.work[ruta]) return git.index[ruta]?'Preparado aquí':'Por confirmar aquí';
     if (!git.takes[i]) return 'Por grabar';
@@ -185,4 +210,4 @@ function guiaParalela(git,rutas,opciones,pista) {
     {lugar:i?'city':'arcade',accion:sala});
 }
 
-if (typeof module !== 'undefined') module.exports = {leccionDeBit, estadoMision, guiaParalela};
+if (typeof module !== 'undefined') module.exports = {leccionDeBit, estadoMision, guiaParalela, fichaRama, estadoNota};

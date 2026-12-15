@@ -144,6 +144,22 @@
 </section>
 <footer><span>GITVERSE &nbsp; ✦ &nbsp; EL ÚLTIMO COMPÁS</span><span id="saved" role="status"></span><a href="../../index.html">Volver al inicio</a><a id="mode" href="?aventura">Ir a la aventura →</a></footer>
 </main>
+<dialog id="ghost" aria-labelledby="ghostTitle">
+ <small>FANTASMA · SOLO LECTURA</small>
+ <h2 id="ghostTitle"></h2>
+ <label id="ghostGroup" hidden>En este lugar <select id="ghostSelect"></select></label>
+ <p id="ghostOrigin"></p>
+ <div id="ghostCommit"></div>
+ <table>
+  <thead><tr><th>Eco</th><th id="ghostRef"></th><th id="activeRef"></th></tr></thead>
+  <tbody>
+   <tr><th>□ Ámbar</th><td></td><td></td></tr>
+   <tr><th>◇ Cian</th><td></td><td></td></tr>
+  </tbody>
+ </table>
+ <p id="ghostLocal"></p>
+ <button id="ghostClose" autofocus>Volver al juego</button>
+</dialog>
 <dialog id="core" aria-labelledby="coreTitle" aria-describedby="coreGoal">
  <div class="row"><small id="coreMode"></small><button id="coreClose" aria-label="Cerrar el puzle del núcleo">×</button></div>
  <h2 id="coreTitle">Un pulso, dos portales</h2>

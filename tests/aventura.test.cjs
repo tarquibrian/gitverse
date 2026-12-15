@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const {Partida, reproducir, clavePartida} = require('../docs/arte/partida.js');
-const {guiaParalela} = require('../docs/arte/tutorial.js');
+const {guiaParalela,fichaRama,estadoNota} = require('../docs/arte/tutorial.js');
 const pista = require('../docs/arte/guia.js');
 const resumen = require('../docs/arte/desenlace.js');
 const {paraVerificar} = require('../docs/arte/verificacion.js');
@@ -26,6 +26,33 @@ function aventura(){
   };
   return {p,g,abrir,hacer,cmd,guardar,inicio,grabar,guia};
 }
+
+for(const archivo of ['ambar.ruta','pulso.txt'])test('La ficha compara commits con solo '+archivo+' preparado',()=>{
+  const {p,g,inicio,cmd,hacer,abrir}=aventura();
+  inicio();
+  cmd('switch -c onda');
+  hacer('toma',0,pasos[0]);
+  hacer('colocar',0);
+  const estado=()=>estadoNota(g,rutas[0],0);
+  assert.equal(estado(),'Sin preparar');
+  cmd('add '+archivo);
+  assert.equal(estado(),'Parcial');
+  const anterior=abrir();
+  const main=fichaRama(g,'main',rutas);
+  assert.equal(main.id,fichaRama(g,'onda',rutas).id);
+  assert.deepEqual(main.ecos,['Sin grabación','Sin grabación']);
+  assert.deepEqual(g,anterior.git);
+  assert.deepEqual(p.datos,anterior.datos);
+  cmd('add .');
+  assert.equal(estado(),'Preparado');
+  assert.equal(fichaRama(g,'onda',rutas).ecos[0],'Sin grabación');
+  cmd('commit -m Luz');
+  cmd('switch -c otra main');
+  assert.deepEqual(fichaRama(g,'onda',rutas),{
+    id:2,nombre:'onda',msg:'Luz',origen:'Desde main · #1',ecos:['Pulso 1','Sin grabación']
+  });
+  assert.deepEqual(fichaRama(g,'main',rutas),main);
+});
 
 test('El núcleo enciende ambos portales solo al confirmar y cada modo conserva su partida',()=>{
   const {g,cmd,hacer,guia,abrir}=aventura();

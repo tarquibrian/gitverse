@@ -99,7 +99,7 @@ $('help').onclick=()=>{
    'Ahora · '+guia().mensaje,
    recorrido,
    'Toca el suelo o usa las flechas o WASD para caminar. Toca un portal para entrar o pulsa E cuando estés cerca.',
-   aventura?'Cada fantasma marca dónde dejaste una rama. Una nota en el suelo representa una grabación. «Ver misión» te dice en qué rama está cada eco.':
+   aventura?'Toca el nombre de un fantasma o pulsa F cerca de él para consultar su último commit. Las notas indican el estado de las grabaciones. «Ver misión» te dice en qué rama está cada eco.':
      '«Ver misión» muestra dónde está cada eco. «Pista» explica el siguiente paso.',
    'C · Cartas     T · Terminal     M · Mapa\nP · Compás     V · Sonido',
    'El juego se guarda en este navegador. Los comandos solo afectan a tu partida.'
@@ -684,16 +684,38 @@ $('apply').onclick=()=>{
  try{partida.ejecutar(['compas',[...mix]]);selected=suggest();show('cards');message(git.together?'Los dos ecos llegan juntos. '+guia().mensaje:'Se oyen en tiempos distintos. Puedes volver a editar el compás.')}
  catch(e){message(e.message,true)}
 };
+function consultarFantasma(ramas){
+ paseo.parar();
+ const selector=$('ghostSelect');
+ $('ghostGroup').hidden=ramas.length<2;
+ selector.replaceChildren(...ramas.map(r=>new Option(r,r)));
+ selector.onchange=()=>{
+   const otra=fichaRama(git,selector.value,RUTAS),actual=fichaRama(git,git.name,RUTAS);
+   $('ghostTitle').textContent='Fantasma de '+otra.nombre;
+   $('ghostOrigin').textContent=otra.origen;
+   $('ghostCommit').textContent='Último commit · #'+otra.id+'  '+otra.msg;
+   $('ghostRef').textContent=otra.nombre+' · #'+otra.id;
+   $('activeRef').textContent='Tú · '+actual.nombre+' · #'+actual.id;
+   $('ghost').querySelectorAll('tbody tr').forEach((fila,i)=>{
+     fila.cells[1].textContent=otra.ecos[i];
+     fila.cells[2].textContent=actual.ecos[i];
+   });
+   const relacion=otra.id===actual.id?'Las dos ramas apuntan al mismo commit. ':'';
+   $('ghostLocal').textContent=relacion+(git.clean?'Sigues en '+actual.nombre+'.':
+     'La tabla muestra los commits. Tus cambios locales en '+actual.nombre+' siguen fuera de ellos.');
+ };
+ selector.onchange();
+ $('ghost').showModal();
+}
+$('ghostClose').onclick=()=>$('ghost').close();
 function dibujarEcos(){
  for(const [i,id] of ['amber','cyan'].entries()){
-   const archivo=RUTAS[i],actual=git.nodes[git.head].files;
-   const guardado=actual[archivo];
+   const archivo=RUTAS[i];
    const otra=choices().find(n=>git.nodes[git.refs.get(n)].files[archivo]);
    const ajeno=!git.work[archivo]&&!!otra;
    $(id).classList.toggle('remote',ajeno);
    const nombre=$(id+'Name');
-   nombre.textContent=ajeno?'Otra rama':!git.work[archivo]?'':git.busy?'En mezcla':
-     !guardado?(git.index[archivo]?'Preparado':'En ensayo'):!git.track[i]?'Falta ritmo':'Pulso '+git.track[i];
+   nombre.textContent=ajeno?'Otra rama':estadoNota(git,archivo,i);
    nombre.hidden=$(id).hidden=!nombre.textContent;
    nombre.title=ajeno?'Eco guardado en '+otra:nombre.textContent;
  }
@@ -913,7 +935,7 @@ function cruzar(){
 tabs.forEach(b=>b.onclick=()=>show(b.dataset.tab));
 $('branch').onclick=()=>show('map');
 const paseo=iniciarPaseo({
- accion:nombreAccion,interactuar,pausado:hayDialogo,
+ accion:nombreAccion,interactuar,pausado:hayDialogo,consultar:consultarFantasma,
  alPisar:id=>sonido.tocar('pulso',id==='amber'?1:2),
  alCambiarZona:lugar=>{
    if(aventura)return;
