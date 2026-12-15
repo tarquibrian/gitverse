@@ -68,7 +68,7 @@ La [versión local](index.html) ofrece tres partidas independientes. La [demo p�
 
 Las ramas avanzan en paralelo desde un punto común. Juegas una por vez, sin cronómetro. Si resolviste un puzle en `main`, puedes abrir una línea y colocar allí la grabación.
 
-Puedes atravesar los fantasmas sin cambiar de rama. Al volver con `git switch main`, retomas el control donde dejaste a Bit en `main`. En partidas antiguas sin esa posición, vuelves al círculo central.
+En Aventura, **cada fantasma marca dónde dejaste una rama y cada nota representa una grabación**. Puedes atravesar los fantasmas sin cambiar de rama. Las siluetas que coinciden comparten rótulo. Al volver con `git switch main`, retomas el control donde dejaste a Bit en `main`. En partidas antiguas sin esa posición, vuelves al círculo central.
 
 Para volver a jugar el circuito sin modificar tu partida, abre **? → Practicar el núcleo** en Aventura.
 

@@ -51,6 +51,17 @@ function llegadaA(pos,salidas,rama){
   return guardada?suelo(guardada.x,guardada.y):pos;
 }
 
+// Una partida anterior a las coordenadas sí conserva en qué rama se grabó
+// cada ruta. Usa su placa solo si falta la salida de esa rama de trabajo.
+function completarSalidas(salidas,git){
+  for(const {rama,files} of git.nodes){
+    if(rama==='main'||rama===git.name||salidas.has(rama))continue;
+    if(!!files['ambar.ruta']===!!files['cian.ruta'])continue;
+    const {x,y}=files['ambar.ruta']?lugares.amber:lugares.cyan;
+    salidas.set(rama,{x,y});
+  }
+}
+
 function agruparHuellas(salidas,activa){
   const grupos=[];
   function agregar(rama,p){
@@ -86,13 +97,6 @@ function iniciarPaseo({accion,interactuar,pausado,alPisar,alCambiarZona}){
       elemento.hidden=grupo.ramas.length===1&&grupo.ramas[0]===porDescubrir;
       figura.classList.toggle('overlap',coincide(grupo));
     }
-    for(const id of ['amber','cyan']){
-      const figura=nodo(id);
-      figura.classList.toggle('overlap',coincide(lugares[id]));
-      figura.classList.toggle('unrevealed',porDescubrir!==null&&
-        figura.classList.contains('remote')&&nodo(id+'Name').dataset.rama===porDescubrir&&
-        zona(pos)===id);
-    }
   }
   function coincide(p){
     return Math.abs(pos.x-p.x)<30&&Math.abs(pos.y-p.y)<64;
@@ -110,6 +114,7 @@ function iniciarPaseo({accion,interactuar,pausado,alPisar,alCambiarZona}){
     for(const id of ['arcade','city','exit'])nodo(id).classList.toggle('near',id===cerca);
     for(const id of ['amber','cyan']){
       nodo(id+'Plate').classList.toggle('stepped',id===cerca);
+      if(nodo(id).classList.contains('sprite'))nodo(id).classList.toggle('overlap',id===cerca);
     }
   }
   function dibujar(siguiente){
@@ -228,19 +233,7 @@ function iniciarPaseo({accion,interactuar,pausado,alPisar,alCambiarZona}){
     capa.replaceChildren();
     sombras.length=0;
     for(const grupo of agruparHuellas(salidas,activa)){
-      const {placa,ramas}=grupo;
-      // Si la placa ya representa la grabación, usa esa misma figura.
-      if(placa && nodo(placa).dataset.ocupada==='true'){
-        const etiqueta=nodo(placa+'Name');
-        const otras=ramas.filter(r=>r!==etiqueta.dataset.rama);
-        if(otras.length){
-          const rotulo=etiqueta.hidden?'De '+otras[0]:etiqueta.textContent;
-          const extra=otras.length-Number(etiqueta.hidden);
-          etiqueta.textContent=rotulo+(extra?' +'+extra:'');
-          etiqueta.hidden=false;
-        }
-        continue;
-      }
+      const {ramas}=grupo;
       const elemento=document.createElement('div');
       const sombra=document.createElement('div'), etiqueta=document.createElement('span');
       sombra.className='sprite shadow';
@@ -288,4 +281,4 @@ function iniciarPaseo({accion,interactuar,pausado,alPisar,alCambiarZona}){
   };
 }
 
-if(typeof module!=='undefined')module.exports={suelo,zona,avanzar,caminar,lugares,llegadaA,agruparHuellas};
+if(typeof module!=='undefined')module.exports={suelo,zona,avanzar,caminar,lugares,llegadaA,agruparHuellas,completarSalidas};

@@ -62,7 +62,7 @@ Bit es una pequeña estrella con bufanda naranja. En Umbral, un observatorio fue
 
 *El concepto muestra el resultado. Al comenzar solo aparece Bit. [Ficha de arte](docs/arte/umbral-v1.md).*
 
-**Identidad de Bit.** La estrella marfil conserva su bufanda bermellón en todas las líneas temporales. Las dos puntas de la bufanda repiten la bifurcación de la puerta. Los ecos conservan su silueta y toman el color y la figura de su placa. La [guía de personaje](docs/arte/bit-v1.md) incluye la [prueba animada de reposo](docs/arte/bit-reposo-v1.gif) y la especificación de los fotogramas.
+**Identidad de Bit.** La estrella marfil conserva su bufanda bermellón en todas las líneas temporales. Las dos puntas de la bufanda repiten la bifurcación de la puerta. En aventura las siluetas identifican ramas visitadas. Los ecos aparecen como notas de color sobre las placas. La [guía de personaje](docs/arte/bit-v1.md) incluye la [prueba animada de reposo](docs/arte/bit-reposo-v1.gif) y la especificación de los fotogramas.
 
 **Primero se juega.** En aventura, E o «Conectar núcleo» abre el circuito del círculo central. Cuando la estrella alimenta los dos portales, «Encender núcleo» crea el cambio en `nucleo.txt`. Prepararlo y confirmarlo en `main` despierta los dos portales. La carta «Abrir línea» sugiere un nombre editable y activa «Viajar al crear». Al entrar en una rama nueva, Bit conserva su posición. Al moverse revela la silueta de la rama que dejó. Puedes entrar en cualquiera de las dos salas. Cuando vuelves con una toma, «Dejar mi eco» te lleva a la placa y aplica la grabación. También puedes llegar caminando y pulsar E.
 
@@ -130,7 +130,7 @@ Se pueden elegir los nombres, el orden y el lugar de la integración. La aventur
 - **Rebobina · Arcade.** Entre recreativas y casetes, Bit repite una secuencia de cinco símbolos sobre cuatro placas. Puede consultar la cinta y conservar sus aciertos al equivocarse. El arcade marca el primer tiempo para ensayar la pista ámbar.
 - **Altacielo · Pasarela.** Bit cruza una pasarela sobre las nubes. Tiene que pisar las quince losetas una vez cada una, desde el centro inferior hasta el cristal del centro superior. Puede deshacer pasos. La ciudad marca el tercer tiempo para ensayar la pista cian.
 - **Grabación.** En las dos salas se empieza con ↑ o W desde el arco o tocando el primer destino. Cada pulsación mueve a Bit un paso. Los aciertos se registran al llegar. En Altacielo, Retroceso o «Deshacer» cancela el salto en curso o retira el último paso. «Repetir eco» reproduce una copia del recorrido completo. En aventura, «Llevar eco a Umbral» conserva la toma y «Dejar mi eco» crea la edición en la placa.
-- **Proyección.** La partitura controla en qué tiempo se ilumina cada eco en su placa. La silueta y la forma de cada placa permiten reconocer ambas voces.
+- **Proyección.** La partitura controla en qué tiempo se ilumina cada eco en su placa. El cuadrado y el rombo permiten reconocer ambas voces. En aventura, las grabaciones se representan con notas. La rama activa tiene a Bit y cada línea visitada que dejaste tiene como máximo una silueta. Las salidas que coinciden comparten rótulo.
 - **Sonido.** Al ensayar en Compás, cada voz se oye en el mismo tiempo en que se ilumina. La mezcla simultánea comparte el mismo instante del reloj de audio. Las repeticiones conservan las notas a menor volumen. V o el altavoz permiten silenciar todo. La preferencia se guarda aparte de las partidas.
 - **Viajes.** Al entrar en una sala y regresar a Umbral, un barrido de luz parte del lado de su arco. Las transiciones respetan la opción de movimiento reducido, conservan el control del personaje y dejan la rama activa intacta.
 - **Entrada.** Clic o selección con Tab y Enter para los controles. M para el mapa, C para las cartas, T para la terminal y P para el compás. Al escribir en un campo de texto las letras solo introducen texto. Escape permite regresar a las cartas desde la terminal.
@@ -248,7 +248,7 @@ git commit -m "Sincronizar ambos ecos en el tercer tiempo"
 
 **Resolver el conflicto y cumplir el encargo son dos comprobaciones diferentes.** Se puede confirmar un compás desfasado. Git habrá terminado la fusión y la prueba de la puerta seguirá fallando. El jugador puede editar, preparar y confirmar la corrección sin repetir los mundos.
 
-Cuando funciona, Bit regresa a la línea principal. Los fantasmas aún no pueden pulsar en `main`. Falta llevar el dueto a casa.
+Cuando funciona, Bit regresa a la línea principal. Las notas de las otras ramas siguen apagadas en `main`. Falta llevar el dueto a casa.
 
 ```bash
 git switch main

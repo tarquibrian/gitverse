@@ -23,7 +23,13 @@ function guardarFase(valor){
  }catch{ /* El progreso de Git se guarda por separado. */ }
 }
 if(aventura){
-  $('storyPower').innerHTML='Puedo crear <strong>líneas paralelas</strong> desde el núcleo. En cada una resolveremos un puzle y dejaremos un eco de mí. ¡Luego reuniremos las dos líneas con Git!';
+  completarSalidas(partida.salidas,git);
+  // Las figuras representan líneas visitadas. La música pertenece a las placas.
+  for(const id of ['amber','cyan']){
+    $(id).className='recording';
+    $(id+'Name').className='echo-label';
+  }
+  $('storyPower').innerHTML='Puedo crear <strong>líneas paralelas</strong> desde el núcleo. En cada una grabaremos una nota para que la placa suene al alejarme. ¡Luego reuniremos las dos líneas con Git!';
   $('mode').textContent='Modo libre →';
   $('mode').href='?libre';
   $('plan').querySelector('h2').textContent='Un núcleo, dos líneas paralelas';
@@ -93,7 +99,8 @@ $('help').onclick=()=>{
    'Ahora · '+guia().mensaje,
    recorrido,
    'Toca el suelo o usa las flechas o WASD para caminar. Toca un portal para entrar o pulsa E cuando estés cerca.',
-   '«Ver misión» muestra dónde está cada eco. «Pista» explica el siguiente paso.',
+   aventura?'Cada fantasma marca dónde dejaste una rama. Una nota en el suelo representa una grabación. «Ver misión» te dice en qué rama está cada eco.':
+     '«Ver misión» muestra dónde está cada eco. «Pista» explica el siguiente paso.',
    'C · Cartas     T · Terminal     M · Mapa\nP · Compás     V · Sonido',
    'El juego se guarda en este navegador. Los comandos solo afectan a tu partida.'
  ].join('\n\n'));
@@ -684,12 +691,11 @@ function dibujarEcos(){
    const otra=choices().find(n=>git.nodes[git.refs.get(n)].files[archivo]);
    const ajeno=!git.work[archivo]&&!!otra;
    $(id).classList.toggle('remote',ajeno);
-   $(id).dataset.ocupada=String(ajeno||!!git.work[archivo]);
    const nombre=$(id+'Name');
-   nombre.dataset.rama=ajeno?otra:'';
-   nombre.textContent=ajeno?'En '+otra:!git.work[archivo]?'':git.busy?'En mezcla':
-     !guardado?(git.index[archivo]?'Preparado':'En ensayo'):!git.track[i]?'Falta ritmo':'';
-   nombre.hidden=!nombre.textContent;
+   nombre.textContent=ajeno?'Otra rama':!git.work[archivo]?'':git.busy?'En mezcla':
+     !guardado?(git.index[archivo]?'Preparado':'En ensayo'):!git.track[i]?'Falta ritmo':'Pulso '+git.track[i];
+   nombre.hidden=$(id).hidden=!nombre.textContent;
+   nombre.title=ajeno?'Eco guardado en '+otra:nombre.textContent;
  }
  paseo.mostrarHuellas(partida.salidas,git.name);
 }

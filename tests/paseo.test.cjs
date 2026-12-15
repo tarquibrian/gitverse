@@ -1,6 +1,28 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const {suelo, zona, avanzar, caminar, lugares, llegadaA, agruparHuellas} = require('../docs/arte/paseo.js');
+const {suelo, zona, avanzar, caminar, lugares, llegadaA, agruparHuellas, completarSalidas} = require('../docs/arte/paseo.js');
+
+test('salir de la placa antes del cambio de rama deja una sola silueta por línea', () => {
+  const ambar={'ambar.ruta':'0,2,3,1,0'};
+  const git={name:'linea-1',nodes:[{rama:'main',files:{}},{rama:'linea-1',files:ambar}]};
+  const salidas=new Map([['main',{x:836,y:674}]]);
+  const figuras=()=>{
+    completarSalidas(salidas,git);
+    return [git.name,...agruparHuellas(salidas,git.name).flatMap(g=>g.ramas)];
+  };
+  assert.deepEqual(figuras(),['linea-1','main']);
+  const fueraDelCuadrado={x:609,y:646};
+  salidas.set('linea-1',fueraDelCuadrado);
+  git.name='linea-2';
+  assert.deepEqual(figuras(),['linea-2','main','linea-1']);
+  const cian={'cian.ruta':'pasos'};
+  git.nodes.push({rama:'linea-2',files:cian},{rama:'linea-2',files:{...ambar,...cian}});
+  assert.deepEqual(figuras(),['linea-2','main','linea-1']);
+  assert.deepEqual(salidas.get('linea-1'),fueraDelCuadrado);
+  salidas.clear(); // Una partida antigua solo puede recuperar la placa.
+  assert.deepEqual(figuras(),['linea-2','main','linea-1']);
+  assert.equal(zona(salidas.get('linea-1')),'amber');
+});
 
 test('la primera visita conserva los pies de Bit y al volver recupera la última posición', () => {
   const centro={x:836,y:674}, placa={x:397,y:565};

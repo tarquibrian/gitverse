@@ -30,7 +30,7 @@ node --test --test-reporter=spec tests/demo.test.cjs
 
 ## 1:03–1:50 · ¿Dónde quedó mi eco?
 
-**En pantalla** — Deja dos segundos para leer la pregunta de Bit. Selecciona «Solo en onda» y «Continuar». En «Abrir línea», escribe `luz`, comprueba «Desde → main» y «Viajar al crear». Pulsa «Llevar a terminal», muestra `git switch -c luz main` y presiona Enter. Sal del campo de la terminal y camina fuera del cuadrado. Señala ambas siluetas y cómo el contador pasa de un eco a cero.
+**En pantalla** — Deja dos segundos para leer la pregunta de Bit. Selecciona «Solo en onda» y «Continuar». En «Abrir línea», escribe `luz`, comprueba «Desde → main» y «Viajar al crear». Pulsa «Llevar a terminal», muestra `git switch -c luz main` y presiona Enter. Sal del campo de la terminal y camina fuera del cuadrado. Señala ambas siluetas, la nota tenue en el cuadrado y cómo el contador pasa de un eco a cero.
 
 > Bit me pide una predicción. Si abro otra rama desde main, ¿veré el eco? Voy a comprobarlo en la terminal. La carta y la terminal usan el mismo simulador. Al moverme veo a main en el círculo y a «onda» en el cuadrado apagado. La grabación sigue en «onda» y main aún apunta al núcleo. Si hubiera partido de «onda», lo habría heredado.
 
