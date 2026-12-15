@@ -20,7 +20,7 @@ node --test --test-reporter=spec tests/demo.test.cjs
 
 ## 0:22–1:03 · Guardar el primer eco
 
-**En pantalla** — En «Abrir línea», reemplaza el nombre por `onda`, comprueba que «Viajar al crear» esté marcado y muestra `git switch -c onda`. Pulsa «Ejecutar». Entra en Rebobina, toca **W S D W A** y elige «Llevar eco a Umbral». Toca «Dejar mi eco» sobre el cuadrado.
+**En pantalla** — En «Abrir línea», reemplaza el nombre por `onda`, comprueba que «Viajar al crear» esté marcado y muestra `git switch -c onda`. Pulsa «Ejecutar». Mueve a Bit para revelar la silueta de `main`. Entra en Rebobina, toca **W S D W A** y elige «Llevar eco a Umbral». Toca «Dejar mi eco» sobre el cuadrado.
 
 > Cada carta me enseña el comando que voy a ejecutar. Con esta creo la rama «onda» y entro en ella. Mi silueta se queda en el núcleo. Este portal lleva a Rebobina y sigo en la rama «onda». Aquí grabo los pasos de un eco que podrá pisar la placa por mí.
 
@@ -30,9 +30,9 @@ node --test --test-reporter=spec tests/demo.test.cjs
 
 ## 1:03–1:50 · ¿Dónde quedó mi eco?
 
-**En pantalla** — Deja dos segundos para leer la pregunta de Bit. Selecciona «Solo en onda» y «Continuar». En «Abrir línea», escribe `luz`, comprueba «Desde → main» y «Viajar al crear». Pulsa «Llevar a terminal», muestra `git switch -c luz main` y presiona Enter. Señala cómo el contador pasa de un eco a cero.
+**En pantalla** — Deja dos segundos para leer la pregunta de Bit. Selecciona «Solo en onda» y «Continuar». En «Abrir línea», escribe `luz`, comprueba «Desde → main» y «Viajar al crear». Pulsa «Llevar a terminal», muestra `git switch -c luz main` y presiona Enter. Sal del campo de la terminal y camina fuera del cuadrado. Señala ambas siluetas y cómo el contador pasa de un eco a cero.
 
-> Bit me pide una predicción. Si abro otra rama desde main, ¿veré el eco? Voy a comprobarlo en la terminal. La carta y la terminal usan el mismo simulador. Se ve el fantasma, pero la placa se apaga. La grabación sigue en «onda» y main aún apunta al núcleo. Si hubiera partido de «onda», lo habría heredado.
+> Bit me pide una predicción. Si abro otra rama desde main, ¿veré el eco? Voy a comprobarlo en la terminal. La carta y la terminal usan el mismo simulador. Al moverme veo a main en el círculo y a «onda» en el cuadrado apagado. La grabación sigue en «onda» y main aún apunta al núcleo. Si hubiera partido de «onda», lo habría heredado.
 
 **En pantalla** — Vuelve a «Cartas». Entra en Altacielo y pulsa **W · AA · WW · D · S · DD · S · D · WW · AA**. Cada letra es una pulsación. Lleva el eco a Umbral, colócalo sobre el rombo y ejecuta «Preparar» con «Todos» y «Anclar». Abre «Mapa».
 

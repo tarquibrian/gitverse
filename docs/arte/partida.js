@@ -46,6 +46,7 @@ class Partida {
     this.datos = {version: 1, modo, id: Array.from(crypto.getRandomValues(new Uint8Array(16)),
       n => n.toString(16).padStart(2,'0')).join(''), acciones: []};
     this.git = new MotorGit({libre: modo === 'libre', aventura: modo === 'aventura'});
+    this.salidas = new Map();
     this.ensayo = null;
     this.aviso = '';
     try {
@@ -57,21 +58,32 @@ class Partida {
     }
     if (this.anterior === null) return;
     try {
-      const {datos, ensayo} = JSON.parse(this.anterior);
+      const {datos, ensayo, salidas} = JSON.parse(this.anterior);
       if (datos.modo !== modo) throw Error();
       const git = reproducir(datos);
       if (ensayo !== null && (!git.canMix || !esCompas(ensayo))) throw Error();
       this.git = git;
       this.datos = datos;
       this.ensayo = ensayo;
+      if (git.aventura && salidas && typeof salidas === 'object') {
+        for (const [rama,p] of Object.entries(salidas)) {
+          if (git.refs.has(rama) && Number.isFinite(p?.x) && Number.isFinite(p?.y)) {
+            this.salidas.set(rama,{x:p.x,y:p.y});
+          }
+        }
+      }
     } catch {
       this.aviso = 'No se pudo recuperar la partida. Tu próximo cambio iniciará otra.';
     }
   }
 
-  ejecutar(accion) {
+  ejecutar(accion, posicion) {
     if (accion[0] === 'git' && esConsulta(accion[1])) return this.git.run(accion[1]);
+    const desde = this.git.name;
     const resultado = ejecutarAccion(this.git, accion);
+    if (this.git.aventura && desde !== this.git.name && posicion) {
+      this.salidas.set(desde,{x:posicion.x,y:posicion.y});
+    }
     this.datos.acciones.push(accion);
     if (accion[0] !== 'git' || !this.git.canMix || this.git.clean || (this.git.busy && !this.git.applied && /^git\s+merge\s/.test(accion[1]))) {
       this.ensayo = null;
@@ -96,7 +108,9 @@ class Partida {
         this.aviso = 'Otra pestaña cambió la partida. Recarga para continuar desde allí.';
         return;
       }
-      const texto = JSON.stringify({datos: this.datos, ensayo: this.ensayo});
+      // Las coordenadas quedan fuera de datos.acciones y de la verificación.
+      const salidas = this.git.aventura ? Object.fromEntries(this.salidas) : undefined;
+      const texto = JSON.stringify({datos: this.datos, ensayo: this.ensayo, salidas});
       this.local.setItem(this.clave, texto);
       this.anterior = texto;
       this.aviso = '';

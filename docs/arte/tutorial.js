@@ -176,10 +176,12 @@ function guiaParalela(git,rutas,opciones,pista) {
   if(git.takes[i])return paso('Coloca el eco '+color,'Toca «Dejar mi eco» sobre '+(i?'el rombo cian':'el cuadrado ámbar')+'. Bit irá hasta la placa.',
     'El puzle te dio una grabación. Al colocarla, cambiarás la ruta y el ritmo en tu área de trabajo.',
     {lugar:i?'cyan':'amber',accion:'Dejar mi eco'});
+  const inicio=git.origenes.get(git.name);
   return paso(segunda?'El segundo puzle':'Elige un puzle',
+    (inicio?git.name+' nació de '+inicio.desde+' en #'+inicio.id+'. ':'')+
     (segunda?'Entra en '+sala+'. ':'Toca cualquiera de los dos portales. ')+
-    'Al terminar elige «Llevar eco a Umbral». Sigues en '+git.name+'.',
-    'Los portales abren puzles. Solo cambias de línea al cambiar de rama. Mi silueta se queda donde me dejaste.',
+    'Al terminar elige «Llevar eco a Umbral».',
+    'Al moverte verás la silueta que dejaste al cambiar de rama. Los portales abren puzles y mantienen tu línea activa.',
     {lugar:i?'city':'arcade',accion:sala});
 }
 

@@ -60,9 +60,9 @@ La [versión local](index.html) ofrece tres partidas independientes. La [demo p�
 ### Tu primera partida
 
 1. **Enciende el núcleo.** Elige «Aprender con Bit» y toca el círculo central o pulsa E. Ejecuta «Preparar» y «Anclar» para confirmar `nucleo.txt` en `main`. Se encienden los portales.
-2. **Crea una línea.** Ejecuta «Abrir línea» con «Viajar al crear». Al separarse de su fantasma, Bit entra en una nueva rama. Los dos portales siguen disponibles. Cada portal lleva a un puzle y conserva la rama activa.
+2. **Crea una línea.** Ejecuta «Abrir línea» con «Viajar al crear». Bit entra en la nueva rama sin moverse. Da un paso para descubrir la silueta de `main`. Los dos portales siguen disponibles. Cada portal lleva a un puzle y conserva la rama activa.
 3. **Deja tu primer eco.** Por ejemplo, entra en Rebobina, repite la cinta y pulsa «Llevar eco a Umbral». Toca «Dejar mi eco» sobre el cuadrado ámbar. Prepara y ancla la ruta y el ritmo.
-4. **Bifurca desde el mismo núcleo.** Crea otra línea desde `main`. Verás el fantasma del primer eco, pero su placa seguirá apagada. Completa Altacielo, vuelve y deja el eco en el rombo cian. Prepara y ancla. Puedes empezar por cualquiera de las salas.
+4. **Bifurca desde el mismo núcleo.** Desde la primera línea, ejecuta `git switch -c linea-2 main`. Al salir del cuadrado verás la silueta de `main` en el núcleo y el fantasma del primer eco en la placa apagada. Pulsa **M** para comprobar desde qué rama y commit nació cada línea. Completa Altacielo, vuelve y deja el eco en el rombo cian. Prepara y ancla. Puedes empezar por cualquiera de las salas.
 5. **Reúne las líneas.** En la segunda rama, trae la primera con «Reunir ecos». Ante un conflicto, pon ambas notas en la misma columna, aplica la mezcla, prepara y ancla.
 6. **Vuelve a casa.** Usa «Viajar» para regresar a `main`, integra la rama que contiene la mezcla y cruza la puerta central.
 

@@ -64,7 +64,7 @@ Bit es una pequeña estrella con bufanda naranja. En Umbral, un observatorio fue
 
 **Identidad de Bit.** La estrella marfil conserva su bufanda bermellón en todas las líneas temporales. Las dos puntas de la bufanda repiten la bifurcación de la puerta. Los ecos conservan su silueta y toman el color y la figura de su placa. La [guía de personaje](docs/arte/bit-v1.md) incluye la [prueba animada de reposo](docs/arte/bit-reposo-v1.gif) y la especificación de los fotogramas.
 
-**Primero se juega.** En aventura, Bit pide encender el círculo central con E o «Encender núcleo». El cambio aparece como `nucleo.txt`. Prepararlo y confirmarlo en `main` despierta los dos portales. La carta «Abrir línea» sugiere un nombre editable y activa «Viajar al crear». Al cambiar de rama se ve el fantasma de salida. Puedes entrar en cualquiera de las dos salas. Cuando vuelves con una toma, «Dejar mi eco» te lleva a la placa y aplica la grabación. También puedes llegar caminando y pulsar E.
+**Primero se juega.** En aventura, Bit pide encender el círculo central con E o «Encender núcleo». El cambio aparece como `nucleo.txt`. Prepararlo y confirmarlo en `main` despierta los dos portales. La carta «Abrir línea» sugiere un nombre editable y activa «Viajar al crear». Al entrar en una rama nueva, Bit conserva su posición. Al moverse revela la silueta de la rama que dejó. Puedes entrar en cualquiera de las dos salas. Cuando vuelves con una toma, «Dejar mi eco» te lleva a la placa y aplica la grabación. También puedes llegar caminando y pulsar E.
 
 **Acompañamiento opcional.** La [guía](docs/arte/tutorial.js) usa los archivos y los ancestros de cada rama para sugerir el siguiente paso. «Ver misión» muestra qué grabaste, qué puedes colocar y qué conservan otras ramas. «Pista» explica la acción. «Ver cartas y terminal» mantiene las dos formas de practicar Git. En el modo libre, el tutorial enseña primero a pisar una placa y regresar al círculo.
 
@@ -126,7 +126,7 @@ Se pueden elegir los nombres, el orden y el lugar de la integración. La aventur
 ### Espacios y controles
 
 - **Umbral.** Cámara fija desde arriba en tres cuartos. Las dos placas y la puerta siempre están a la vista. E en el círculo central abre el mapa temporal o el compás cuando están disponibles ambos ecos.
-- **Desplazamiento.** WASD, flechas o un toque en el suelo. E activa la acción que aparece al acercarse. Elegir un portal lleva a Bit hasta el arco y lo activa al llegar. Una nueva dirección o Esc cancelan ese viaje. Las pisadas iluminan las placas momentáneamente, sin modificar la partitura. Al recargar, Bit reaparece en el círculo. Se recuperan las grabaciones y las ramas, mientras las posiciones de salida se recuerdan solo durante la sesión de la página. Los pasos por la sala quedan fuera del historial de Git y de la verificación en AWS.
+- **Desplazamiento.** WASD, flechas o un toque en el suelo. E activa la acción que aparece al acercarse. Elegir un portal lleva a Bit hasta el arco y lo activa al llegar. Una nueva dirección o Esc cancelan ese viaje. Las pisadas iluminan las placas momentáneamente, sin modificar la partitura. Al recargar, Bit reaparece en el círculo. El navegador conserva las grabaciones, las ramas y la última posición de salida de cada línea visitada. Al regresar a una línea, Bit retoma esa posición. Los pasos por la sala quedan fuera del historial de Git y de la verificación en AWS.
 - **Rebobina · Arcade.** Entre recreativas y casetes, Bit repite una secuencia de cinco símbolos sobre cuatro placas. Puede consultar la cinta y conservar sus aciertos al equivocarse. El arcade marca el primer tiempo para ensayar la pista ámbar.
 - **Altacielo · Pasarela.** Bit cruza una pasarela sobre las nubes. Tiene que pisar las quince losetas una vez cada una, desde el centro inferior hasta el cristal del centro superior. Puede deshacer pasos. La ciudad marca el tercer tiempo para ensayar la pista cian.
 - **Grabación.** En las dos salas se empieza con ↑ o W desde el arco o tocando el primer destino. Cada pulsación mueve a Bit un paso. Los aciertos se registran al llegar. En Altacielo, Retroceso o «Deshacer» cancela el salto en curso o retira el último paso. «Repetir eco» reproduce una copia del recorrido completo. En aventura, «Llevar eco a Umbral» conserva la toma y «Dejar mi eco» crea la edición en la placa.
@@ -203,7 +203,7 @@ git commit -m "Activar la placa ámbar"
 git switch -c feat/cian main
 ```
 
-La silueta ámbar sigue visible pero no aporta su pulso a la segunda rama. Elige Altacielo, cruza la pasarela y deja el eco sobre el rombo. Las salas se pueden resolver en orden inverso y los nombres de las líneas son libres.
+Bit permanece en el cuadrado al crear la rama. Al alejarse, ve la silueta de `main` en el núcleo y la de `feat/ambar` en el cuadrado apagado. La rama de salida es `feat/ambar`. La referencia que da origen a `feat/cian` es `main`. El mapa (M) muestra esa referencia y el commit de partida registrados por el juego. Elige Altacielo, cruza la pasarela y deja el eco sobre el rombo. Las salas se pueden resolver en orden inverso y los nombres de las líneas son libres.
 
 ```bash
 git add cian.ruta pulso.txt
@@ -327,7 +327,7 @@ La [prueba de interfaz](docs/arte/interfaz.html) usa una [simulación en JavaScr
 **Prueba de ramas propias desde el núcleo**
 
 1. Inicia la aventura, activa el núcleo y confirma `nucleo.txt`. Abre `onda`, completa Rebobina, deja el eco en el cuadrado y confirma.
-2. Ejecuta `git switch -c luz main`. Verifica que la silueta de `onda` sigue visible y que el ritmo ámbar no se reproduce. Completa Altacielo, deja el eco en el rombo y confirma.
+2. Ejecuta `git switch -c luz main`. Comprueba que Bit sigue en el mismo sitio. Sal del cuadrado y verifica que ves las siluetas de `main` y `onda` sin que se reproduzca el ritmo ámbar. Completa Altacielo, deja el eco en el rombo y confirma.
 3. Ejecuta `git switch -c mezcla onda` y luego `git merge luz`. Sincroniza, aplica, prepara y confirma. Comprueba en el mapa que se preservan ambas líneas.
 4. Vuelve con `git switch main` y ejecuta `git merge mezcla`. Cruza la puerta. Repite desde el modo libre con una sola línea y compara los desenlaces.
 

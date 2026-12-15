@@ -7,9 +7,9 @@
 ## La primera vez que viajas
 
 1. En `main`, enciende el núcleo. Prepara `nucleo.txt` y crea el primer commit. Se encienden los dos portales.
-2. Usa «Abrir línea» con «Viajar al crear» y llámala `onda`. Bit se separa de la silueta de `main`. Las dos líneas comparten el núcleo.
+2. Usa «Abrir línea» con «Viajar al crear» y llámala `onda`. Bit sigue en el mismo sitio. Camina para descubrir la silueta de `main`. Las dos líneas comparten el núcleo.
 3. Completa Rebobina y vuelve con la grabación. Pulsa **Dejar mi eco** en el cuadrado. Bit se acerca y ensaya el primer tiempo.
-4. Prepara la ruta y el ritmo. Ancla ambos en `onda`. Abre `luz` desde `main`. La figura de `onda` se ve sobre el cuadrado y la placa permanece apagada cuando te alejas.
+4. Prepara la ruta y el ritmo. Ancla ambos en `onda`. Ejecuta `git switch -c luz main` desde `onda`. Sal del cuadrado. Verás a `main` en el núcleo y a `onda` en la placa apagada.
 5. Completa Altacielo. Coloca el eco sobre el rombo y confirma los cambios en `luz`. Integra `onda`, resuelve el ritmo y confirma la mezcla. Vuelve a `main` y reúne `luz`. Las dos figuras cobran color y pulsan a la vez.
 
 En una prueba de comprensión, pregunta «Ya me veías antes de reunir las historias. ¿Qué puedo hacer ahora que antes no podía?». La grabación ya forma parte de la historia de `main` y puede activar su placa.
@@ -25,9 +25,15 @@ En una prueba de comprensión, pregunta «Ya me veías antes de reunir las histo
 | Eco confirmado en la historia actual | Figura con símbolo de su placa y pulso visible | Repetir el recorrido según la partitura. Si falta su tiempo, se queda quieta y muestra «Falta el ritmo». |
 
 - **Cuándo aparece la silueta.** Solo al cambiar efectivamente de rama. Crear una rama sin viajar, visitar un mundo, repetir el destino actual o fallar un comando mantiene la escena. Bit conserva el control al llegar. Si coincide con su silueta, esta se descubre al dar un paso.
-- **Dónde se queda.** Cada rama visitada recuerda localmente la última posición de salida. Al volver, la silueta de esa rama desaparece y recuperas el control allí. En la primera visita apareces a un paso de la silueta. Si falta la posición al reanudar, usa el círculo. Las coordenadas quedan fuera de los commits.
-- **Cuántas se ven.** La sala muestra la última silueta de salida y hasta un eco por placa. El mapa permite localizar las demás ramas y sus commits. Si dos figuras ocupan la misma placa, se dibuja una con el estado de la grabación. Prevalece el estado de la línea activa. Diez nombres que apuntan al mismo commit no multiplican el efecto.
+- **Dónde se queda.** Cada rama visitada recuerda localmente la última posición de salida. Al volver, la silueta de esa rama desaparece y recuperas el control allí. En la primera visita Bit conserva la posición exacta desde la que viajó. Si cargas una partida antigua sin coordenadas, el círculo representa la salida de `main`. Las coordenadas quedan fuera de los commits.
+- **Cuántas se ven.** Cada rama visitada e inactiva deja una silueta. Las salidas muy próximas comparten figura y rótulo. Si una silueta coincide con una grabación en una placa, se muestra una sola figura con el estado de la grabación. Prevalece el estado de la línea activa. Diez nombres que apuntan al mismo commit no multiplican el efecto.
 - **Qué sigue funcionando.** Si anclas el ámbar y después caminas al centro, tu próxima silueta queda en el centro y tu acción grabada permanece en el cuadrado. Moverte jamás reescribe un commit.
+
+### ¿Desde cuál de las dos ramas nació mi línea?
+
+Pulsa **M** y busca la línea. El juego recuerda la referencia y el commit usados al crearla. Si ejecutas `git switch -c luz main` mientras controlas a Bit en `onda`, dejas la silueta de `onda` y empiezas con la historia de `main`. En cambio, `git switch -c luz` desde `onda` parte del commit actual de `onda` e incluye su ámbar si ya lo confirmaste.
+
+El mapa reconstruye esa información a partir de tus comandos. En Git, dos nombres pueden apuntar al mismo commit. El grafo de commits por sí solo no identifica qué nombre escribiste al crear la rama.
 
 ## Del puzle al commit
 

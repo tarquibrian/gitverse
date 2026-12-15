@@ -559,9 +559,9 @@ function reportar(cmd,result){
 }
 function act(cmd) {
  paseo.parar();
- const origen=git.name,abierta=git.ready;
+ const origen=git.name,abierta=git.ready,ramas=git.refs.size;
  let result,error=false;
- try {result=partida.ejecutar(['git',cmd])} catch(e){result=e.message;error=true}
+ try {result=partida.ejecutar(['git',cmd],paseo.posicion)} catch(e){result=e.message;error=true}
  if(!error){historyList.push(cmd); historyPos=historyList.length}
  const line=document.createElement('div');line.textContent='$ '+cmd;
  const response=document.createElement('span');response.textContent=result+'\n';
@@ -584,7 +584,10 @@ function act(cmd) {
  const next=conflict&&git.canMix?'beat':view==='cards'&&esConsulta(cmd)?'term':view;
  show(next);
  if(next==='cards'&&aprendiendo()&&guia().lugar)mostrarPlan(true);
- if(git.name!==origen)paseo.viaje(origen,git.name,aventura);
+ if(git.name!==origen){
+   const creacion=aventura&&git.refs.size>ramas?git.origenes.get(git.name):null;
+   paseo.viaje(origen,git.name,aventura?partida.salidas:null,creacion);
+ }
  if(!abierta&&git.ready)paseo.celebrar();
  if(!error&&next==='cards'&&selected==='switch'&&/^git\s+branch\s+/.test(cmd)){
    $('arg').firstChild.value=cmd.split(/\s+/)[2];
@@ -671,11 +674,14 @@ function dibujarEcos(){
    const otra=choices().find(n=>git.nodes[git.refs.get(n)].files[archivo]);
    const ajeno=!git.work[archivo]&&!!otra;
    $(id).classList.toggle('remote',ajeno);
+   $(id).dataset.ocupada=String(ajeno||!!git.work[archivo]);
    const nombre=$(id+'Name');
+   nombre.dataset.rama=ajeno?otra:'';
    nombre.textContent=ajeno?'En '+otra:!git.work[archivo]?'':git.busy?'En mezcla':
      !guardado?(git.index[archivo]?'Preparado':'En ensayo'):!git.track[i]?'Falta ritmo':'';
    nombre.hidden=!nombre.textContent;
  }
+ paseo.mostrarHuellas(partida.salidas,git.name);
 }
 function light(){
  const [a,c]=view==='beat'?mix:git.track;
@@ -758,6 +764,12 @@ function renderBranches(){
    if(!name.toLowerCase().includes(query))continue;
    const id=git.refs.get(name);
    const b=document.createElement('button');b.textContent=(name===git.name?'● ':'↗ ')+'#'+id+' '+name;
+   const origen=git.origenes.get(name);
+   if(aventura && origen){
+     const dato=document.createElement('span');
+     dato.textContent='Creada desde '+origen.desde+' · #'+origen.id;
+     b.append(dato);
+   }
    if(name===git.name)b.className='here';
    b.title=git.nodes[id].msg;
    b.onclick=()=>{if(name===git.name)return message('Ya estás aquí. '+git.nodes[id].msg);

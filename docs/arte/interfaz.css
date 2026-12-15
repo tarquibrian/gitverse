@@ -204,6 +204,7 @@ p{margin:5px 0;color:var(--soft)}
 #branches{max-height:124px}
 #branches button{display:block;width:calc(100% - 4px);text-align:left;font:14px monospace;margin:4px 2px;overflow-wrap:anywhere}
 #branches .here{color:var(--teal);border-color:var(--teal)}
+#branches button span{display:block;color:var(--soft);font:12px/1.45 system-ui}
 #filter{width:100%;font-size:14px;min-height:32px}
 .map-side{min-width:0}
 #beat{grid-template-columns:1fr 1.1fr}
@@ -440,7 +441,7 @@ h2{font-size:20px;margin:4px 0}
  #branch{font-size:12px;padding:0;max-width:min(26vw,calc(50vw - 105px))}
  #reset,#help,#sound{width:30px;font-size:17px}
  .panel{margin-top:0;--pad:10px}
- #cards,#map,#beat{grid-template-columns:100%}
+ #cards,#map,#beat,#term{grid-template-columns:100%}
  .page{gap:14px}
  #deck{gap:7px}
  .card{min-height:98px;padding:9px 1px;gap:3px;font-size:13px}
@@ -538,8 +539,9 @@ h2{font-size:20px;margin:4px 0}
  mask-image:linear-gradient(transparent,#000 30%,#000 80%,transparent)
 }
 #marker[data-place=cyan]{left:76%;background:var(--teal);border-color:#c0fff3}
-#shadow,#world .remote{filter:grayscale(1) sepia(.3) hue-rotate(195deg) drop-shadow(0 0 10px #ad93ff)}
-#shadow{opacity:.46;pointer-events:none}
+.shadow,#world .remote{filter:grayscale(1) sepia(.3) hue-rotate(195deg) drop-shadow(0 0 10px #ad93ff)}
+.shadow{opacity:.46;pointer-events:none}
+#world .remote.overlap,#world:has(#amber.remote.overlap) #amberName,#world:has(#cyan.remote.overlap) #cyanName{visibility:hidden}
 #world:has(#amber.remote) #amberGlow,#world:has(#cyan.remote) #cyanGlow{transition:none}
 @media(prefers-reduced-motion:reduce){
  #world .plate,#world .sprite,#world g,#stem{transition:none}

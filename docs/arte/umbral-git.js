@@ -27,6 +27,9 @@ class UmbralGit {
     this.takes=[];
     const root=this.node([], {[PULSO]:'00'},'Silencio');
     this.refs=new Map([['main',root]]);
+    // Dato pedagógico del comando de creación, independiente de la punta
+    // actual de cada rama. Se reconstruye al reproducir la partida.
+    this.origenes=new Map();
     this.name='main';
     if(!this.libre){
       this.takes=['0,2,3,1,0','12,11,10,5,0,1,6,7,8,13,14,9,4,3,2'];
@@ -201,6 +204,8 @@ class UmbralGit {
     const id=this.resolve(from);
     if(id==null) throw Error('No existe la línea de origen. Consulta el mapa.');
     const cambios=switchNow && this.checkout(id);
+    const desde=(from||'HEAD').replace(/^HEAD(?=~|$)/,this.name);
+    this.origenes.set(name,{desde,id});
     this.refs.set(name,id);
     if(switchNow){
       this.name=name;

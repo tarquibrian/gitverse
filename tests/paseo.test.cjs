@@ -1,6 +1,28 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const {suelo, zona, avanzar, caminar, lugares} = require('../docs/arte/paseo.js');
+const {suelo, zona, avanzar, caminar, lugares, llegadaA, agruparHuellas} = require('../docs/arte/paseo.js');
+
+test('la primera visita conserva los pies de Bit y al volver recupera la última posición', () => {
+  const centro={x:836,y:674}, placa={x:397,y:565};
+  const salidas=new Map([['main',centro],['linea-1',placa]]);
+  assert.deepEqual(llegadaA(placa,salidas,'linea-2'),placa);
+  assert.deepEqual(llegadaA(placa,salidas,'main'),centro);
+  const grupos=agruparHuellas(salidas,'linea-2');
+  assert.deepEqual(grupos,[
+    {...centro,placa:null,ramas:['main']},
+    {...placa,placa:'amber',ramas:['linea-1']}
+  ]);
+  assert.deepEqual(agruparHuellas(salidas,'main'),[grupos[1]]);
+});
+
+test('las salidas que coinciden comparten figura y la rama activa no se duplica', () => {
+  const {center,amber}=lugares;
+  const salidas=new Map([['main',center],['a',center],['b',amber],['c',{x:448,y:568}]]);
+  assert.deepEqual(agruparHuellas(salidas,'d').map(g=>g.ramas),[['main','a'],['b','c']]);
+  assert.deepEqual(agruparHuellas(salidas,'c').map(g=>g.ramas),[['main','a'],['b']]);
+  assert.deepEqual(agruparHuellas(new Map(),'main'),[]);
+  assert.deepEqual(agruparHuellas(new Map(),'a'),[{x:center.x,y:center.y,placa:null,ramas:['main']}]);
+});
 
 test('los pies de Bit quedan entre los arcos, las mesas y el borde del panel', () => {
   assert.equal(suelo(836,0).y,375);

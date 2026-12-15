@@ -12,6 +12,40 @@ function navegador() {
   return {abrir: (libre = false) => new Partida(libre, () => local), local};
 }
 
+test('la rama de salida y el origen de la nueva línea pueden ser distintos', () => {
+  const {abrir,local}=navegador();
+  const p=abrir('aventura');
+  const cmd=(orden,pos)=>p.ejecutar(['git','git '+orden],pos);
+  const centro={x:836,y:674}, placa={x:392,y:568};
+  p.ejecutar(['nucleo']);
+  cmd('add .');
+  cmd('commit -m Inicio');
+  cmd('switch -c linea-1',centro);
+  p.ejecutar(['toma',0,[0,2,3,1,0]]);
+  p.ejecutar(['colocar',0]);
+  cmd('add .');
+  cmd('commit -m Eco');
+  cmd('switch -c linea-2 main',placa);
+  assert.deepEqual(p.git.origenes.get('linea-1'),{desde:'main',id:1});
+  assert.deepEqual(p.git.origenes.get('linea-2'),{desde:'main',id:1});
+  assert.equal(p.git.work['ambar.ruta'],undefined);
+  cmd('branch hija linea-1',centro);
+  assert.deepEqual(p.git.origenes.get('hija'),{desde:'linea-1',id:2});
+  assert.throws(()=>cmd('switch -c linea-1',centro));
+  assert.throws(()=>cmd('switch -c perdida inexistente',centro));
+  assert.equal(p.git.origenes.size,3);
+  const q=abrir('aventura');
+  assert.deepEqual(q.salidas,new Map([['main',centro],['linea-1',placa]]));
+  assert.deepEqual(q.git.origenes,p.git.origenes);
+  const anterior=JSON.parse(local.getItem(p.clave));
+  assert.equal(anterior.datos.salidas,undefined);
+  delete anterior.salidas;
+  local.setItem(p.clave,JSON.stringify(anterior));
+  const legado=abrir('aventura');
+  assert.equal(legado.salidas.size,0);
+  assert.deepEqual(legado.git,p.git);
+});
+
 test('recupera nombres propios, tomas, historial e índice parcial sin consultas ni errores', () => {
   const {abrir} = navegador();
   const p = abrir(true);

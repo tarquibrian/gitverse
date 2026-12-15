@@ -40,6 +40,30 @@ function caminar(pos,x,y,paso){
   return avanzar(pos,Math.sign(x)*paso,Math.sign(y)*paso*.72,paso);
 }
 
+// La primera visita conserva exactamente los pies de Bit, aunque el origen
+// elegido para la nueva rama sea un commit de otra línea.
+function llegadaA(pos,salidas,rama){
+  const guardada=salidas.get(rama);
+  return guardada?suelo(guardada.x,guardada.y):pos;
+}
+
+function agruparHuellas(salidas,activa){
+  const grupos=[];
+  function agregar(rama,p){
+    if(rama===activa)return;
+    const punto=suelo(p.x,p.y), lugar=zona(punto);
+    const placa=lugar==='amber'||lugar==='cyan'?lugar:null;
+    const grupo=grupos.find(g=>(placa&&g.placa===placa)||
+      (!placa&&!g.placa&&Math.abs(g.x-punto.x)<115&&Math.abs(g.y-punto.y)<80));
+    if(grupo)grupo.ramas.push(rama);
+    else grupos.push({...punto,placa,ramas:[rama]});
+  }
+  // En partidas antiguas el núcleo es el único origen espacial conocido.
+  if(!salidas.has('main'))agregar('main',lugares.center);
+  for(const [rama,p] of salidas)agregar(rama,p);
+  return grupos;
+}
+
 function iniciarPaseo({accion,interactuar,pausado,alPisar,alCambiarZona}){
   const nodo=id=>document.getElementById(id);
   const mundo=nodo('world'),bit=nodo('bit'),punto=nodo('target');
@@ -51,6 +75,12 @@ function iniciarPaseo({accion,interactuar,pausado,alPisar,alCambiarZona}){
   };
   let pos=suelo(lugares.center.x,lugares.center.y),destino=null,anterior=0,cuadro=0;
   let recorrido=0,huella=0,cerca=null,cartel;
+  const sombras=[];
+  function revelar(){
+    for(const {grupo,elemento} of sombras){
+      elemento.hidden=Math.abs(pos.x-grupo.x)<12&&Math.abs(pos.y-grupo.y)<12;
+    }
+  }
   const colocar=(el,p)=>{
     el.style.left=p.x/16.72+'%';
     el.style.top=p.y/9.41+'%';
@@ -73,6 +103,7 @@ function iniciarPaseo({accion,interactuar,pausado,alPisar,alCambiarZona}){
     if(!tramo)return;
     pos=siguiente;
     colocar(bit,pos);
+    revelar();
     if(zona(pos)!==cerca){
       actualizar();
       if(cerca==='amber'||cerca==='cyan')alPisar(cerca);
@@ -176,27 +207,48 @@ function iniciarPaseo({accion,interactuar,pausado,alPisar,alCambiarZona}){
   window.addEventListener('blur',parar);
   document.addEventListener('visibilitychange',parar);
 
-  // Solo la presentación recuerda coordenadas. El historial de Git guarda
-  // acciones reproducibles aunque Bit se aleje de la placa.
-  const salidas=new Map();
-  function viaje(desde,hasta,mostrarHuella=false){
-    if(mostrarHuella){
-      salidas.set(desde,pos);
-      const lugar=zona(pos);
-      const unido=['amber','cyan'].includes(lugar)&&!nodo(lugar+'Name').hidden;
-      const sombra=nodo('shadow'), etiqueta=nodo('shadowName');
-      sombra.hidden=etiqueta.hidden=unido;
-      colocar(sombra,pos);
-      etiqueta.textContent='De '+desde;
-      colocar(etiqueta,{x:pos.x,y:pos.y-131});
-      const llegada=salidas.get(hasta);
-      // Dejar a la vista la figura anterior, incluso al partir del círculo.
-      pos=llegada||suelo(pos.x+(pos.x>836?-176:176),pos.y);
+  function mostrarHuellas(salidas,activa){
+    const capa=nodo('shadows');
+    capa.replaceChildren();
+    sombras.length=0;
+    for(const grupo of agruparHuellas(salidas,activa)){
+      const {placa,ramas}=grupo;
+      // Si la placa ya representa la grabación, usa esa misma figura.
+      if(placa && nodo(placa).dataset.ocupada==='true'){
+        const etiqueta=nodo(placa+'Name');
+        const otras=ramas.filter(r=>r!==etiqueta.dataset.rama);
+        if(otras.length){
+          const rotulo=etiqueta.hidden?'De '+otras[0]:etiqueta.textContent;
+          const extra=otras.length-Number(etiqueta.hidden);
+          etiqueta.textContent=rotulo+(extra?' +'+extra:'');
+          etiqueta.hidden=false;
+        }
+        continue;
+      }
+      const elemento=document.createElement('div');
+      const sombra=document.createElement('div'), etiqueta=document.createElement('span');
+      sombra.className='sprite shadow';
+      etiqueta.className='ghost-label';
+      etiqueta.textContent=ramas.length===1?'De '+ramas[0]:
+        ramas.slice(0,2).join(' · ')+(ramas.length>2?' +'+(ramas.length-2):'');
+      elemento.setAttribute('aria-label','Siluetas de '+ramas.join(', '));
+      colocar(sombra,grupo);
+      colocar(etiqueta,{x:grupo.x,y:grupo.y-131});
+      elemento.append(sombra,etiqueta);
+      capa.append(elemento);
+      sombras.push({grupo,elemento});
+    }
+    revelar();
+  }
+  function viaje(desde,hasta,salidas,creacion){
+    if(salidas){
+      pos=llegadaA(pos,salidas,hasta);
       colocar(bit,pos);
       actualizar();
+      revelar();
     }
     const aviso=nodo('journey');
-    aviso.textContent=desde+' → '+hasta;
+    aviso.textContent=creacion?creacion.desde+' · #'+creacion.id+' → '+hasta:desde+' → '+hasta;
     aviso.hidden=false;
     clearTimeout(cartel);
     cartel=setTimeout(()=>aviso.hidden=true,1650);
@@ -212,10 +264,11 @@ function iniciarPaseo({accion,interactuar,pausado,alPisar,alCambiarZona}){
   colocar(bit,pos);
   actualizar();
   return {
-    parar,actualizar,viaje,celebrar,
+    parar,actualizar,viaje,celebrar,mostrarHuellas,
+    get posicion(){return {x:pos.x,y:pos.y}},
     acercar:(nombre,usar=false)=>ir(lugares[nombre],usar?nombre:null),
     get sobrePlaca(){return cerca==='amber'||cerca==='cyan'}
   };
 }
 
-if(typeof module!=='undefined')module.exports={suelo,zona,avanzar,caminar,lugares};
+if(typeof module!=='undefined')module.exports={suelo,zona,avanzar,caminar,lugares,llegadaA,agruparHuellas};
